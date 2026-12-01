@@ -7,7 +7,7 @@ import { PREMIUM_PRICE_LINE } from "@/lib/premium-member";
 // WargameCompare Premium (owner, 2026-11-19: accounts and Premium on every compare site, as RiftCompare does it). Static; the browser
 // asks the shared account service. Freemium: every price and the cheapest row stay free. Premium never hides a price row or a buy
 // button. Only what really ships is listed here (this site has no collection yet, so none is promised).
-const DESCRIPTION = `Premium for ${SITE_NAME}: up to 200 price alerts, one-tap back-in-stock emails, a watch list and no banner ads. ${PREMIUM_PRICE_LINE}. Every price stays free.`;
+const DESCRIPTION = `Premium for ${SITE_NAME}: up to 200 price alerts, one-tap back-in-stock emails, a watch list. ${PREMIUM_PRICE_LINE}. Every price stays free.`;
 export const metadata: Metadata = {
   title: `${SITE_NAME} Premium: 14 days free`,
   description: DESCRIPTION,
@@ -17,7 +17,6 @@ export const metadata: Metadata = {
 const TILES: { icon: string; title: string; body: string; free?: boolean }[] = [
   { icon: "🔔", title: "200 price alerts", body: "An email when a kit drops to your price or a sold-out box is back. Free accounts get 25; Premium gets 200 and sets each with one tap." },
   { icon: "👁", title: "A watch list", body: "Every alert you've set in one place, with today's lowest in-stock price beside it and a button to stop each." },
-  { icon: "✦", title: "A calmer site", body: "No sponsored banners or phone ad dock while you're signed in. Price lists, the stores in them and their order never change." },
   { icon: "⇄", title: "One account, all our sites", body: "The same sign-in and membership work across all our price comparison sites." },
   { icon: "%", title: "Every price, free", body: "Every store price, the cheapest row and today's deals stay free for everyone, members included.", free: true },
 ];
@@ -28,7 +27,6 @@ const ROWS: [string, string, string][] = [
   ["Back-in-stock emails", "✓", "✓ one tap"],
   ["Price alerts", "25", "200"],
   ["Watch list", "—", "✓"],
-  ["Banner ads", "Shown below content", "None"],
 ];
 
 const FAQ: [string, string][] = [
