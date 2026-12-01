@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wargame",
- "generatedAt": "2026-11-24T05:02:51.329Z",
+ "generatedAt": "2026-12-01T09:54:22.493Z",
  "links": {
   "UK": {
    "deals": "https://wargamecompare.com/uk/deals"
@@ -80,29 +80,43 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
-   "title": "War Zone Nachmund: Vigilus Alone",
-   "url": "https://wargamecompare.com/uk/p/war-zone-nachmund-vigilus-alone",
-   "cents": 1669,
-   "currency": "GBP",
-   "store": "Zatu Games",
-   "image": "https://cdn.shopify.com/s/files/1/0635/4812/9501/products/15654.jpg?v=1723834293&width=200",
-   "refCents": 3250,
-   "refLabel": "RRP",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "UK",
    "title": "Path to Glory: Blighted Wilds",
    "url": "https://wargamecompare.com/uk/p/path-to-glory-blighted-wilds",
    "cents": 1725,
    "currency": "GBP",
    "store": "Marionville Models",
    "image": "https://cdn.shopify.com/s/files/1/0931/5267/4090/files/rn-image_picker_lib_temp_ce4bf706-fa2a-473f-87d9-9ed275bfc4b6.jpg?v=1764875006&width=200",
-   "refCents": 3365,
+   "refCents": 3358,
    "refLabel": "median store price",
    "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "UK",
+   "title": "Codex: Thousand Sons",
+   "url": "https://wargamecompare.com/uk/p/codex-thousand-sons",
+   "cents": 2000,
+   "currency": "GBP",
+   "store": "Lvl Up Gaming",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/60030102033_EngTSCodex01.jpg?v=1747501363&width=200",
+   "refCents": 3950,
+   "refLabel": "RRP",
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
+   "title": "Kill team: Approved Ops Card Pack 2025",
+   "url": "https://wargamecompare.com/au/p/kill-team-approved-operations-card-pack-2024",
+   "cents": 2000,
+   "currency": "AUD",
+   "store": "Turtle TCG",
+   "image": "https://cdn.shopify.com/s/files/1/0663/4301/0534/files/KillTeam-ApprovedOperationsCardPack2025.jpg?v=1757143862&width=200",
+   "refCents": 4000,
+   "refLabel": "RRP",
+   "savingPct": 50
   },
   {
    "kind": "deal",
@@ -171,20 +185,6 @@
    "store": "Gumnut",
    "image": "https://cdn.shopify.com/s/files/1/0552/1804/5102/files/60050210005_engLuminethRealmlordsWarscrollCards01.jpg?v=1774979779&width=200",
    "refCents": 5600,
-   "refLabel": "RRP",
-   "savingPct": 48
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "Datasheet Cards: Space Wolves",
-   "url": "https://wargamecompare.com/au/p/datasheet-cards-space-wolves",
-   "cents": 2900,
-   "currency": "AUD",
-   "store": "Gumnut",
-   "image": "https://cdn.shopify.com/s/files/1/0663/4301/0534/files/DatasheetCardsSpaceWolves.jpg?v=1751006952&width=200",
-   "refCents": 5550,
    "refLabel": "RRP",
    "savingPct": 48
   },
@@ -360,20 +360,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "US",
-   "title": "Blood Bowl: Chaos Dwarf Cards",
-   "url": "https://wargamecompare.com/us/p/blood-bowl-chaos-dwarf-cards",
-   "cents": 1759,
-   "currency": "USD",
-   "store": "Wargame Portal",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/2024_09_60050911001_BBChaosDwarfTeamCards04.jpg?v=1727535321&width=200",
-   "refCents": 3500,
-   "refLabel": "RRP",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "US",
    "title": "Broken Realms: Kragnos",
    "url": "https://wargamecompare.com/us/p/broken-realms-kragnos",
    "cents": 2000,
@@ -388,14 +374,14 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "US",
-   "title": "Broken Realms: Be'Lakor",
-   "url": "https://wargamecompare.com/us/p/broken-realms-belakor",
-   "cents": 2000,
+   "title": "Orruk Warclans: Marshcrawla Sloggoth",
+   "url": "https://wargamecompare.com/us/p/orruk-warclans-marshcrawla-sloggoth",
+   "cents": 3000,
    "currency": "USD",
-   "store": "Game Realm",
-   "image": "https://cdn.shopify.com/s/files/1/0133/7039/2634/products/https___trade.games-workshop.com_assets_2021_04_TR-80-36-60040299091-Broken_Realms_-Be_Lakor_ENG.jpg?v=1618647940&width=200",
-   "refCents": 4000,
-   "refLabel": "median store price",
+   "store": "ProSoul Games",
+   "image": "https://cdn.shopify.com/s/files/1/0635/4812/9501/products/14708.jpg?v=1723827226&width=200",
+   "refCents": 6000,
+   "refLabel": "RRP",
    "savingPct": 50
   },
   {
@@ -416,15 +402,15 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "US",
-   "title": "Astra Militarum Catachan Colonel",
-   "url": "https://wargamecompare.com/us/p/warhammer-40-000-store-anniversary-miniature-catachan-colonel",
-   "cents": 5000,
+   "title": "Battletome: Hedonites of Slaanesh",
+   "url": "https://wargamecompare.com/us/p/battletome-hedonites-of-slaanesh",
+   "cents": 2975,
    "currency": "USD",
-   "store": "Dio's Treasures",
-   "image": "https://cdn.shopify.com/s/files/1/0764/5718/1397/files/71YOzq740EL._AC_SL1080_dab14d11-a74e-4099-b7c1-c12aab076e06.jpg?v=1759583859&width=200",
-   "refCents": 9995,
+   "store": "Lazarus Games",
+   "image": "https://cdn.shopify.com/s/files/1/0635/4812/9501/products/21733.jpg?v=1723815357&width=200",
+   "refCents": 5790,
    "refLabel": "median store price",
-   "savingPct": 50
+   "savingPct": 49
   },
   {
    "kind": "deal",
@@ -439,6 +425,20 @@
    "refCents": 6200,
    "refLabel": "RRP",
    "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
+   "title": "Codex: Aeldari",
+   "url": "https://wargamecompare.com/us/p/codex-aeldari",
+   "cents": 2995,
+   "currency": "USD",
+   "store": "Lazarus Games",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/2025_01_60030104013_AeldariHBStdEdCodex1.jpg?v=1737821487&width=200",
+   "refCents": 5799,
+   "refLabel": "median store price",
+   "savingPct": 48
   }
  ]
 }
