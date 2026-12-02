@@ -109,7 +109,7 @@ test("the search box expands on focus, the search filters hide behind a Filters 
 test("the hero and the phone buy bar follow the cheapest price, and a checkout link says Go to checkout", () => {
   const page = readFileSync(new URL("../src/app/[region]/p/[slug]/page.tsx", import.meta.url), "utf8");
   assert.match(page, /const paidHero =/);
-  assert.match(page, /heroCheckout \? "Go to checkout" : `Buy at \$\{storeName\(b\.offer\.s\)\}`/);
+  assert.match(page, /heroCheckout \? "Go to checkout" : `Buy at \$\{storeName\(best\.s\)\}`/);
   assert.match(page, /Buy on eBay/);
   assert.match(readFileSync(new URL("../src/components/StickyBuyBar.tsx", import.meta.url), "utf8"), /isCheckoutLink\(href\) \? "Go to checkout" : "View deal"/);
 });
