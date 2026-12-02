@@ -15,6 +15,6 @@ const SIZE = {
 };
 
 /** The engine's stock pill (from MTG Compare): a dot and the words, green in stock, violet on pre-order, grey sold out. */
-export function StockPill({ state, size = "md", className = "", children }: { state: StockState; size?: keyof typeof SIZE; className?: string; children: React.ReactNode }) {
-  return <span className={className ? `${SIZE[size]} ${STYLE[state]} ${className}` : `${SIZE[size]} ${STYLE[state]}`}>{children}</span>;
+export function StockPill({ state, size = "md", className = "", title, children }: { state: StockState; size?: keyof typeof SIZE; className?: string; title?: string; children: React.ReactNode }) {
+  return <span className={className ? `${SIZE[size]} ${STYLE[state]} ${className}` : `${SIZE[size]} ${STYLE[state]}`} title={title}>{children}</span>;
 }
