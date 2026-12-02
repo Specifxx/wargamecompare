@@ -14,7 +14,7 @@ import {
   type Placement,
 } from "./affiliate";
 import { AMAZON_CLOCK, amazonLive, storeFor } from "./amazon-live";
-import { ebayFor, offersFor } from "./data";
+import { ebayFor, meta, offersFor } from "./data";
 import { formatPrice, REGIONS, type Region } from "./regions";
 import { isAwinLink } from "./awin";
 import { STORE_BY_KEY } from "./stores";
@@ -61,11 +61,13 @@ export interface PaidCart {
 }
 
 export interface PriceListData {
-  ebay: PaidRow & { title: string | null; price: string | null; ship: string | null; vs: string | null; found: boolean; cheapest: boolean; cart?: PaidCart };
+  ebay: PaidRow & { title: string | null; price: string | null; ship: string | null; vs: string | null; found: boolean; cheapest: boolean; /** when the eBay listing was last checked */ at: string | null; cart?: PaidCart };
   /** `found`: Amazon's own listing of this exact barcode (a /dp/ link), else a tagged search. */
-  amazon: (PaidRow & { found: boolean; live: AmazonLiveRow | null; cart?: PaidCart }) | null;
+  amazon: (PaidRow & { found: boolean; live: AmazonLiveRow | null; cheapest: boolean; cart?: PaidCart }) | null;
   stores: StoreRow[];
   wayland: PaidRow | null;
+  /** The site's last price check (meta.updatedAt): the stock pill reads "In stock as of X hours ago", never a bare "In stock". */
+  checkedAt: string | null;
 }
 
 /** An eBay price more than 25% under the cheapest store is a wrong product, never the cheapest. */
@@ -89,7 +91,7 @@ export function priceRows(p: Product, region: Region, surface: "product" | "quic
       : null;
   // The eBay row carries "Cheapest" when its delivered price is genuinely under the cheapest in-stock store (owner, 2026-11-18, withdrawing "eBay is
   // never the cheapest"): a new listing only (the import takes new Buy It Now), in the store's own currency, and never more than 25% under it
-  // (a wrong product, not a deal). Then the store row loses the badge; the order does not change.
+  // (a wrong product, not a deal). Then the store row loses the badge, and the cheapest row leads the list (PriceList.tsx).
   const ebayCheapest = !!(ebay && best && ebayRegion === region && total < best.p && total >= best.p * EBAY_MAX_UNDER_STORES);
   const at = <T extends string>(x: T) => `${surface}-${x}` as Placement;
   // The Creators API's own listing when this build fetched one (owner, 2026-11-05), else the tagged search; the price is
@@ -102,6 +104,13 @@ export function priceRows(p: Product, region: Region, surface: "product" | "quic
   const live = surface === "quickview" ? null : found;
   // Only with a live price (owner, 2026-11-12): an unpriced Amazon search row is not shown.
   const amazon = live && liveHref ? liveHref : null;
+  // Amazon's live price can be the cheapest too (DexCompare mobile review, 2026-12-02): the same 25% guard, and only when its
+  // price is in the region's own currency (NZ shows Amazon Australia's A$ price, never compared). One cheapest badge only:
+  // the cheaper of the two paid rows wins it, and the cheapest row leads the list (PriceList.tsx).
+  const amazonP = live && liveHref && storeFor(region) === region ? live.p : null;
+  const amazonCheapest = !!(amazonP != null && best && amazonP < best.p && amazonP >= best.p * EBAY_MAX_UNDER_STORES);
+  const ebayWins = ebayCheapest && (amazonP == null || total <= amazonP);
+  const amazonWins = amazonCheapest && (!ebay || total >= amazonP);
   const clock = AMAZON_CLOCK[storeFor(region)];
   const wayland = WAYLAND_REGIONS.includes(region) ? waylandSearchUrl(p.name) : null;
   const isBook = p.system === "black-library";
@@ -112,11 +121,13 @@ export function priceRows(p: Product, region: Region, surface: "product" | "quic
       href: ebay ? ebayAffiliateUrl(ebay.u, region, at("ebay")) : ebaySearchUrl(p.name, region, at("ebay")),
       placement: at("ebay"),
       found: !!ebay,
-      cheapest: ebayCheapest,
+      cheapest: ebayWins,
       title: ebay ? ebay.t : null,
       price: ebay ? formatPrice(total, ebayRegion) : null,
       ship: ebay ? (ebay.sh ? `Delivered, incl. ${formatPrice(ebay.sh, ebayRegion)} postage` : ebay.sh === 0 ? "Delivered, free postage" : "plus postage") : null,
       vs,
+      // The listing's own last-checked time: a stale pick keeps its last price and says how old it is (owner, 2026-12-02).
+      at: ebay ? ebay.at : null,
       // The price the row shows (delivered), in the eBay site's currency.
       // Every price row has an Add to cart (owner, 2026-11-17): the search row's line opens this tagged link and says "See today's price".
       cart: { title: p.name, image: p.image ?? null, priceCents: ebay ? total : 0, currency: REGIONS[ebayRegion].currency, productUrl: ebay ? ebay.u : ebaySearchUrl(p.name, region, at("ebay")) },
@@ -127,6 +138,7 @@ export function priceRows(p: Product, region: Region, surface: "product" | "quic
           href: amazon,
           placement: at("amazon"),
           found: !!liveHref,
+          cheapest: amazonWins,
           live: live && liveHref ? { price: formatPrice(live.p, storeFor(region)), at: live.at, timeZone: clock.timeZone, zoneLabel: clock.label } : null,
           cart: { title: p.name, image: p.image ?? null, priceCents: live && liveHref ? live.p : 0, currency: REGIONS[storeFor(region)].currency, productUrl: live && liveHref ? liveHref : amazon },
         }
@@ -136,7 +148,7 @@ export function priceRows(p: Product, region: Region, surface: "product" | "quic
       name: storeName(o.s),
       title: o.t,
       inStock: o.in,
-      cheapest: o.in && i === 0 && !ebayCheapest,
+      cheapest: o.in && i === 0 && !ebayWins && !amazonWins,
       price: o.in || !isBook ? formatPrice(o.p, region) : null,
       was: o.w && o.w > o.p && (o.in || !isBook) ? formatPrice(o.w, region) : null,
       code: activeStoreCode(o.u),
@@ -146,6 +158,7 @@ export function priceRows(p: Product, region: Region, surface: "product" | "quic
       ...(o.in ? { cart: { title: p.name, image: p.image ?? null, priceCents: o.p, currency: REGIONS[region].currency } } : {}),
     })),
     wayland: wayland ? { label: "Wayland Games", href: wayland, placement: at("wayland") } : null,
+    checkedAt: meta().updatedAt || null,
   };
 }
 
