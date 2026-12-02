@@ -43,6 +43,10 @@ export function Search({
   const [stock, setStock] = useState(true);
   const [sort, setSort] = useState("relevance");
   const [shown, setShown] = useState(60);
+  // BUG-04 (DexCompare mobile review, 2026-12-02): on a phone the filters hide behind a "Filters" button, so the results
+  // start on the first screen; from sm they stay out in the open, as before.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const activeFilterCount = (system ? 1 : 0) + (faction ? 1 : 0) + (type ? 1 : 0);
   const typeName = new Map(types);
   const factionName = new Map(factions);
 
@@ -105,7 +109,36 @@ export function Search({
           </svg>
           <input id="sq" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search kits, paints, codexes…" className="h-12 w-full min-w-0 rounded-full border border-line bg-surface pl-11 pr-4 text-base transition-colors placeholder:text-muted hover:border-ink/30" />
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+        <div className="mt-2.5 flex gap-2 sm:hidden">
+          <button type="button" className="btn-soft min-h-11 flex-1" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((v) => !v)}>
+            Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+          </button>
+          <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)} className={`${sel} flex-1`}>
+            <option value="relevance">Most stocked</option>
+            <option value="price">Cheapest</option>
+            <option value="saving">Biggest saving</option>
+          </select>
+        </div>
+        {filtersOpen && (
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:hidden">
+            <select aria-label="Game" value={system} onChange={(e) => setSystem(e.target.value)} className={sel}>
+              <option value="">All games</option>
+              {systems.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+            <select aria-label="Army" value={faction} onChange={(e) => setFaction(e.target.value)} className={sel}>
+              <option value="">All armies</option>
+              {factions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+            <select aria-label="Type" value={type} onChange={(e) => setType(e.target.value)} className={sel}>
+              <option value="">All types</option>
+              {types.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            </select>
+            <label className="chip col-span-2 min-h-11 cursor-pointer justify-center">
+              <input type="checkbox" checked={stock} onChange={(e) => setStock(e.target.checked)} className="h-4 w-4 accent-[rgb(var(--brand))]" /> In stock only
+            </label>
+          </div>
+        )}
+        <div className="hidden gap-2 sm:mt-2.5 sm:flex sm:flex-wrap">
           <select aria-label="Game" value={system} onChange={(e) => setSystem(e.target.value)} className={sel}>
             <option value="">All games</option>
             {systems.map(([v, l]) => <option key={v} value={v}>{l}</option>)}

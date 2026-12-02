@@ -125,15 +125,16 @@ async function main() {
         delete checked[c.product.id];
         found++;
       } else {
-        delete items[c.product.id];
+        // No match this run: keep the last price with its last-checked day (DexCompare mobile review, 2026-12-02 — a stale
+        // row beats an empty one), and note the check so the row is not searched again tomorrow.
         checked[c.product.id] = now;
       }
     }
   } finally {
-    // Listings older than four days are dropped (a listing that old has likely sold), and products that are gone.
-    const cutoff = Date.now() - 96 * 3_600_000;
+    // Products that are gone are dropped; a listing's age no longer drops it (DexCompare mobile review, 2026-12-02 — the last
+    // price stays with its last-checked day until a newer one arrives, so the row never goes empty).
     for (const m of Object.keys(state.items) as Market[])
-      for (const [pid, it] of Object.entries(state.items[m] ?? {})) if (Date.parse(it.at) < cutoff || !byId.has(pid)) delete state.items[m]![pid];
+      for (const [pid, it] of Object.entries(state.items[m] ?? {})) if (!byId.has(pid)) delete state.items[m]![pid];
     for (const m of Object.keys(state.checked ?? {}) as Market[])
       for (const pid of Object.keys(state.checked![m] ?? {})) if (!byId.has(pid)) delete state.checked![m]![pid];
     state.calls![today] = spentToday + spent;
