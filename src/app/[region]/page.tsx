@@ -83,6 +83,9 @@ export default function RegionHome({ params }: { params: { region: string } }) {
             </div>
             <RegionChips region={r.region} className="mt-4" />
             <nav aria-label="Jump to" className="mt-4 flex flex-wrap gap-2">
+              <Link href={`/${r.region}/compare-warhammer-prices`} prefetch={false} className="chip min-h-10 font-semibold">
+                <Icon name="tag" size={16} /> Compare Warhammer prices
+              </Link>
               <Link href={`/${r.region}/deals`} prefetch={false} className="chip min-h-10 font-semibold">
                 <Icon name="tag" size={16} /> Deals
               </Link>

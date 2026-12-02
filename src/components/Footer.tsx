@@ -16,6 +16,7 @@ export function footerColumns(r: Region): { title: string; links: FooterLink[] }
     {
       title: "Browse",
       links: [
+        { href: `/${r}/compare-warhammer-prices`, label: "Compare Warhammer prices" },
         ...SYSTEMS.filter((s) => s.slug !== "citadel")
           .slice(0, 4)
           .map((s) => ({ href: `/${r}/game/${s.slug}`, label: `${s.name} prices` })),
