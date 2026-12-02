@@ -5,6 +5,9 @@ import type { PriceListData, StoreRow } from "@/lib/price-rows";
 import { AMAZON_PRICE_DISCLAIMER, AmazonPrice } from "./AmazonPrice";
 import { OutboundLink } from "./OutboundLink";
 import { StockPill } from "./StockPill";
+import { LiveAgo } from "./LiveAgo";
+import { ago, agoShort } from "@/lib/time-ago";
+import { isCheckoutLink } from "@/lib/checkout-link";
 import { StoreVote } from "./StoreVote";
 import { BestTag } from "./BestTag";
 import { bestPriceHint, isPlainBest } from "@/lib/best-tag";
@@ -25,30 +28,38 @@ export const PIN_OUTLINE = {
   amazon: "",
   cheapest: "or-hl",
 } as const;
-const BADGE = "or-badge";
+/** The cheapest row's big BEST PRICE badge (DexCompare mobile review, BUG-02, 2026-12-02): whoever is cheapest — a store, eBay or
+ *  Amazon — is unmissable on a phone. */
+const BEST_BADGE = "or-best";
 /** Store rows past this many (price order) are drawn lean: store, stock, price, button (site review X1, 2026-11-10). */
 export const FULL_ROWS = 20;
 /** Rows shown before the "Show N more" fold. */
 const SHOWN = 8;
 
 /**
- * One region's price rows (lib/price-rows.ts), drawn the same on the product page and in the quick view. eBay is pinned first and
- * Amazon second, tagged "Ad" (no wording about the order: owner, 2026-10-30), drawn exactly like a store row (no tint, the store's
- * own button: owner, 2026-11-01, "blend in"); the stores under them stay sorted by price and the real cheapest keeps its badge and
- * the one red button. After eight store rows the rest fold under a "Show more" toggle, in-stock first.
+ * One region's price rows (lib/price-rows.ts), drawn the same on the product page and in the quick view. DexCompare mobile review
+ * (owner, 2026-12-02): the cheapest row leads the list with a big BEST PRICE badge, whoever it is; the other stores follow cheapest
+ * first; the paid rows that are not the cheapest sit in a clearly labelled "Sponsored" area below the stores, never above them.
+ * After eight store rows the rest fold under a "Show more" toggle, in-stock first.
  */
-export function PriceList({ ebay, amazon, stores, wayland, compact = false }: PriceListData & { compact?: boolean }) {
+export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = false }: PriceListData & { compact?: boolean }) {
   const limit = compact ? stores.length : SHOWN;
-  const more = stores.slice(limit);
-  const moreOpen = more.filter((o) => o.inStock).length;
   // The plain best price's "i" hint names the eBay row, which every list has (lib/best-tag.ts).
   const hint = bestPriceHint([{ brand: "ebay" }]);
+  const bestStore = stores.find((o) => o.cheapest) ?? null;
+  const restStores = stores.filter((o) => o !== bestStore);
+  // The cheapest row overall leads: a paid eBay/Amazon winner first, else the cheapest store.
+  const leadPaid = ebay.cheapest ? "ebay" : amazon?.cheapest ? "amazon" : null;
+  const leadStore = !leadPaid ? bestStore : null;
+  const visibleStores = leadStore ? [bestStore!, ...restStores.slice(0, limit - 1)] : restStores.slice(0, limit);
+  const moreStores = leadStore ? restStores.slice(limit - 1) : restStores.slice(limit);
+  const moreOpen = moreStores.filter((o) => o.inStock).length;
   const ebayRow = (
         <li className={`${ROW_GRID} ${ebay.cheapest ? PIN_OUTLINE.cheapest : PIN_OUTLINE.ebay}`} data-row="ebay">
           <div className="or-top">
             <span className="or-name">{ebay.label}</span>
             <span className="ad-pill">Ad</span>
-            {ebay.cheapest && <span className={BADGE}>Cheapest</span>}
+            {ebay.cheapest && <span className={BEST_BADGE}>★ Best price</span>}
           </div>
           <div className="or-host" title={ebay.title ?? undefined}>
             <StoreVote url={ebay.cart?.productUrl ?? ebay.href} name="eBay" className="-ml-1 mr-1 text-muted" />
@@ -56,13 +67,13 @@ export function PriceList({ ebay, amazon, stores, wayland, compact = false }: Pr
             {ebay.vs && <span className="text-muted"> · {ebay.vs}</span>}
           </div>
           <div className="or-stock">
-            {ebay.found ? <StockPill state="open">In stock</StockPill> : <SearchPill />}
+            {ebay.found ? <StockPill state="open" title={ebay.at ? `In stock as of ${ago(ebay.at)}` : undefined}>{ebay.at ? <>In stock as of <LiveAgo iso={ebay.at} initial={agoShort(ebay.at)} /></> : "In stock"}</StockPill> : <SearchPill />}
           </div>
           <div className="or-pc">
             {ebay.price ? (
               <>
                 <span className="tabular font-display text-lg font-bold leading-6">{ebay.price}</span>
-                <span className="truncate text-[11px] leading-4 text-muted sm:block sm:text-xs">{ebay.ship}</span>
+                <span className="truncate text-xs leading-4 text-muted sm:block">{ebay.ship}</span>
               </>
             ) : (
               <span className="block truncate text-sm leading-6 text-muted sm:text-xs">eBay sellers&rsquo; prices</span>
@@ -81,13 +92,14 @@ export function PriceList({ ebay, amazon, stores, wayland, compact = false }: Pr
             <div className="or-top">
               <span className="or-name">{amazon.label}</span>
               <span className="ad-pill">Ad</span>
+              {amazon.cheapest && <span className={BEST_BADGE}>★ Best price</span>}
             </div>
             <div className="or-host">
               <StoreVote url={amazon.href} name="Amazon" className="-ml-1 mr-1 text-muted" />
               {amazon.found ? "Amazon\u2019s own listing of this exact product; price and stock are Amazon\u2019s." : "Also check the price on Amazon: price and stock are Amazon\u2019s own."}
             </div>
             <div className="or-stock">
-              {amazon.live ? <StockPill state="open">In stock</StockPill> : <SearchPill />}
+              {amazon.live ? <StockPill state="open" title={`In stock as of ${ago(amazon.live.at)}`}>In stock as of <LiveAgo iso={amazon.live.at} initial={agoShort(amazon.live.at)} /></StockPill> : <SearchPill />}
             </div>
             <div className="or-pc">
               {amazon.live ? (
@@ -98,7 +110,7 @@ export function PriceList({ ebay, amazon, stores, wayland, compact = false }: Pr
             </div>
             <div className={ROW_ACTIONS}>
               {amazon.cart && <CartAddButton href={amazon.href} productUrl={amazon.cart.productUrl} storeName="Amazon" title={amazon.cart.title} priceCents={amazon.cart.priceCents} currency={amazon.cart.currency} image={amazon.cart.image} className="text-muted" />}
-              <OutboundLink href={amazon.href} rel={REL_PAID} retailer={amazon.label} placement={amazon.placement} className={`btn-amazon ${ROW_LINK}`}>
+              <OutboundLink href={amazon.href} rel={REL_PAID} retailer={amazon.label} placement={amazon.placement} className={`btn-soft ${ROW_LINK}`}>
                 {amazon.found ? "View deal" : "Check Amazon"} <span aria-hidden="true">↗</span>
               </OutboundLink>
             </div>
@@ -122,27 +134,39 @@ export function PriceList({ ebay, amazon, stores, wayland, compact = false }: Pr
             </OutboundLink>
           </li>
   ) : null;
-  // Owner, 2026-11-17 (final): eBay first, then Amazon, then Wayland (the other affiliated row), all above the stores. Never a paywall.
-  const paidRows = [
-    { k: "ebay", node: ebayRow },
-    { k: "amazon", node: amazonRow },
-    { k: "wayland", node: waylandRow },
-  ].filter((r) => r.node);
-  const byPrice = paidRows;
+  // The paid rows that are not the cheapest sit in the Sponsored area below the stores, never above them.
+  const sponsored = [
+    { k: "ebay", node: ebayRow, show: leadPaid !== "ebay" },
+    { k: "amazon", node: amazonRow, show: leadPaid !== "amazon" },
+    { k: "wayland", node: waylandRow, show: true },
+  ].filter((r) => r.node && r.show);
   return (
     <div className={`divide-y divide-line overflow-hidden ${compact ? "rounded-xl border border-line bg-surface" : "card"}`}>
+      <p className="px-4 pt-3 text-xs text-muted sm:px-5">Stores sorted by item price, cheapest first. Prices exclude shipping; eBay shows its delivered price.</p>
       <ul className="divide-y divide-line">
-        {/* eBay and Amazon work like a store row (owner, 2026-11-06): stock pill, thumbs, cart; on top, no outline (2026-11-12). */}
-        {byPrice.map((r) => (
-          <Fragment key={r.k}>{r.node}</Fragment>
+        {leadPaid === "ebay" && ebayRow}
+        {leadPaid === "amazon" && amazonRow}
+        {visibleStores.map((o, i) => (
+          <Row key={o.key} o={o} lean={i >= FULL_ROWS} hint={hint} checkedAt={checkedAt} />
         ))}
-        {stores.map((o, i) => (i < limit ? <Row key={o.key} o={o} lean={i >= FULL_ROWS} hint={hint} /> : null))}
       </ul>
-      {amazon?.live && <p className="px-4 py-2 text-[11px] leading-4 text-faint sm:px-5">* {AMAZON_PRICE_DISCLAIMER}</p>}
-      {more.length > 0 && (
-        <MoreRows label={moreOpen > 0 ? `Show ${more.length} more ${more.length === 1 ? "store" : "stores"} (${moreOpen} in stock)` : `Show ${more.length} more sold out`}>
-          {more.map((o, i) => (
-            <Row key={o.key} o={o} lean={limit + i >= FULL_ROWS} hint={hint} />
+      {sponsored.length > 0 && (
+        <div className="border-t border-line px-4 py-3 sm:px-5" aria-label="Sponsored">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
+            Sponsored <span className="font-normal normal-case tracking-normal">· paid links: we may earn a commission, and they never decide the order above</span>
+          </p>
+          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+            {sponsored.map((r) => (
+              <Fragment key={r.k}>{r.node}</Fragment>
+            ))}
+          </ul>
+        </div>
+      )}
+      {amazon?.live && <p className="px-4 py-2 text-xs leading-4 text-faint sm:px-5">* {AMAZON_PRICE_DISCLAIMER}</p>}
+      {moreStores.length > 0 && (
+        <MoreRows label={moreOpen > 0 ? `Show ${moreStores.length} more ${moreStores.length === 1 ? "store" : "stores"} (${moreOpen} in stock)` : `Show ${moreStores.length} more sold out`}>
+          {moreStores.map((o, i) => (
+            <Row key={o.key} o={o} lean={limit + i >= FULL_ROWS} hint={hint} checkedAt={checkedAt} />
           ))}
         </MoreRows>
       )}
@@ -150,18 +174,21 @@ export function PriceList({ ebay, amazon, stores, wayland, compact = false }: Pr
   );
 }
 
-function Row({ o, lean = false, hint = null }: { o: StoreRow; lean?: boolean; hint?: string | null }) {
-  if (lean && !o.cheapest) return <LeanRow o={o} />;
-  // The cheapest row is plain when its store pays us nothing (owner, 2026-11-18): the small "Best price" tag, no highlight, no red button.
+function Row({ o, lean = false, hint = null, checkedAt = null }: { o: StoreRow; lean?: boolean; hint?: string | null; checkedAt?: string | null }) {
+  if (lean && !o.cheapest) return <LeanRow o={o} checkedAt={checkedAt} />;
+  // The cheapest row is plain when its store pays us nothing (owner, 2026-11-18): the big BEST PRICE badge with the "i" hint, no highlight, no red button.
   const plain = o.cheapest && isPlainBest({ paid: isAwinLink(o.href) });
   const loud = o.cheapest && !plain;
+  // BUG-01: a link that opens the store's checkout says so on the button, never a bare "View deal".
+  const checkout = o.inStock && isCheckoutLink(o.href);
+  const label = o.inStock ? (checkout ? "Go to checkout" : "View deal") : "View";
   return (
     <li data-offer-row="" className={loud ? "or-row or-hl" : "or-row"}>
       <div className="or-top">
         <span className="or-name">{o.name}</span>
-        {loud && <span className={BADGE}>Cheapest</span>}
-        {plain && <BestTag hint={hint} />}
-        {isAwinLink(o.href) && <span className="text-[11px] text-faint">Paid link</span>}
+        {loud && <span className={BEST_BADGE}>★ Best price</span>}
+        {plain && <BestTag big hint={hint} />}
+        {isAwinLink(o.href) && <span className="text-xs text-faint">Paid link</span>}
       </div>
       <div className="or-host" title={o.title}>
         <StoreVote url={o.vote} name={o.name} className="-ml-1 mr-1 text-muted" />
@@ -173,7 +200,9 @@ function Row({ o, lean = false, hint = null }: { o: StoreRow; lean?: boolean; hi
         )}
       </div>
       <div className="or-stock">
-        <StockPill state={o.inStock ? "open" : "soldout"}>{o.inStock ? "In stock" : "Sold out"}</StockPill>
+        <StockPill state={o.inStock ? "open" : "soldout"} title={o.inStock && checkedAt ? `In stock as of ${ago(checkedAt)}` : undefined}>
+          {o.inStock && checkedAt ? <>In stock as of <LiveAgo iso={checkedAt} initial={agoShort(checkedAt)} /></> : o.inStock ? "In stock" : "Sold out"}
+        </StockPill>
       </div>
       <div className="or-pc">
         {o.price ? (
@@ -189,7 +218,7 @@ function Row({ o, lean = false, hint = null }: { o: StoreRow; lean?: boolean; hi
           <CartAddButton href={o.href} productUrl={o.vote} storeName={o.name} title={o.cart.title} priceCents={o.cart.priceCents} currency={o.cart.currency} image={o.cart.image} className="text-muted" />
         )}
         <OutboundLink href={o.href} rel={storeRel(o.href)} retailer={o.name} placement={o.placement} className={`${loud ? "btn-primary" : o.inStock ? "btn-soft" : "btn-ghost"} or-btn`}>
-          {o.inStock ? "View deal" : "View"} <span aria-hidden="true">↗</span>
+          {label} <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
       {plain && hint && <p className="or-hint" role="note">{hint}</p>}
@@ -201,28 +230,32 @@ function Row({ o, lean = false, hint = null }: { o: StoreRow; lean?: boolean; hi
  * A store row past FULL_ROWS: the store, its stock, its price and its button (no thumbs, cart or listing title; a paid link's label and a store's code stay). Still a real
  * row with its link in the server HTML, on the full row's grid so the columns line up (site review X1, 2026-11-10).
  */
-function LeanRow({ o }: { o: StoreRow }) {
+function LeanRow({ o, checkedAt = null }: { o: StoreRow; checkedAt?: string | null }) {
+  const checkout = o.inStock && isCheckoutLink(o.href);
+  const label = o.inStock ? (checkout ? "Go to checkout" : "View deal") : "View";
   return (
     <li data-offer-row="" data-lean="" data-open={o.inStock ? "" : undefined} className="or-row or-lean">
       <div className="or-top">
         <span className="or-name">{o.name}</span>
         {/* The disclosure stays beside a paid link, and a store's code stays beside its price, lean or not. */}
-        {isAwinLink(o.href) && <span className="text-[11px] text-faint">Paid link</span>}
+        {isAwinLink(o.href) && <span className="text-xs text-faint">Paid link</span>}
         {o.code && (
-          <span className="truncate text-[11px] font-semibold text-brand-strong" title={`Checked ${o.code.checked}`}>
+          <span className="truncate text-xs font-semibold text-brand-strong" title={`Checked ${o.code.checked}`}>
             {o.code.offer}, code <span className="font-mono">{o.code.code}</span>
           </span>
         )}
       </div>
       <div className="or-stock">
-        <StockPill state={o.inStock ? "open" : "soldout"}>{o.inStock ? "In stock" : "Sold out"}</StockPill>
+        <StockPill state={o.inStock ? "open" : "soldout"} title={o.inStock && checkedAt ? `In stock as of ${ago(checkedAt)}` : undefined}>
+          {o.inStock && checkedAt ? <>In stock as of <LiveAgo iso={checkedAt} initial={agoShort(checkedAt)} /></> : o.inStock ? "In stock" : "Sold out"}
+        </StockPill>
       </div>
       <div className="or-pc">
         {o.price ? <span className={o.inStock ? "or-price" : "or-price text-faint line-through decoration-1"}>{o.price}</span> : <span className="block text-sm leading-6 text-muted sm:text-xs">No price</span>}
       </div>
       <div className="or-act">
         <OutboundLink href={o.href} rel={storeRel(o.href)} retailer={o.name} placement={o.placement} className={`${o.inStock ? "btn-soft" : "btn-ghost"} or-btn`}>
-          {o.inStock ? "View deal" : "View"} <span aria-hidden="true">↗</span>
+          {label} <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
     </li>
@@ -254,8 +287,8 @@ export function PriceListNote({ children }: { children?: ReactNode }) {
     <details className="mt-3 text-sm text-muted">
       <summary className="cursor-pointer font-semibold text-ink">How these prices work</summary>
       <div className="mt-2 space-y-2 leading-6">
-        <p>Store rows are the stores&rsquo; own listed prices, read from their websites today and sorted by price with in-stock stores first. The cheapest store you can buy from now is marked. Prices are in the country&rsquo;s own currency and never converted.</p>
-        <p>eBay and Amazon are paid links, labelled Ad: they are never counted as a store and never change the stores&rsquo; order. An eBay row is marked &ldquo;Cheapest&rdquo; only when its delivered price is genuinely below every store&rsquo;s. Some store links carry a store&rsquo;s own referral code; what we earn never decides the order.</p>
+        <p>Store rows are the stores&rsquo; own listed prices, read from their websites today and sorted by price with in-stock stores first. The cheapest row you can buy from now — a store, eBay or Amazon — leads the list with a BEST PRICE badge. Prices are in the country&rsquo;s own currency and never converted.</p>
+        <p>eBay and Amazon are paid links, labelled Ad, in a Sponsored area below the stores: they are never counted as a store and never decide the stores&rsquo; order. An eBay row is marked cheapest only when its delivered price is genuinely below every store&rsquo;s. Some store links carry a store&rsquo;s own referral code; what we earn never decides the order.</p>
         <p>WargameCompare is run by two people, Bill and George. <a href="/about" className="font-semibold text-ink underline">Who we are and what the site costs</a>.</p>
         {children}
       </div>
