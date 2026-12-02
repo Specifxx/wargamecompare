@@ -1,5 +1,6 @@
-// Owner, 2026-11-18: a cheapest row that is a plain store gets a small neutral "Best price" tag, not the green highlight, "Cheapest"
-// badge or red button; an affiliate (Awin) cheapest row keeps all three; the hint shows only when the list has an eBay row.
+// Owner, 2026-11-18: a cheapest row that is a plain store gets the big BEST PRICE badge with the "i" hint, not the green
+// highlight or red button; an affiliate (Awin) cheapest row keeps the highlight, the badge and the button; the hint shows
+// only when the list has an eBay row. Owner, 2026-12-02 (DexCompare mobile review, BUG-02): the cheapest row leads.
 import test from "node:test";
 import assert from "node:assert/strict";
 import React, { createElement } from "react";
@@ -26,25 +27,26 @@ const store = (over: Partial<StoreRow>): StoreRow => ({
   ...over,
 });
 const data = (stores: StoreRow[]): PriceListData => ({
-  ebay: { label: "eBay", href: "https://www.ebay.com/sch/i.html?_nkw=x", placement: "ebay" as never, title: null, price: null, ship: null, vs: null, found: false, cheapest: false },
+  ebay: { label: "eBay", href: "https://www.ebay.com/sch/i.html?_nkw=x", placement: "ebay" as never, title: null, price: null, ship: null, vs: null, found: false, cheapest: false, at: null },
   amazon: null,
   stores,
   wayland: null,
+  checkedAt: null,
 });
 const html = (stores: StoreRow[]) => renderToStaticMarkup(createElement(PriceList, data(stores)));
 
-test("a plain cheapest store has the Best price tag, no highlight, no Cheapest badge, no red button, and its price", () => {
+test("a plain cheapest store leads the list with the big BEST PRICE badge and no highlight", () => {
   const out = html([store({})]);
   assert.match(out, /data-best-tag/);
-  assert.match(out, />Best price</);
+  assert.match(out, /★ Best price/);
   assert.doesNotMatch(out, /or-hl|or-badge|btn-primary/);
   assert.match(out, /\$100\.00/);
 });
 
-test("an affiliate cheapest store keeps the highlight, the badge and the button", () => {
+test("an affiliate cheapest store keeps the highlight, the big BEST PRICE badge and the button", () => {
   const out = html([store({ href: "https://www.awin1.com/cread.php?awinmid=1&ued=x" })]);
   assert.match(out, /or-row or-hl/);
-  assert.match(out, /or-badge[^>]*>Cheapest</);
+  assert.match(out, /or-best[^>]*>★ Best price</);
   assert.match(out, /btn-primary/);
   assert.doesNotMatch(out, /data-best-tag/);
 });

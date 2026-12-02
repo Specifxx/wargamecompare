@@ -79,7 +79,8 @@ export function Header({ region }: { region: Region | null }) {
             </OutboundLink>
           }
         </nav>
-        <div className="hdr-search min-w-0 flex-1 xl:ml-auto xl:w-40 xl:flex-none 2xl:w-64">{region ? <SearchBox region={region} size="sm" /> : <SoftSearchBox />}</div>
+        {/* The box widens while it has focus (DexCompare mobile review, BUG-03, 2026-12-02), so the typed text stays visible. */}
+        <div className="hdr-search min-w-0 flex-1 transition-all xl:ml-auto xl:w-40 xl:flex-none xl:focus-within:w-80 2xl:w-64 2xl:focus-within:w-96">{region ? <SearchBox region={region} size="sm" /> : <SoftSearchBox />}</div>
         {/* Below sm the theme switch moves into the menu (MenuAccount), giving its place to Sign in. */}
         <ThemeToggle className="hidden sm:inline-flex" />
         {region ? <RegionSwitcher region={region} compact /> : <SoftRegionSwitcher />}
