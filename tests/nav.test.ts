@@ -41,18 +41,21 @@ test("the one ad block: below every page's content and above the footer, labelle
   for (const f of ["src/app/[region]/page.tsx", "src/components/HubPage.tsx", "src/app/[region]/p/[slug]/page.tsx", "src/app/[region]/deals/page.tsx", "src/app/[region]/new-releases/page.tsx", "src/app/[region]/guides/[slug]/page.tsx"]) assert.doesNotMatch(read(f), /<EbayStrip|<EbayBox|<InlineAds/, f);
 });
 
-test("eBay goes first: pinned above the store rows and beside the best price, never the Cheapest badge", () => {
+test("the cheapest row leads the list and the paid rows sit in a labelled Sponsored area below the stores (owner, 2026-12-02)", () => {
   const page = read("src/app/[region]/p/[slug]/page.tsx");
   // The rows are drawn by PriceList (shared with the quick view) from lib/price-rows.ts.
   assert.match(page, /<PriceList \{\.\.\.priceRows\(p, region, "product"\)\} \/>/);
   const list = read("src/components/PriceList.tsx");
-  const ebayRow = list.indexOf("placement={ebay.placement}");
-  const amazonRow = list.indexOf("placement={amazon.placement}");
-  assert.ok(ebayRow > 0 && ebayRow < amazonRow && amazonRow < list.indexOf("stores.map("), "eBay first, Amazon second, then the stores");
+  // The cheapest row overall leads (a paid winner or the cheapest store); the paid rows that are not the cheapest
+  // render in the Sponsored area after the stores, with the big BEST PRICE badge on the cheapest.
+  assert.match(list, /const leadPaid = ebay\.cheapest \? "ebay" : amazon\?\.cheapest \? "amazon" : null;/);
+  assert.match(list, /aria-label="Sponsored"/);
+  assert.ok(list.indexOf("visibleStores.map") < list.indexOf('aria-label="Sponsored"'), "stores before the Sponsored area");
+  assert.match(list, /★ Best price/);
+  assert.doesNotMatch(list, />Cheapest</);
   for (const s of [page, list]) assert.doesNotMatch(s, /Shown first/); // owner, 2026-10-30: no wording about the order
   assert.match(page, /placement="product-best-ebay"/);
-  assert.match(read("src/lib/price-rows.ts"), /cheapest: o\.in && i === 0/);
-  assert.match(list, /loud && <span[^>]*>Cheapest</);
+  assert.match(read("src/lib/price-rows.ts"), /cheapest: o\.in && i === 0 && !ebayWins && !amazonWins,/);
   assert.match(read("src/components/Search.tsx"), /placement="browse-ebay"/);
 });
 
