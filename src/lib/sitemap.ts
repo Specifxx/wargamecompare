@@ -1,4 +1,5 @@
 import { FACTIONS, SYSTEMS, TYPES } from "@/lib/catalog";
+import { COMPARE_PAGES, compareItems } from "@/lib/compare-pages";
 import { demandProductIds, meta, summariesFor } from "@/lib/data";
 import { GUIDES } from "@/lib/guides";
 import { detailIndexed, hubIndexable, sitemapProducts } from "@/lib/index-tiers";
@@ -47,6 +48,8 @@ export function sitemapPart(part: string): SitemapUrl[] | null {
   if (detailIndexed(region)) for (const g of GUIDES) at(`/guides/${g.slug}`);
   for (const s of storesInMarket(r.market)) if (all.filter((x) => x.bestStore === s.key && x.stores >= 2).length >= 6) at(`/stores/${s.key}`);
   for (const s of SYSTEMS) if (hubIndexable(all.filter((x) => x.product.system === s.slug))) at(`/game/${s.slug}`);
+  // "Compare [thing] prices" landing pages (lib/compare-pages.ts): a hub earns its place the same way a game hub does.
+  for (const p of COMPARE_PAGES) if (hubIndexable(compareItems(p, region))) at(`/${p.slug}`);
   for (const f of FACTIONS) if (hubIndexable(all.filter((x) => x.product.faction === f.slug))) at(`/faction/${f.slug}`);
   for (const t of TYPES) if (hubIndexable(all.filter((x) => x.product.type === t.slug))) at(`/type/${t.slug}`);
   // At most SITEMAP_PRODUCTS per region (SEO-5): demand first, then the most widely stocked.
