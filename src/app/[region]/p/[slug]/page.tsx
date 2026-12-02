@@ -31,6 +31,7 @@ import { culledType, ebayFor, historyFor, meta, offersFor, product, productAsksI
 import { thumb } from "@/lib/images";
 import { productIndexable } from "@/lib/index-tiers";
 import { paidAlternativeFor, priceRows } from "@/lib/price-rows";
+import { isCheckoutLink } from "@/lib/checkout-link";
 import { regionOr404 } from "@/lib/page";
 import { formatPrice, REGIONS, type Region } from "@/lib/regions";
 import { jsonLd, ogFor, regionAlternates } from "@/lib/seo";
@@ -98,6 +99,15 @@ export default function ProductPage({ params }: { params: { region: string; slug
   const ebayCurrencyRegion: Region = region === "nz" ? "au" : region;
   const rows = priceRows(p, region, "product");
   const bestHref = best ? storeUrl(best.u, dealForHost(new URL(best.u).hostname)?.ref, { checkout: best.in }) : null;
+  // The cheapest-price header matches the table (DexCompare mobile review, 2026-12-02): when eBay or Amazon is genuinely
+  // cheapest, the hero shows that price with the big BEST PRICE badge, and the phone bar follows it.
+  const paidHero =
+    rows.ebay.cheapest && rows.ebay.price
+      ? { name: "eBay", price: rows.ebay.price, href: rows.ebay.href, label: "Buy on eBay" }
+      : rows.amazon?.cheapest && rows.amazon.live
+        ? { name: "Amazon", price: rows.amazon.live.price, href: rows.amazon.href, label: "Buy on Amazon" }
+        : null;
+  const heroCheckout = !!bestHref && isCheckoutLink(bestHref);
   const inStock = offers.filter((o) => o.in).length;
   const history = historyFor(p.id, region);
   const ld =
@@ -170,8 +180,9 @@ export default function ProductPage({ params }: { params: { region: string; slug
                   <Flag code={region} /> Best price in {r.inName}
                 </p>
                 <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="tabular font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{formatPrice(best.p, region)}</span>
-                  <span className="text-muted">at {storeName(best.s)}</span>
+                  <span className="tabular font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{paidHero?.price ?? formatPrice(best.p, region)}</span>
+                  <span className="text-muted">at {paidHero?.name ?? storeName(best.s)}</span>
+                  {paidHero && <span className="or-best">★ Best price</span>}
                 </div>
                 {rrp && rrp > best.p && (
                   <p className="mt-1.5 text-sm">
@@ -180,13 +191,21 @@ export default function ProductPage({ params }: { params: { region: string; slug
                   </p>
                 )}
                 <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <OutboundLink href={bestHref} rel={storeRel(bestHref)} retailer={storeName(best.s)} placement="product-best" className="btn-primary min-h-12 px-6 text-base">
-                    Buy at {storeName(best.s)} <span aria-hidden="true">↗</span>
-                  </OutboundLink>
-                  <OutboundLink href={ebay ? ebayAffiliateUrl(ebay.u, region, "product-best-ebay") : ebaySearchUrl(p.name, region, "product-best-ebay")} rel={REL_PAID} retailer={ebayLabel(region)} placement="product-best-ebay" className="btn-ad min-h-12 px-5 text-base">
-                    {ebay ? `Or ${formatPrice(ebay.p + (ebay.sh ?? 0), ebayCurrencyRegion)}${ebay.sh == null ? " + postage" : " delivered"} on eBay` : "Compare on eBay"}
-                  </OutboundLink>
-                  <span className="ad-pill">Ad</span>
+                  {paidHero ? (
+                    <OutboundLink href={paidHero.href} rel={REL_PAID} retailer={paidHero.name} placement="product-best" className="btn-primary min-h-12 px-6 text-base">
+                      {paidHero.label} <span aria-hidden="true">↗</span>
+                    </OutboundLink>
+                  ) : (
+                    <>
+                      <OutboundLink href={bestHref} rel={storeRel(bestHref)} retailer={storeName(best.s)} placement="product-best" className="btn-primary min-h-12 px-6 text-base">
+                        {heroCheckout ? "Go to checkout" : `Buy at ${storeName(best.s)}`} <span aria-hidden="true">↗</span>
+                      </OutboundLink>
+                      <OutboundLink href={ebay ? ebayAffiliateUrl(ebay.u, region, "product-best-ebay") : ebaySearchUrl(p.name, region, "product-best-ebay")} rel={REL_PAID} retailer={ebayLabel(region)} placement="product-best-ebay" className="btn-ad min-h-12 px-5 text-base">
+                        {ebay ? `Or ${formatPrice(ebay.p + (ebay.sh ?? 0), ebayCurrencyRegion)}${ebay.sh == null ? " + postage" : " delivered"} on eBay` : "Compare on eBay"}
+                      </OutboundLink>
+                      <span className="ad-pill">Ad</span>
+                    </>
+                  )}
                   <StoreCode code={activeStoreCode(best.u)} />
                 </div>
                 {(() => {
@@ -194,7 +213,7 @@ export default function ProductPage({ params }: { params: { region: string; slug
                   const alt = paidAlternativeFor(p, region, "product-best-alt", false);
                   return alt ? <PaidAlt className="mt-3 text-sm" price={formatPrice(alt.c.p, region)} name={alt.c.name} note={alt.c.note} pctMore={alt.pctMore} href={alt.c.href} at={alt.c.at} placement="product-best-alt" /> : null;
                 })()}
-                <p className="mt-3 text-xs text-faint">Item price only; shipping is added at the store&rsquo;s checkout. {r.taxNote}</p>
+                <p className="mt-3 text-xs text-faint">{paidHero?.name === "eBay" ? "Delivered price, postage included. " : "Item price only; shipping is added at the store\u2019s checkout. "}{r.taxNote}</p>
                 <a href="#prices" className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
                   Compare all {offers.length} {offers.length === 1 ? "price" : "prices"} ↓
                 </a>
@@ -235,7 +254,7 @@ export default function ProductPage({ params }: { params: { region: string; slug
           <ReportPrice product={`${p.name}${p.code ? ` (${p.code})` : ""}`} region={r.short} buttonClassName="btn-ghost" summaryClassName="tool-btn" stores={rows.stores.map((x) => ({ name: x.name, price: x.price ?? "sold out" }))} />
         </div>
         <p className="mt-3 text-xs text-faint">
-          eBay and Amazon are pinned first as labelled ads; the stores under them are sorted by price, in stock first, never by what we earn. {EBAY_DISCLOSURE} {amazon ? AMAZON_DISCLOSURE : ""}
+          The cheapest row leads the list; the other paid rows (eBay, Amazon, Wayland) sit in a labelled Sponsored area below the stores. Stores are sorted by price, in stock first, never by what we earn. {EBAY_DISCLOSURE} {amazon ? AMAZON_DISCLOSURE : ""}
         </p>
       </Section>
 
@@ -267,7 +286,7 @@ export default function ProductPage({ params }: { params: { region: string; slug
       {best && bestHref && (() => {
         // The phone bar has no eBay button, so eBay counts here (lib/price-rows.ts paidAlternativeFor).
         const alt = paidAlternativeFor(p, region, "product-sticky-alt", true);
-        return <StickyBuyBar price={formatPrice(best.p, region)} store={storeName(best.s)} href={bestHref} alt={alt ? { ...alt, price: formatPrice(alt.c.p, region) } : null} />;
+        return <StickyBuyBar price={paidHero?.price ?? formatPrice(best.p, region)} store={paidHero?.name ?? storeName(best.s)} href={paidHero?.href ?? bestHref} alt={alt ? { ...alt, price: formatPrice(alt.c.p, region) } : null} />;
       })()}
 
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />}

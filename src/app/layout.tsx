@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${sans.variable}`} data-festive={CHRISTMAS_FESTIVE_LAYER ? "" : undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT + SEASON_BOOT_SCRIPT + REGION_BOOT_SCRIPT + HOME_REGION_SCRIPT }} />
-        {/* Premium members see no ads (lib/premium-member.ts): data-adfree on <html> before first paint. */}
+        {/* Premium keeps the ads (owner, 2026-12-01): ADFREE_BOOT_SCRIPT is a no-op and AdFreeSync clears any flag left by an older build. */}
         <script dangerouslySetInnerHTML={{ __html: ADFREE_BOOT_SCRIPT }} />
         {/* Product photos are the stores' own, on Shopify's CDN: warming that connection is the cheapest LCP win there is. */}
         <link rel="preconnect" href="https://cdn.shopify.com" />

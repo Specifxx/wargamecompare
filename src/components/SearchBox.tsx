@@ -75,6 +75,7 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
   const sheet = !big && !desktop; // the header's box below lg
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [active, setActive] = useState(-1);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -279,7 +280,7 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
         }
         goAll();
       }}
-      className={`relative flex w-full items-center gap-2 rounded-full border border-line bg-surface transition-shadow focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/15 ${big ? "p-1.5 pl-5 shadow-lift" : "h-11 px-3.5 lg:h-10"}`}
+      className={`relative flex w-full items-center gap-2 rounded-full border border-line bg-surface transition-shadow focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/15 ${big ? "p-1.5 pl-5 shadow-lift" : focused ? "h-12 px-3.5 shadow-lift" : "h-11 px-3.5 lg:h-10"}`}
     >
       <Icon name="search" size={big ? 20 : 16} className="text-faint" />
       <input
@@ -294,9 +295,13 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
         }}
         onFocus={() => {
           warm();
+          setFocused(true);
           if (term) setOpen(true);
         }}
-        onBlur={close}
+        onBlur={() => {
+          close();
+          setFocused(false);
+        }}
         onKeyDown={onKeyDown}
         autoFocus={autoFocus}
         type="search"
@@ -309,7 +314,7 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
         aria-activedescendant={visible && act >= 0 ? optionId(act) : undefined}
         placeholder={big ? "Combat Patrol, Intercessors, Contrast paint…" : "Search kits, paints, codexes…"}
         aria-label="Search products"
-        className={`min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-faint ${big ? "py-2 text-base" : "text-base lg:text-sm"}`}
+        className={`min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-faint ${big || focused ? "py-2 text-base" : "text-base lg:text-sm"}`}
       />
       <span className="sr-only" aria-live="polite">
         {status}
