@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { ebayRowShown, endUserContext, intervalHours, listingMatches, pickBest, plan, searchFilter, searchQuery, SHARE } from "../src/lib/import/ebay";
 import type { Product } from "../src/lib/types";
 
@@ -77,4 +78,13 @@ test("eBay rows come from local sellers with known postage (visitor feedback, 20
   const c = (id: string) => ({ product: P(id), market: "AU" as const, ref: 9000, stores: 3 });
   const out = plan([c("old"), c("local")], { updatedAt: null, items: { AU: { old: row(800), local: row(800, "AU") } } } as never, 100, now);
   assert.deepEqual(out.map((x) => x.product.id), ["old"]);
+});
+
+test("a search that finds nothing keeps the last price, stamped with its last-checked time", () => {
+  const imp = readFileSync(new URL("../scripts/ebay.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(imp, /else \{\s*\n\s*delete items\[c\.product\.id\];/);
+  const rows = readFileSync(new URL("../src/lib/price-rows.ts", import.meta.url), "utf8");
+  assert.match(rows, /at: string \| null/);
+  const list = readFileSync(new URL("../src/components/PriceList.tsx", import.meta.url), "utf8");
+  assert.match(list, /In stock as of <LiveAgo iso=\{ebay\.at\}/);
 });
