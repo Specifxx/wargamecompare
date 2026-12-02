@@ -156,11 +156,11 @@ export function QuickView() {
       <button type="button" aria-label="Close" tabIndex={-1} className="qv-backdrop absolute inset-0 bg-black/55 backdrop-blur-[2px]" onClick={close} />
       <div className="qv-panel relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-lift sm:rounded-2xl">
         <div className="flex items-start gap-4 border-b border-line p-4 sm:p-5">
-          <div className="plate relative h-24 w-24 shrink-0 sm:h-28 sm:w-28">
+          <div className="plate relative h-28 w-28 shrink-0 sm:h-32 sm:w-32">
             {img ? <img src={img} alt="" className="absolute inset-0 h-full w-full object-contain p-2 mix-blend-multiply" /> : <div className="flex h-full items-center justify-center text-xs text-sold">No photo</div>}
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-lg font-bold leading-snug tracking-tight sm:text-xl">{name || <span className="qv-shimmer inline-block h-5 w-48 rounded" />}</h2>
+            <h2 className="font-display text-xl font-bold leading-snug tracking-tight sm:text-2xl">{name || <span className="qv-shimmer inline-block h-5 w-48 rounded" />}</h2>
             {got && (
               <p className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted">
                 <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold ${got.inStock > 0 ? "bg-open-soft text-open" : "bg-sold-soft text-sold"}`}>
@@ -183,15 +183,17 @@ export function QuickView() {
             <Skeleton />
           ) : data ? (
             <>
-              <PriceList {...data.rows} compact />
+              {/* The eBay ad strip leads the prices (2026-12-02: ads at the point of decision, above the rows; below the list it sat
+                  under every store row and was never seen). */}
               {data.ebayAds && isRegion(regionOf(head.api)) && <QuickEbayAds data={data.ebayAds} region={regionOf(head.api) as Region} />}
+              <PriceList {...data.rows} compact />
             </>
           ) : (
             <p className="rounded-xl border border-line p-4 text-sm text-muted">Prices did not load. The full page has every store&rsquo;s price.</p>
           )}
         </div>
         <div className="border-t border-line p-4 sm:px-5">
-          <Link href={head.href} onClick={hide} data-quickview-fullpage className="btn-primary flex min-h-11 w-full justify-center px-5 py-2.5 text-[15px]">
+          <Link href={head.href} onClick={hide} data-quickview-fullpage className="btn-primary flex min-h-12 w-full justify-center px-5 py-3 text-base">
             See full page: price history and details <span aria-hidden>→</span>
           </Link>
         </div>
@@ -204,12 +206,12 @@ function Skeleton() {
   return (
     <div className="divide-y divide-line overflow-hidden rounded-xl border border-line" aria-label="Loading prices" aria-busy="true">
       {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className="flex items-center gap-3 px-4 py-3">
+        <div key={i} className="flex items-center gap-3 px-4 py-4">
           <div className="flex-1 space-y-1.5">
             <div className="qv-shimmer h-3.5 w-1/3 rounded" />
             <div className="qv-shimmer h-2.5 w-1/2 rounded" />
           </div>
-          <div className="qv-shimmer h-8 w-20 rounded-full" />
+          <div className="qv-shimmer h-10 w-24 rounded-full" />
         </div>
       ))}
     </div>
