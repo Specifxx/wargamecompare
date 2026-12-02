@@ -125,7 +125,9 @@ async function main() {
         delete checked[c.product.id];
         found++;
       } else {
-        delete items[c.product.id];
+        // Owner, 2026-12-02: a search that finds nothing keeps the last price, stamped with the day it was last
+        // checked, rather than an empty row. The listing may have ended; the row says how old its price is.
+        // (The 96 h purge in the finally block is the outer bound: older than that, the row goes.)
         checked[c.product.id] = now;
       }
     }
