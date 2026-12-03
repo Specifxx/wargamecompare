@@ -20,7 +20,15 @@ import { useSoftRegion } from "./SoftRegion";
 
 const TILE = "group flex h-full flex-col rounded-lg border border-line bg-surface p-2 transition-colors hover:border-ink/40";
 
-export function InlineAds({ tiles: data }: { tiles: AdTiles }) {
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const INLINE_ADS_ON = false;
+
+export function InlineAds(props: { tiles: AdTiles }) {
+  if (!INLINE_ADS_ON) return null;
+  return <InlineAdsOn {...props} />;
+}
+
+function InlineAdsOn({ tiles: data }: { tiles: AdTiles }) {
   useEffect(() => applyAdLook(), []);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
