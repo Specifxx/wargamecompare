@@ -1,5 +1,5 @@
 // DexCompare mobile review (owner, 2026-12-02): the cheapest row leads with a big BEST PRICE badge, paid rows sit
-// in a labelled Sponsored area below the stores, a checkout link says "Go to checkout", and stock reads "In stock
+// at the top of the same list (owner, 2026-12-05; no Sponsored box), a checkout link says "Go to checkout", and stock reads "In stock
 // as of X", never a bare "In stock".
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -49,7 +49,7 @@ const data = (over: Partial<PriceListData>): PriceListData => ({
 });
 const html = (d: PriceListData) => renderToStaticMarkup(createElement(PriceList, d));
 
-test("the cheapest store leads with the big BEST PRICE badge; the other stores follow; eBay and Wayland sit in the Sponsored area below them", () => {
+test("the cheapest store leads with the big BEST PRICE badge; eBay and Wayland follow it at the top; the other stores after; no Sponsored box", () => {
   const out = html(
     data({
       stores: [store({ key: "dear", name: "Dear Store", price: "$40.00" }), store({ key: "cheap", name: "Cheap Store", price: "$30.00", cheapest: true })],
@@ -58,10 +58,8 @@ test("the cheapest store leads with the big BEST PRICE badge; the other stores f
   );
   assert.match(out, /★ Best price/);
   assert.ok(out.indexOf("Cheap Store") < out.indexOf("Dear Store"), "cheapest store first");
-  assert.ok(out.indexOf("Dear Store") < out.indexOf('aria-label="Sponsored"'), "stores before the Sponsored area");
-  // The sort caption above the rows also names eBay ("eBay shows its delivered price"), so the paid row is found
-  // by its last occurrence, after the Sponsored label.
-  assert.ok(out.indexOf("Sponsored") < out.lastIndexOf("eBay"), "the Sponsored label heads the paid rows");
+  assert.doesNotMatch(out, /aria-label="Sponsored"/);
+  assert.ok(out.indexOf("Cheap Store") < out.indexOf('data-row="wayland"') && out.indexOf('data-row="wayland"') < out.indexOf("Dear Store"), "the paid rows sit between the leading store and the other stores");
 });
 
 test("eBay leads with the big BEST PRICE badge when its delivered price is genuinely cheapest", () => {
@@ -74,7 +72,7 @@ test("eBay leads with the big BEST PRICE badge when its delivered price is genui
   );
   assert.match(out, /★ Best price/);
   assert.ok(out.indexOf('data-row="ebay"') < out.indexOf("Plain Shop"), "the eBay row leads the stores");
-  assert.ok(out.indexOf('data-row="ebay"') < out.indexOf('aria-label="Sponsored"'), "the cheapest paid row is not in Sponsored");
+  assert.doesNotMatch(out, /aria-label="Sponsored"/);
 });
 
 test("a checkout link says Go to checkout on its button; a product link still says View deal", () => {

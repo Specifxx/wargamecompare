@@ -38,8 +38,8 @@ const SHOWN = 8;
 
 /**
  * One region's price rows (lib/price-rows.ts), drawn the same on the product page and in the quick view. DexCompare mobile review
- * (owner, 2026-12-02): the cheapest row leads the list with a big BEST PRICE badge, whoever it is; the other stores follow cheapest
- * first; the paid rows that are not the cheapest sit in a clearly labelled "Sponsored" area below the stores, never above them.
+ * (owner, 2026-12-02): the cheapest row leads the list with a big BEST PRICE badge, whoever it is; the paid rows that are not the
+ * cheapest follow it at the top of the same list, as ordinary rows with their Ad tag (owner, 2026-12-05); the other stores follow cheapest first.
  * After eight store rows the rest fold under a "Show more" toggle, in-stock first.
  */
 export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = false }: PriceListData & { compact?: boolean }) {
@@ -54,6 +54,8 @@ export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = 
   const visibleStores = leadStore ? [bestStore!, ...restStores.slice(0, limit - 1)] : restStores.slice(0, limit);
   const moreStores = leadStore ? restStores.slice(limit - 1) : restStores.slice(limit);
   const moreOpen = moreStores.filter((o) => o.inStock).length;
+  const topStores = leadStore ? visibleStores.slice(0, 1) : [];
+  const tailStores = leadStore ? visibleStores.slice(1) : visibleStores;
   const ebayRow = (
         <li className={`${ROW_GRID} ${ebay.cheapest ? PIN_OUTLINE.cheapest : PIN_OUTLINE.ebay}`} data-row="ebay">
           <div className="or-top">
@@ -134,8 +136,8 @@ export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = 
             </OutboundLink>
           </li>
   ) : null;
-  // The paid rows that are not the cheapest sit in the Sponsored area below the stores, never above them.
-  const sponsored = [
+  // The paid rows that are not the cheapest sit at the top of the same list, right after the leading row (owner, 2026-12-05).
+  const paidRows = [
     { k: "ebay", node: ebayRow, show: leadPaid !== "ebay" },
     { k: "amazon", node: amazonRow, show: leadPaid !== "amazon" },
     { k: "wayland", node: waylandRow, show: true },
@@ -146,22 +148,16 @@ export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = 
       <ul className="divide-y divide-line">
         {leadPaid === "ebay" && ebayRow}
         {leadPaid === "amazon" && amazonRow}
-        {visibleStores.map((o, i) => (
-          <Row key={o.key} o={o} lean={i >= FULL_ROWS} hint={hint} checkedAt={checkedAt} />
+        {topStores.map((o) => (
+          <Row key={o.key} o={o} lean={false} hint={hint} checkedAt={checkedAt} />
+        ))}
+        {paidRows.map((r) => (
+          <Fragment key={r.k}>{r.node}</Fragment>
+        ))}
+        {tailStores.map((o, i) => (
+          <Row key={o.key} o={o} lean={(leadStore ? 1 : 0) + i >= FULL_ROWS} hint={hint} checkedAt={checkedAt} />
         ))}
       </ul>
-      {sponsored.length > 0 && (
-        <div className="border-t border-line px-4 py-3 sm:px-5" aria-label="Sponsored">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
-            Sponsored <span className="font-normal normal-case tracking-normal">· paid links: we may earn a commission, and they never decide the order above</span>
-          </p>
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
-            {sponsored.map((r) => (
-              <Fragment key={r.k}>{r.node}</Fragment>
-            ))}
-          </ul>
-        </div>
-      )}
       {amazon?.live && <p className="px-4 py-2 text-xs leading-4 text-faint sm:px-5">* {AMAZON_PRICE_DISCLAIMER}</p>}
       {moreStores.length > 0 && (
         <MoreRows label={moreOpen > 0 ? `Show ${moreStores.length} more ${moreStores.length === 1 ? "store" : "stores"} (${moreOpen} in stock)` : `Show ${moreStores.length} more sold out`}>
@@ -288,7 +284,7 @@ export function PriceListNote({ children }: { children?: ReactNode }) {
       <summary className="cursor-pointer font-semibold text-ink">How these prices work</summary>
       <div className="mt-2 space-y-2 leading-6">
         <p>Store rows are the stores&rsquo; own listed prices, read from their websites today and sorted by price with in-stock stores first. The cheapest row you can buy from now — a store, eBay or Amazon — leads the list with a BEST PRICE badge. Prices are in the country&rsquo;s own currency and never converted.</p>
-        <p>eBay and Amazon are paid links, labelled Ad, in a Sponsored area below the stores: they are never counted as a store and never decide the stores&rsquo; order. An eBay row is marked cheapest only when its delivered price is genuinely below every store&rsquo;s. Some store links carry a store&rsquo;s own referral code; what we earn never decides the order.</p>
+        <p>eBay and Amazon are paid links, labelled Ad, in the same list at the top: they are never counted as a store and never decide the stores&rsquo; order. An eBay row is marked cheapest only when its delivered price is genuinely below every store&rsquo;s. Some store links carry a store&rsquo;s own referral code; what we earn never decides the order.</p>
         <p>WargameCompare is run by two people, Bill and George. <a href="/about" className="font-semibold text-ink underline">Who we are and what the site costs</a>.</p>
         {children}
       </div>
