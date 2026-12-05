@@ -66,7 +66,7 @@ function PhoneDock({ data }: { data: AdTiles }) {
   if (sides.length === 0) return null;
   return (
     <DockGate minWidth={MIN_WIDTH}>
-      <AdDock label={`Sponsored: kits on ${data.label}`} sides={sides} placement="dock-ebay" minWidth={MIN_WIDTH} yieldTo=".ad-box, [data-ad]" buybar="[data-sticky-buy]" />
+      <AdDock label={`Ad listings: kits on ${data.label}`} sides={sides} placement="dock-ebay" minWidth={MIN_WIDTH} yieldTo=".ad-box, [data-ad]" buybar="[data-sticky-buy]" />
     </DockGate>
   );
 }

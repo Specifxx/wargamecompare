@@ -18,7 +18,7 @@ export function QuickEbayAds({ data, region }: { data: QuickEbayAdsData; region:
   if (data.tiles.length < 3) return null;
   const priceRegion: Region = region === "nz" ? "au" : region;
   return (
-    <aside data-ad="quickview" aria-label={`Sponsored listings on ${data.label}`} className="card mb-4 p-4">
+    <aside data-ad="quickview" aria-label={`Ad listings on ${data.label}`} className="card mb-4 p-4">
       <p className="flex items-center gap-2 text-xs text-muted">
         <span className="ad-pill">Ad</span>
         <span className="truncate">More from this game on {data.label}</span>

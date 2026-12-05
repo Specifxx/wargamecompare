@@ -254,7 +254,7 @@ export default function ProductPage({ params }: { params: { region: string; slug
           <ReportPrice product={`${p.name}${p.code ? ` (${p.code})` : ""}`} region={r.short} buttonClassName="btn-ghost" summaryClassName="tool-btn" stores={rows.stores.map((x) => ({ name: x.name, price: x.price ?? "sold out" }))} />
         </div>
         <p className="mt-3 text-xs text-faint">
-          The cheapest row leads the list; the other paid rows (eBay, Amazon, Wayland) sit in a labelled Sponsored area below the stores. Stores are sorted by price, in stock first, never by what we earn. {EBAY_DISCLOSURE} {amazon ? AMAZON_DISCLOSURE : ""}
+          The cheapest row leads the list; the other paid rows (eBay, Amazon, Wayland) sit at the top of the same list, styled like store rows. Stores are sorted by price, in stock first, never by what we earn. {EBAY_DISCLOSURE} {amazon ? AMAZON_DISCLOSURE : ""}
         </p>
       </Section>
 
