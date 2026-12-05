@@ -95,3 +95,12 @@ test("the phone dock: narrow screens only, never on the first screen, never besi
   assert.match(s, /buybar="\[data-sticky-buy\]"/, "never on a product page");
   assert.doesNotMatch(d + s, /amazon/i, "no Amazon in the dock");
 });
+
+// Owner, 2026-12-05: the ad strips stay, but their label is a small "Ad" tag, never the word "Sponsored".
+test("the ad strips are labelled Ad, not Sponsored (owner, 2026-12-05)", () => {
+  for (const f of ["src/components/InlineAds.tsx", "src/components/QuickEbayAds.tsx", "src/components/DockAds.tsx"]) {
+    const s = readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(s, /Sponsored/, f);
+  }
+  assert.match(readFileSync(new URL("../src/components/InlineAds.tsx", import.meta.url), "utf8"), /className="ad-pill">Ad</);
+});

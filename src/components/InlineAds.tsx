@@ -53,11 +53,10 @@ function Block({ data }: { data: AdTiles }) {
   const dealIds = new Set(data.right.map((t) => t.id));
   const picked = pickInline(data);
   return (
-    <aside data-ad="inline" aria-label={`Sponsored listings on ${data.label}`} className="card p-4" style={{ minHeight: INLINE_H }}>
+    <aside data-ad="inline" aria-label={`Ad listings on ${data.label}`} className="card p-4" style={{ minHeight: INLINE_H }}>
       <div className="flex h-8 items-center justify-between gap-3">
         <p className="flex min-w-0 items-center gap-2 text-xs text-muted">
           <span className="ad-pill">Ad</span>
-          <span className="truncate">Sponsored listings</span>
         </p>
         <OutboundLink href={data.all} rel={REL_PAID} retailer={data.label} placement="inline-ebay-all" className="shrink-0 whitespace-nowrap text-xs font-semibold text-muted hover:text-ink hover:underline">
           All on {data.label} →

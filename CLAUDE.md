@@ -62,6 +62,7 @@ every rule you change.
   (owner, 2026-10-30), Wayland stays under the stores. The rows live in `src/lib/price-rows.ts` / `PriceList.tsx`,
   shared by the product page and the tile quick view (`QuickView.tsx`, `/api/quick/<region>/<id>`, CDN-cached). None is ever counted as a store, given the "Cheapest" badge, the best price or a deal;
   the store rows stay sorted by price and the real cheapest keeps its badge.
+  Owner, 2026-12-05: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. The ad strips are labelled "Ad", not "Sponsored".
 - Store partner codes (`src/lib/store-partner-deals.ts`) are a label beside a price, never a re-rank.
 - The ONE ad block of a page (`InlineAds.tsx`, owner 2026-11-13; the side rails and every eBay strip and box are gone): a native horizontal card of up to six live eBay tiles above the footer, browser-only with its height reserved, never in the server HTML, never counted as a store. The phone dock (`DockAds.tsx`) stays.
 
