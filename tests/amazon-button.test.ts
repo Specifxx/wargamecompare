@@ -9,8 +9,9 @@ import path from "node:path";
 const ROOT = path.resolve(__dirname, "..");
 const read = (p: string) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
-test(".btn-amazon is amber with dark ink in both themes", () => {
-  assert.match(read("src/app/globals.css"), /\.btn-amazon \{\s*@apply btn border border-\[#B7791F\] bg-\[#F5A524\] text-\[#111111\] hover:bg-\[#DC8A0B\]/);
+test(".btn-amazon is the store button look (.btn-soft), never amber (owner, 2026-12-05)", () => {
+  assert.match(read("src/app/globals.css"), /\.btn-amazon \{\s*@apply btn-soft;/);
+  assert.doesNotMatch(read("src/app/globals.css"), /bg-\[#(3665f3|F5A524)\]/);
 });
 
 test("the Amazon row's button (priced and search) uses .btn-soft like the other rows, and keeps rel and placement", () => {
