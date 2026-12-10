@@ -1795,16 +1795,6 @@
     ]
   },
   {
-    "key": "boutiqueartefact",
-    "name": "Boutique L'Artefact",
-    "base": "https://boutiqueartefact.com",
-    "market": "CA",
-    "country": "CA",
-    "collections": [
-      "warhammer-40-000"
-    ]
-  },
-  {
     "key": "manacore",
     "name": "Boutique Manacore",
     "base": "https://manacore.ca",
