@@ -1673,3 +1673,10 @@ shown to everyone, Premium included.
 ## 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top
 
 Owner: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. The ad strips (InlineAds, QuickEbayAds, the phone dock) keep their placements, labelled with a small "Ad" tag instead of "Sponsored".
+
+## 2026-12-11: No trial copy on the Premium page
+
+Owner, 2026-12-11: "None of our subscriptions are going to offer trials anymore." RiftCompare's shared Premium checkout has
+had no trial since 3 Dec; this site's copy still promised 14 free days (footer, menu, Premium page, panel). All of it now says
+Premium at US$4.99 a month or US$39.99 a year, cancel any time. WargameCompare is idle and not in RiftCompare's
+`SISTER_PREMIUM_SITES`, so the one-off passes the other sites gained the same day are not added here.
