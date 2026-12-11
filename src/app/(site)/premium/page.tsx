@@ -9,7 +9,7 @@ import { PREMIUM_PRICE_LINE } from "@/lib/premium-member";
 // button. Only what really ships is listed here (this site has no collection yet, so none is promised).
 const DESCRIPTION = `Premium for ${SITE_NAME}: up to 200 price alerts, one-tap back-in-stock emails, a watch list. ${PREMIUM_PRICE_LINE}. Every price stays free.`;
 export const metadata: Metadata = {
-  title: `${SITE_NAME} Premium: 14 days free`,
+  title: `${SITE_NAME} Premium`,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/premium` },
 };
@@ -30,7 +30,7 @@ const ROWS: [string, string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["Do I pay anything during the trial?", "No. Start the 14-day trial with a card through Stripe's checkout; nothing is charged until day 15, and cancelling before then costs nothing."],
+  ["Is there a free trial?", "No. Premium is charged when you subscribe through Stripe's checkout, and you can cancel any time and keep access to the end of the period you paid for."],
   ["How do I cancel?", "Sign in, open this page and tap Manage billing. It opens Stripe's own portal, where one tap cancels. Your free alerts keep working."],
   ["Does Premium change which store is cheapest?", "Never. Every visitor sees the same stores, prices and order. Premium adds tools around them; it never hides a price row or a buy button."],
 ];
@@ -40,7 +40,7 @@ export default function PremiumPage() {
     <div className="page max-w-4xl py-10">
       <Breadcrumbs items={[{ path: "/", label: SITE_NAME }, { path: "/premium", label: "Premium" }]} />
       <section className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#b91c1c] to-[#450a0a] px-6 py-10 text-white sm:px-10">
-        <p className="text-xs font-bold uppercase tracking-widest text-white/80">14 days free · cancel any time</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-white/80">Cancel any time</p>
         <h1 className="ph-title mt-2 !text-white">
           {SITE_NAME} <span className="text-amber-300">Premium</span>
         </h1>
@@ -49,7 +49,7 @@ export default function PremiumPage() {
           Comparing prices stays free for everyone.
         </p>
         <a href="#plans" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-6 font-bold text-[#7f1d1d] shadow-lg hover:bg-white/90">
-          Start your free trial
+          Get Premium
         </a>
       </section>
 
@@ -96,8 +96,8 @@ export default function PremiumPage() {
       <div className="prose-wg mt-10">
         <h2>How it works</h2>
         <p>
-          Sign in on {SITE_NAME} with an emailed link (no password), pick monthly or yearly, and start the 14-day trial through Stripe&rsquo;s secure
-          checkout. You are not charged until day 15. {PREMIUM_PRICE_LINE}.
+          Sign in on {SITE_NAME} with an emailed link (no password), pick monthly or yearly, and pay through Stripe&rsquo;s secure
+          checkout. {PREMIUM_PRICE_LINE}.
         </p>
         <h2>Questions</h2>
         {FAQ.map(([q, a]) => (

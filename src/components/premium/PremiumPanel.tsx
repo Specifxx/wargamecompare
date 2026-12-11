@@ -7,8 +7,8 @@ import { usePremium } from "./usePremium";
 
 type Plan = "monthly" | "annual";
 const PLANS: Record<Plan, { price: string; per: string; note: string }> = {
-  monthly: { price: "US$4.99", per: "/month", note: "Billed monthly after your 14 free days" },
-  annual: { price: "US$39.99", per: "/year", note: "US$3.33 a month, billed yearly after 14 free days (save 33%)" },
+  monthly: { price: "US$4.99", per: "/month", note: "Billed monthly" },
+  annual: { price: "US$39.99", per: "/year", note: "US$3.33 a month, billed yearly (save 33%)" },
 };
 
 const FEATURES = [
@@ -18,8 +18,8 @@ const FEATURES = [
 ];
 
 /**
- * The /premium plan card: pick monthly or yearly, start the 14-day trial (Stripe Checkout, opened from here for the signed-in account),
- * or, for a member, their status and "Manage billing" (Stripe's portal). Signed out, "Start free trial" signs in on /account first and
+ * The /premium plan card: pick monthly or yearly, subscribe (Stripe Checkout, opened from here for the signed-in account),
+ * or, for a member, their status and "Manage billing" (Stripe's portal). Signed out, "Get Premium" signs in on /account first and
  * comes back. Everything happens on wargamecompare.com and Stripe; the visitor never visits RiftCompare (owner, 2026-11-10).
  */
 export function PremiumPanel() {
@@ -136,9 +136,9 @@ export function PremiumPanel() {
           ))}
         </ul>
         <button type="button" onClick={trial} disabled={busy || v.status === "loading"} className="btn-primary mt-6 w-full justify-center py-3 text-base">
-          {busy ? "Opening secure checkout…" : "Start 14-day free trial"}
+          {busy ? "Opening secure checkout…" : "Get Premium"}
         </button>
-        <p className="mt-2 text-center text-xs text-muted">Card needed for the trial · secure checkout by Stripe · no charge for 14 days</p>
+        <p className="mt-2 text-center text-xs text-muted">Secure checkout by Stripe · cancel any time</p>
         {note && <p className="mt-3 text-sm text-red-600" aria-live="polite">{note}</p>}
       </div>
       <div className="border-t border-line bg-bg px-6 py-3 text-sm">
