@@ -1,6 +1,7 @@
 import Link from "@/components/Link";
 import type { Summary } from "@/lib/data";
-import type { RegionInfo } from "@/lib/regions";
+import { productIndexable, detailIndexed } from "@/lib/index-tiers";
+import { formatPrice, type RegionInfo } from "@/lib/regions";
 import { PageHead } from "./PageHead";
 import { ProductGrid } from "./ProductCard";
 import { Empty, Section } from "./Section";
@@ -30,6 +31,10 @@ export function HubPage({
   more?: { title: string; chips: { href: string; label: string; n?: number }[] }[];
 }) {
   const inStock = items.filter((s) => s.inStock > 0);
+  // A bounded second shelf for deeper comparisons, without another image grid.
+  const moreKits = detailIndexed(r.region) ? inStock.slice(SHOWN)
+    .filter(s => productIndexable(s) && s.best != null)
+    .sort((a, b) => b.inStock - a.inStock || a.best! - b.best!).slice(0, 48) : [];
   const sold = items.filter((s) => s.inStock === 0);
   return (
     <div className="page py-6 sm:py-8">
@@ -79,6 +84,25 @@ export function HubPage({
           </Empty>
         )}
       </Section>
+      {moreKits.length > 0 && (
+        <details className="mt-4 rounded-xl border border-line px-4">
+          <summary className="cursor-pointer py-3 font-semibold">More in-stock comparisons ({moreKits.length})</summary>
+          <ul className="grid gap-x-6 pb-2 sm:grid-cols-2">
+            {moreKits.map(({ product, best, inStock: count }) => (
+              <li key={product.id} className="border-t border-line">
+                <Link href={`/${r.region}/p/${product.id}`} prefetch={false}
+                  data-qv={product.id} data-qv-region={r.region} data-qv-name={product.name}
+                  className="flex min-h-12 items-center justify-between gap-3 py-3 text-sm">
+                  <span className="min-w-0 font-medium">{product.name}
+                    <span className="block text-xs text-muted">{count} {count === 1 ? "store" : "stores"} in stock</span>
+                  </span>
+                  <span className="shrink-0 font-semibold tabular-nums">{formatPrice(best!, r.region)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {sold.length > 0 && (
         <Section title={`Sold out everywhere today (${sold.length.toLocaleString("en")})`}>
           <ProductGrid items={sold.slice(0, 24)} region={r.region} />
