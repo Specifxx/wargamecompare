@@ -26,6 +26,14 @@ module.exports = {
   experimental: { outputFileTracingIncludes: { "/**": ["./data/*.json", "./data/focus/*.json", "./data/family/family-cluster.json", "./data/amazon-live/*.json"] } },
   // The shared account and alert service, on THIS site's own address (owner, 2026-11-19: sign-in never sends a visitor to another
   // site). Vercel proxies these three paths to the service; the browser's address bar never leaves this site. Only these paths.
+  async redirects() {
+    return [
+      // The Vercel project alias wargamecompare.vercel.app 308s to https://wargamecompare.com (AEO audit, 2026-12-18: it served the whole
+      // site as a duplicate host). Only the project's own alias: deployment URLs keep serving, and /api/* is never redirected.
+      { source: "/", has: [{ type: "host", value: "wargamecompare\\.vercel\\.app" }], destination: "https://wargamecompare.com/", permanent: true },
+      { source: "/:path((?!api/).+)", has: [{ type: "host", value: "wargamecompare\\.vercel\\.app" }], destination: "https://wargamecompare.com/:path", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/account-service/alerts/:path(confirm|manage|unsubscribe)", destination: "https://riftcompare.com/api/sister-alerts/:path" },
