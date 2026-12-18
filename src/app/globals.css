@@ -3,18 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --bg: 246 246 243;
+  /* Redesign 2026-12-18 (owner: "the design is ass and so is the logo"): light by default, a battle-red brand in place of the
+     dark theme's pink, brass for highlights, gunmetal for the hero band. */
+  --bg: 245 245 243;
   --surface: 255 255 255;
-  --raised: 250 250 248;
-  --line: 228 227 222;
-  --ink: 21 23 28;
-  --muted: 92 96 108;
+  --raised: 249 249 247;
+  --line: 226 225 221;
+  --ink: 20 22 27;
+  --muted: 88 92 104;
   --faint: 100 104 115; /* 5.2:1 on --bg, 5.6:1 on --surface (WCAG AA for small text) */
-  --brand: 164 28 52; /* WargameCompare claret; white on it is 6.4:1, and it reads at 6.0:1 on --bg */
+  --brand: 178 32 38; /* battle red; white on it is 6.6:1, and it reads at 6.0:1 on --bg */
   --brand-ink: 255 255 255;
-  --brand-soft: 252 230 235;
-  --brand-strong: 128 18 40; /* brand as TEXT on --brand-soft and on --surface: chips and .btn-soft */
-  --spark: 212 168 72; /* brass, used sparingly: highlights only */
+  --brand-soft: 252 232 231;
+  --brand-strong: 140 20 26; /* brand as TEXT on --brand-soft and on --surface: chips and .btn-soft */
+  --spark: 214 164 64; /* brass, used sparingly: highlights only */
+  --steel: 22 24 30; /* the hero band (gunmetal), both themes */
   --open: 20 118 56; /* 5.0:1 on --open-soft, 5.7:1 on --surface: the 12px stock pill is AA */
   --open-soft: 226 245 232;
   --sold: 100 104 115; /* 4.8:1 on --sold-soft: the 12px sold-out pill is AA */
@@ -37,10 +40,10 @@
   }
 }
 
-/* Dark is the default (owner, 2026-10-24): a visitor who has not chosen light gets it, decided before first paint by
-   THEME_BOOT_SCRIPT (lib/theme.ts) from their own saved choice; no server read, so one CDN copy serves everyone.
-   The shell is the Dex / MTG Compare engine's (2026-11-03, the A/B test: DECISIONS.md); only the brand accent is this site's. */
-:root:not([data-theme="light"]) {
+/* Light is the default since 2026-12-18 (redesign; dark was the default from 2026-10-24): dark only for a visitor who chose it,
+   decided before first paint by THEME_BOOT_SCRIPT (lib/theme.ts) from their own saved choice; no server read, so one CDN copy
+   serves everyone. The shell is the Dex / MTG Compare engine's (2026-11-03); only the brand accent is this site's. */
+:root[data-theme="dark"] {
     --bg: 15 16 19;
     --surface: 23 24 29;
     --raised: 29 31 37;
@@ -48,10 +51,11 @@
     --ink: 238 238 241;
     --muted: 166 170 181;
     --faint: 140 144 156; /* 6.0:1 on --bg, 5.6:1 on --surface */
-    --brand: 255 122 146; /* 8.9:1 on --bg */
-    --brand-ink: 34 8 16;
-    --brand-soft: 66 22 34;
-    --brand-strong: 255 170 188; /* on --brand-soft and on --surface */
+    --brand: 242 92 84; /* battle red for dark: 5.9:1 on --bg */
+    --brand-ink: 30 6 6;
+    --brand-soft: 64 24 24;
+    --brand-strong: 255 160 150; /* on --brand-soft and on --surface */
+    --steel: 10 11 14;
     --open: 74 206 120;
     --open-soft: 20 48 30;
     --sold: 150 154 164;
@@ -291,7 +295,7 @@ body {
   .plate {
     @apply isolate overflow-hidden rounded-lg bg-white ring-1 ring-line;
   }
-  :root:not([data-theme="light"]) .plate {
+  :root[data-theme="dark"] .plate {
     background-color: #f3f3f1;
   }
   /* One row that scrolls sideways (chips, a product rail): snap to each child, no scrollbar, and a fade at the right edge that says
@@ -548,7 +552,7 @@ html[data-season="halloween"] {
   --brand-strong: 140 52 0;
   --spark: 110 60 180;
 }
-html[data-season="halloween"]:not([data-theme="light"]) {
+html[data-season="halloween"][data-theme="dark"] {
   --brand: 255 140 40; /* 8.3:1 on --bg */
   --brand-ink: 26 14 4;
   --brand-soft: 60 32 12;
@@ -634,7 +638,7 @@ html[data-season="halloween"] header.sticky {
   --xmas-red: 155 28 49; /* cranberry: 7.9:1 on --surface */
   --xmas-green: 38 94 66; /* pine: 8.1:1 on --surface */
 }
-:root[data-season="christmas"][data-festive]:not([data-theme="light"]) {
+:root[data-season="christmas"][data-festive][data-theme="dark"] {
   --xmas-red: 224 86 108; /* 5.9:1 on the dark --surface */
   --xmas-green: 84 170 128; /* 7.0:1 on the dark --surface */
 }
@@ -1113,4 +1117,55 @@ html[data-adfree] [data-dock] {
 }
 @media (prefers-reduced-motion:reduce) {
   :is(.pc-link,.hc-card,.btn-primary) { transition: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   The home hero band (redesign 2026-12-18): a gunmetal band in both themes, a faint hex grid (the tabletop) behind it. The words,
+   the search and the chips (.hero-copy) take dark-island tokens; the product cards beside them keep the page's own.
+   --------------------------------------------------------------------------- */
+.hero-band {
+  background-color: rgb(var(--steel));
+  background-image:
+    radial-gradient(ellipse 60% 80% at 85% 0%, rgb(178 32 38 / 0.28), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 55 16.5v31L28 63 1 47.5v-31zM28 63v34M1 16.5 -26 1M55 16.5 82 1' fill='none' stroke='%23ffffff' stroke-opacity='.03' stroke-width='1'/%3E%3C/svg%3E");
+  border-bottom-color: rgb(0 0 0 / 0.4);
+}
+.hero-copy {
+  --ink: 255 255 255;
+  --muted: 196 200 210;
+  --faint: 160 165 177;
+  --surface: 32 35 43;
+  --raised: 42 45 54;
+  --line: 62 66 78;
+  --brand: 222 48 46; /* 3.9:1 on the band for the large H1 words; white on it 4.6:1 */
+  --brand-ink: 255 255 255;
+  --brand-soft: 86 26 28;
+  --brand-strong: 255 176 166;
+  color: rgb(var(--ink));
+}
+.hero-copy .eyebrow,
+.hero-copy.eyebrow {
+  color: rgb(var(--spark));
+}
+/* The shortcut chips: one row that scrolls sideways on a phone, wrapping from sm up. */
+.hero-jump {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+}
+.hero-jump::-webkit-scrollbar {
+  display: none;
+}
+.hero-jump > * {
+  flex: none;
+}
+@media (min-width: 640px) {
+  .hero-jump {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
 }

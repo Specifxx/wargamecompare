@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { offersFor, type Summary } from "@/lib/data";
 import { formatPrice, REGIONS, type Region } from "@/lib/regions";
 import { STORES } from "@/lib/stores";
+import { MARK_FACES, MARK_OUTLINE, MARK_PIPS, MARK_RED } from "@/lib/logo-mark";
 
 // The share card of a game, army or product type page: its four kits most stores have in stock, each with the RRP the
 // stores state, the typical (median) in stock store price and the cheapest. Text only, like the root share card: no
@@ -40,11 +41,15 @@ export function hubImage(region: Region, title: string, items: Summary[]) {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: "44px 64px 56px", background: BG, color: INK }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, fontWeight: 800 }}>
           <svg viewBox="0 0 64 64" width="40" height="40">
-            <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="none" stroke={GOLD} strokeWidth="5" strokeLinejoin="round" />
-            <path d="M21 27h17l-5-5M43 37H26l5 5" fill="none" stroke={GOLD} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={MARK_OUTLINE} fill={MARK_RED} stroke={MARK_RED} strokeWidth="3" strokeLinejoin="round" />
+              <path d={MARK_FACES.top} fill="#ffffff" fillOpacity="0.22" />
+              <path d={MARK_FACES.right} fill="#000000" fillOpacity="0.28" />
+              {MARK_PIPS.map(([cx, cy, rx, ry]) => (
+                <ellipse key={`${cx}-${cy}`} cx={cx} cy={cy} rx={rx} ry={ry} fill="#ffffff" />
+              ))}
           </svg>
           <div style={{ display: "flex" }}>
-            Wargame<span style={{ color: GOLD }}>Compare</span>
+            Wargame<span style={{ color: "#f05a54" }}>Compare</span>
           </div>
         </div>
         <div style={{ marginTop: 26, fontSize: 46, fontWeight: 800, lineHeight: 1.1, display: "flex" }}>{title}</div>

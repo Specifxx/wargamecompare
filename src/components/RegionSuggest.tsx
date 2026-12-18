@@ -32,19 +32,19 @@ export function RegionSuggest() {
         action={`/${region}/search`}
         method="get"
         role="search"
-        className="mx-auto flex max-w-md items-center gap-2 rounded-full border border-line bg-surface p-1.5 pl-4 shadow-card focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/15"
+        className="flex max-w-xl items-center gap-2 rounded-full border border-line bg-surface p-1.5 pl-4 shadow-card focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/15"
       >
         <Icon name="search" size={18} className="text-faint" />
         <label htmlFor="landing-q" className="sr-only">
           Search
         </label>
         <input id="landing-q" name="q" type="search" placeholder="Combat Patrol, Intercessors, Contrast paint…" className="min-w-0 flex-1 bg-transparent py-1.5 text-base outline-none placeholder:text-faint sm:text-sm" />
-        <button type="submit" className="btn-ghost min-h-11 px-4">
+        <button type="submit" className="btn-primary min-h-11 px-4">
           Search
         </button>
       </form>
-      <RegionChips className="mt-5 justify-center" />
-      <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Popular pages">
+      <RegionChips className="hero-jump mt-5" />
+      <ul className="hero-jump mt-4 flex gap-2" aria-label="Popular pages">
         {SHORTCUTS.map(([path, label], i) => (
           <li key={path}>
             <Link href={`/${region}${path}`} className={i === 0 ? "btn-primary min-h-11 px-4" : "chip min-h-11"}>

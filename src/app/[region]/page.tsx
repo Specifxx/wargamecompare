@@ -65,24 +65,24 @@ export default function RegionHome({ params }: { params: { region: string } }) {
     <div>
       {/* The engine's hero band (Dex and MTG Compare): the words and the search on the left, two featured products on the right (owner, 2026-11-08). The
           H1, the lead and every link are the same as before the port; only the composition changed. */}
-      <section className="relative overflow-hidden border-b border-line bg-surface">
+      <section className="hero-band relative overflow-hidden border-b border-line">
         <div className="page relative grid gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(340px,480px)] lg:gap-10 lg:items-center">
-          <div className="min-w-0">
+          <div className="hero-copy min-w-0">
             <div className="eyebrow">
               <Flag code={r.region} /> {r.name} · prices in {r.currency}
             </div>
-            <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+            <h1 className="mt-3 max-w-3xl font-display text-[28px] font-bold leading-[1.1] tracking-tight sm:text-5xl">
               Warhammer prices in <span className="text-brand">{r.inName}</span>, compared across {stores.length} independent stores
             </h1>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-muted sm:text-lg">
+            <p className="mt-3 hidden max-w-2xl text-base leading-7 text-muted sm:block sm:text-lg">
               {all.length.toLocaleString("en")} products tracked, {inStock.toLocaleString("en")} in stock somewhere today. Every price is the store&rsquo;s own, in {r.currency}, cheapest first. {r.taxNote}
               {updated && <> Prices checked {new Date(updated).toUTCString().slice(5, 16)}.</>}
             </p>
             <div className="mt-6 max-w-2xl">
               <SearchBox region={r.region} size="lg" />
             </div>
-            <RegionChips region={r.region} className="mt-4" />
-            <nav aria-label="Jump to" className="mt-4 flex flex-wrap gap-2">
+            <RegionChips region={r.region} className="hero-jump mt-4" />
+            <nav aria-label="Jump to" className="hero-jump mt-4 flex gap-2">
               <Link href={`/${r.region}/compare-warhammer-prices`} prefetch={false} className="chip min-h-10 font-semibold">
                 <Icon name="tag" size={16} /> Compare Warhammer prices
               </Link>
@@ -120,7 +120,7 @@ export default function RegionHome({ params }: { params: { region: string } }) {
           </div>
           {hero.length > 0 && (
             <aside aria-labelledby="top-savings">
-              <p id="top-savings" className="eyebrow mb-3">
+              <p id="top-savings" className="hero-copy eyebrow mb-3">
                 Top savings today
               </p>
               <HeroCards items={hero} region={r.region} />
