@@ -62,14 +62,14 @@ export default function Landing() {
   return (
     <div>
       {/* The engine's hero band: the words and the country search on the left, two featured products in the visitor's country on the right (owner, 2026-11-08). */}
-      <section className="relative overflow-hidden border-b border-line bg-surface">
+      <section className="hero-band relative overflow-hidden border-b border-line">
         <div className="page relative grid gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(340px,480px)] lg:gap-10 lg:items-center">
-          <div className="min-w-0">
+          <div className="hero-copy min-w-0">
             <div className="eyebrow">Stop paying full price for plastic</div>
-            <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+            <h1 className="mt-3 max-w-3xl font-display text-[28px] font-bold leading-[1.1] tracking-tight sm:text-5xl">
               Compare Warhammer prices across the <span className="text-brand">discount stores</span>
             </h1>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-muted sm:text-lg">
+            <p className="mt-3 hidden max-w-2xl text-base leading-7 text-muted sm:block sm:text-lg">
               Warhammer 40,000, Age of Sigmar, Kill Team, The Horus Heresy, The Old World and Citadel paints: every kit matched by its box code across independent
               stores, cheapest in stock first, with the saving on RRP. Free, and no account needed.
             </p>
@@ -83,7 +83,7 @@ export default function Landing() {
             {blocks.map(({ r, hero }) =>
               hero.length ? (
                 <div key={r.region} className={`hr hr-${r.region}`}>
-                  <p className="eyebrow mb-3 flex items-center gap-1.5">
+                  <p className="hero-copy eyebrow mb-3 flex items-center gap-1.5">
                     <Flag code={r.region} /> Top savings in {r.inName} today
                   </p>
                   <HeroCards items={hero} region={r.region} />

@@ -3,6 +3,7 @@ import { summariesFor, offersFor } from "@/lib/data";
 import { formatPrice, REGION_LIST, X_DEFAULT_REGION, type Region } from "@/lib/regions";
 import { SITE_NAME } from "@/lib/site";
 import { STORES, STORE_BY_KEY } from "@/lib/stores";
+import { MARK_FACES, MARK_OUTLINE, MARK_PIPS, MARK_RED } from "@/lib/logo-mark";
 
 // The one share card (link previews on Reddit, Discord, X): drawn once a day at most, from nothing but text.
 // No artwork: product photos are the stores', and nothing of Games Workshop's is drawn here. The right half is a real
@@ -58,11 +59,15 @@ export default function Image() {
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <svg viewBox="0 0 64 64" width="64" height="64">
-              <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="none" stroke={GOLD} strokeWidth="5" strokeLinejoin="round" />
-              <path d="M21 27h17l-5-5M43 37H26l5 5" fill="none" stroke={GOLD} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={MARK_OUTLINE} fill={MARK_RED} stroke={MARK_RED} strokeWidth="3" strokeLinejoin="round" />
+              <path d={MARK_FACES.top} fill="#ffffff" fillOpacity="0.22" />
+              <path d={MARK_FACES.right} fill="#000000" fillOpacity="0.28" />
+              {MARK_PIPS.map(([cx, cy, rx, ry]) => (
+                <ellipse key={`${cx}-${cy}`} cx={cx} cy={cy} rx={rx} ry={ry} fill="#ffffff" />
+              ))}
             </svg>
             <div style={{ fontSize: 48, fontWeight: 800, display: "flex" }}>
-              Wargame<span style={{ color: GOLD }}>Compare</span>
+              Wargame<span style={{ color: "#f05a54" }}>Compare</span>
             </div>
           </div>
           <div style={{ marginTop: 36, fontSize: 52, fontWeight: 800, lineHeight: 1.12, display: "flex" }}>

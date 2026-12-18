@@ -26,7 +26,9 @@ test("every menu link is a page that exists", () => {
 
 test("no 'continue to region' step: the landing page has shortcuts and the full menu", () => {
   assert.doesNotMatch(read("src/components/RegionSuggest.tsx"), /Compare prices in/);
-  assert.match(read("src/app/(site)/layout.tsx"), /SoftSideNav/);
+  // No sidebar since the 2026-12-18 redesign: the header menus (HeaderNav) and the phone menu carry every group.
+  assert.doesNotMatch(read("src/app/(site)/layout.tsx"), /SideNav/);
+  assert.match(read("src/components/Header.tsx"), /HeaderNav/);
   assert.match(read("src/components/Header.tsx"), /MobileMenu/);
 });
 

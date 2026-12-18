@@ -4,6 +4,7 @@ import { HUB_IMAGE_SIZE } from "@/lib/og/hub-image";
 import { formatPrice, isRegion, REGIONS } from "@/lib/regions";
 import { priceGap } from "@/lib/share-link";
 import { STORE_BY_KEY } from "@/lib/stores";
+import { MARK_FACES, MARK_OUTLINE, MARK_PIPS, MARK_RED } from "@/lib/logo-mark";
 
 // A kit's share card (owner, 2026-11-02: word of mouth): the real price gap in the region, the cheapest and dearest
 // in-stock store and how much less, with the RRP the stores state when there is one. Text only, like every share card
@@ -34,11 +35,15 @@ export default function Image({ params }: { params: { region: string; slug: stri
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: "44px 64px 56px", background: BG, color: INK }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, fontWeight: 800 }}>
           <svg viewBox="0 0 64 64" width="40" height="40">
-            <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="none" stroke={GOLD} strokeWidth="5" strokeLinejoin="round" />
-            <path d="M21 27h17l-5-5M43 37H26l5 5" fill="none" stroke={GOLD} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={MARK_OUTLINE} fill={MARK_RED} stroke={MARK_RED} strokeWidth="3" strokeLinejoin="round" />
+              <path d={MARK_FACES.top} fill="#ffffff" fillOpacity="0.22" />
+              <path d={MARK_FACES.right} fill="#000000" fillOpacity="0.28" />
+              {MARK_PIPS.map(([cx, cy, rx, ry]) => (
+                <ellipse key={`${cx}-${cy}`} cx={cx} cy={cy} rx={rx} ry={ry} fill="#ffffff" />
+              ))}
           </svg>
           <div style={{ display: "flex" }}>
-            Wargame<span style={{ color: GOLD }}>Compare</span>
+            Wargame<span style={{ color: "#f05a54" }}>Compare</span>
           </div>
           <div style={{ display: "flex", marginLeft: 12, fontSize: 22, color: MUTED }}>{r.name}</div>
         </div>

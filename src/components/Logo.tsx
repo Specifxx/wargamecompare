@@ -1,13 +1,19 @@
 import { Pumpkin } from "./Pumpkin";
+import { MARK_FACES, MARK_OUTLINE, MARK_PIPS, MARK_VIEWBOX } from "@/lib/logo-mark";
 
-// The WargameCompare mark: a hex (the tabletop's hex grid) with two opposing arrows (compare). Deliberately nothing that
-// resembles any Games Workshop mark or artwork; the name is plain text, and never contains their trademarks.
+// The WargameCompare mark (redesign 2026-12-18): a battle-red die seen from a corner (lib/logo-mark.ts has the shapes and why).
+// Deliberately nothing that resembles any Games Workshop mark or artwork; the name is plain text, and never contains their
+// trademarks. xmas-cap: the Santa hat until 27 December (globals.css).
 export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <span className="relative inline-flex shrink-0 xmas-cap">
-      <svg viewBox="0 0 64 64" aria-hidden="true" className={`shrink-0 text-brand ${className}`}>
-        <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />
-        <path d="M21 27h17l-5-5M43 37H26l5 5" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <svg viewBox={MARK_VIEWBOX} aria-hidden="true" className={`shrink-0 text-brand ${className}`}>
+        <path d={MARK_OUTLINE} fill="currentColor" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+        <path d={MARK_FACES.top} fill="#fff" fillOpacity=".22" />
+        <path d={MARK_FACES.right} fill="#000" fillOpacity=".28" />
+        {MARK_PIPS.map(([cx, cy, rx, ry]) => (
+          <ellipse key={`${cx}-${cy}`} cx={cx} cy={cy} rx={rx} ry={ry} fill="#fff" />
+        ))}
       </svg>
     </span>
   );
@@ -19,9 +25,9 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
  */
 export function Logo({ wordmark = "" }: { wordmark?: string }) {
   return (
-    <span className="inline-flex items-center gap-2">
-      <LogoMark className="h-8 w-8" />
-      <span className={`font-display text-[19px] font-extrabold tracking-tight ${wordmark}`}>
+    <span className="inline-flex items-center gap-2.5">
+      <LogoMark className="h-9 w-9" />
+      <span className={`font-display text-[20px] font-black tracking-tight ${wordmark}`}>
         Wargame<span className="text-brand">Compare</span>
       </span>
       <Pumpkin />

@@ -18,6 +18,7 @@ const config: Config = {
         faint: v("faint"),
         brand: { DEFAULT: v("brand"), ink: v("brand-ink"), soft: v("brand-soft"), strong: v("brand-strong") },
         spark: v("spark"),
+        steel: v("steel"),
         open: { DEFAULT: v("open"), soft: v("open-soft") },
         sold: { DEFAULT: v("sold"), soft: v("sold-soft") },
         stale: { DEFAULT: v("stale"), soft: v("stale-soft") },

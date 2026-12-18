@@ -1680,3 +1680,21 @@ Owner, 2026-12-11: "None of our subscriptions are going to offer trials anymore.
 had no trial since 3 Dec; this site's copy still promised 14 free days (footer, menu, Premium page, panel). All of it now says
 Premium at US$4.99 a month or US$39.99 a year, cancel any time. WargameCompare is idle and not in RiftCompare's
 `SISTER_PREMIUM_SITES`, so the one-off passes the other sites gained the same day are not added here.
+
+## 2026-12-18: Takeover pop-up on sealed boxes, and a redesign (owner)
+
+Owner, 18 Dec: "why dont i see pop ups on this site? also the design is ass and so is the logo - can we fix and also make it target
+the more popular sealed products". The 16 Dec family takeover skipped this site because it was idle.
+
+- **Takeover**: the family kit (`lib/takeover-kit.ts`, `TakeoverKit.tsx`, byte-copies of KaeYoung's) with this site's
+  `SiteTakeover.tsx`: eBay only (no TCGplayer for Games Workshop, never Amazon in a pop-up), never Premium
+  (`premium/NoPopupsForPremium.tsx`, added here). Tiles are computed on the server (`lib/takeover-tiles.ts`) and passed as props:
+  sealed boxes only, the top five battleforces / army sets / bundles / starter sets first, then Combat Patrols, each tier in the
+  home pages' demand order, in stock in the region and with a live eBay listing; tagged `takeover-ebay` (customid
+  `wgc-<region>-takeover-ebay`). Never a single miniature, paint, tool, book or terrain (`tests/takeover-tiles.test.ts`).
+- **Look**: light by default (dark only when chosen; was dark by default since 2026-10-24), battle red in place of the dark theme's
+  pink, a gunmetal hero band with a faint hex grid, no sidebar (header menus and the phone menu carry every group, the Rift / Dex
+  look), the wordmark shown at every width from sm, shortcut and country chips in one sideways row on phones.
+- **Logo**: a red die seen from a corner (`lib/logo-mark.ts`, one source for the header, the share images and `app/icon.svg`;
+  `tests/logo.test.ts`). Santa hat stays until 27 December (`xmas-cap`). Next hashes `app/icon.svg`'s URL, so phones pick up the new
+  favicon; the JSON-LD logo URL `/icon.svg` is a crawler hint only.
