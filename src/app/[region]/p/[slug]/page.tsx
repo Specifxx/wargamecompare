@@ -167,6 +167,16 @@ export default function ProductPage({ params }: { params: { region: string; slug
             {type && <Link href={`/${region}/type/${type.slug}`}>{type.name}</Link>}
             {p.code && <span className="tabular">Box code {p.code}</span>}
           </p>
+          {/* One quotable sentence for answer engines (AEO review, 2026-12-18): the cheapest store you can buy from now (never
+              eBay or Amazon), the day of our last check and how many stores have it. */}
+          {best && (
+            <p data-answer="" className="mt-2 text-sm text-muted">
+              Cheapest in-stock price for {p.name} in {r.inName}
+              {updated ? ` (checked ${new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })})` : ""}:{" "}
+              <strong className="text-ink">{formatPrice(best.p, region)}</strong> at {storeName(best.s)}, in stock at {inStock} of {offers.length} {offers.length === 1 ? "store" : "stores"}
+              {rrp && rrp > best.p ? ` (RRP ${formatPrice(rrp, region)})` : ""}.
+            </p>
+          )}
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
             <StockPill state={best ? "open" : "soldout"}>{best ? `In stock at ${inStock} of ${offers.length} ${offers.length === 1 ? "store" : "stores"}` : offers.length ? `Sold out at all ${offers.length} ${offers.length === 1 ? "store" : "stores"}` : "Not in stock"}</StockPill>
             <ShareButton title={p.name} path={`/${region}/p/${p.id}`} text={productShareText(p.name, offers, storeName, (c) => formatPrice(c, region))} />
