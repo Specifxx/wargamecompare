@@ -89,8 +89,8 @@ export default function RegionHome({ params }: { params: { region: string } }) {
               <Link href={`/${r.region}/deals`} prefetch={false} className="chip min-h-10 font-semibold">
                 <Icon name="tag" size={16} /> Deals
               </Link>
-              <Link href={`/${r.region}/new-releases`} prefetch={false} className="chip min-h-10 font-semibold">
-                <Icon name="calendar" size={16} /> New releases
+              <Link href={`/${r.region}/pre-orders`} prefetch={false} className="chip min-h-10 font-semibold">
+                <Icon name="calendar" size={16} /> This Saturday&rsquo;s pre-orders
               </Link>
               <Link href={`/${r.region}/type/combat-patrols`} prefetch={false} className="chip min-h-10">
                 Combat Patrols

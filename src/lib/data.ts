@@ -12,6 +12,7 @@ import { firstImportDay, releases } from "./releases";
 import { focusCatalog } from "./focus";
 import { detailIndexed, sitemapProducts } from "./index-tiers";
 import { emptyHistory, seriesFor, type HistoryFile, type HistoryPoint } from "./price-history";
+import { emptySeen, type PreorderSeenFile } from "./preorder-week";
 
 const DIR = path.join(process.cwd(), "data");
 function load<T>(file: string, fallback: T): T {
@@ -174,6 +175,13 @@ export function releasesFor(region: Region, today: string = new Date().toISOStri
   const out = releases(items, region, today, firstImportDay(data().products));
   releaseLists.set(key, out);
   return out;
+}
+
+let preorderSeen: PreorderSeenFile | null = null;
+/** When each product went on pre-order in a region (data/preorders-seen.json, scripts/record-preorders.ts), and the recorder's first day. */
+export function preorderSeenFor(region: Region): { seen: Record<string, string>; seeded: string | null } {
+  preorderSeen ??= load<PreorderSeenFile>("preorders-seen.json", emptySeen());
+  return { seen: preorderSeen.m[REGIONS[region].market] ?? {}, seeded: preorderSeen.seeded };
 }
 
 const askedIds = new Map<Region, ReadonlySet<string>>();

@@ -12,7 +12,7 @@ DexCompare, built on what they learned about cost.
   reads every store in `src/data/stores.json` through Shopify's public `products.json`, two stores at a time, with
   robots.txt honoured. It groups the listings into products by Games Workshop's own codes and writes `data/*.json`,
   which is committed to `main`. The site reads those files and nothing else.
-- **One build a day.** The data commit's subject carries `[deploy]`; nothing else builds production
+- **One build a day.** The daily data commit's subject carries `[deploy]` (relaunched 2026-12-19 after a month idle); nothing else builds production
   (`scripts/vercel-ignore-build.sh`). `claude/*` branches never deploy.
 - **Pages are cached by Vercel's CDN for a day** (`next.config.js`), not ISR, and no page reads a cookie or header.
 - **eBay** (`scripts/ebay.ts`, same workflow): the cheapest new Buy It Now listing that is really the product, through
@@ -31,7 +31,8 @@ merge is worse than a missing price.
 
 ## Pages
 
-`/` picks a country. `/<region>` (uk, au, nz, ca, us) is the country's home; `/<region>/p/<slug>` a product;
+`/` picks a country. `/<region>` (uk, au, nz, ca, us) is the country's home; `/<region>/pre-orders` this Saturday's Games
+Workshop pre-orders with the cheapest shop per kit; `/<region>/p/<slug>` a product;
 `/<region>/game/<system>`, `/faction/<faction>`, `/type/<type>` hubs; `/deals`, `/stores`, `/stores/<store>`; `/search`
 (noindex). Only products two or more stores list (one in stock) and hubs with six such products are indexed and in the
 sitemap (`src/lib/index-tiers.ts`).

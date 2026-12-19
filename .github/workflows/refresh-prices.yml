@@ -1,8 +1,9 @@
 name: Refresh prices
 
-# The weekly import (the site is IDLE, owner 2026-11-19): every store in src/data/stores.json → data/ → then the eBay
-# pass → one commit to main WITHOUT [deploy]: idle means no production build (scripts/vercel-ignore-build.sh); the
-# data waits on main for the owner's next release. No database anywhere.
+# The DAILY import (relaunched 2026-12-19, owner's "Pokemon push + Warhammer relaunch" card; idle weekly 19 Nov to 19 Dec):
+# every store in src/data/stores.json → data/ → pre-order days → the eBay pass (MONDAYS only, see below) → one commit to main
+# whose subject carries [deploy]: the one production build a day (scripts/vercel-ignore-build.sh; a "data: daily prices"
+# subject always builds, owner 2026-12-04). No database anywhere.
 # 19:20 UTC is early morning in Australia and New Zealand and evening in the UK.
 #
 # Secrets (Settings → Secrets and variables → Actions), all optional until eBay is set up:
@@ -12,7 +13,7 @@ name: Refresh prices
 
 on:
   schedule:
-    - cron: "20 19 * * 1" # Mondays only: idle since 2026-11-19
+    - cron: "20 19 * * *" # daily since 2026-12-19 (relaunch)
   workflow_dispatch:
     inputs:
       only:
@@ -62,8 +63,16 @@ jobs:
       # page's price history. A day already recorded is left alone.
       - name: Price history
         run: npx tsx scripts/record-history.ts
+      # The day each product went on pre-order in each market (data/preorders-seen.json, lib/preorder-week.ts): /<region>/pre-orders
+      # uses it to show this Saturday's batch.
+      - name: Pre-order days
+        run: npx tsx scripts/record-preorders.ts
+      # eBay stays WEEKLY (Mondays UTC) on a schedule: the keyset ("API4") is TCG Prices' on every other day, which keeps 2,800 calls
+      # for this Monday run (tcgcompare lib/import/ebay-budget.ts, owner 2026-12-09). A manual run with "ebay" ticked still searches.
+      - name: Day of the week (UTC)
+        run: echo "DOW=$(date -u +%u)" >> "$GITHUB_ENV"
       - name: eBay listings
-        if: github.event_name == 'schedule' || inputs.ebay
+        if: (github.event_name == 'schedule' && env.DOW == '1') || (github.event_name == 'workflow_dispatch' && inputs.ebay)
         env:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
@@ -88,10 +97,6 @@ jobs:
       # sister sites, and the hobby sisters' feeds for the deals pages. Never fails the run.
       - name: Family feed
         run: npx tsx scripts/family-sync.ts
-      # The Compare Empire network (DECISIONS.md "Sites that grow each other"): this site's best deals for the
-      # sister sites, and the hobby sisters' feeds for the deals pages. Never fails the run.
-      - name: Family feed
-        run: npx tsx scripts/family-sync.ts
       # Search Console page demand for the low-traction cull (lib/focus.ts): a page people find is never culled.
       - name: Search demand
         run: npx tsx scripts/focus-demand.ts
@@ -108,14 +113,14 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: DEMAND_WRITE_ONLY=1 bash scripts/pull-demand.sh wgc data/demand.json
-      - name: "Commit the data (no release: idle since 2026-11-19)"
+      - name: "Commit the data (the daily release: relaunched 2026-12-19)"
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           if git diff --cached --quiet; then echo "No data changes."; exit 0; fi
-          git commit -q -m "data: weekly prices $(date -u +%F)" -m "Written by refresh-prices.yml run ${{ github.run_id }}. No deploy marker: the site is idle (2026-11-19)."
+          git commit -q -m "data: daily prices $(date -u +%F) [deploy]" -m "Written by refresh-prices.yml run ${{ github.run_id }}. The one production build a day (relaunch, owner 2026-12-19)."
           for i in 1 2 3 4; do
             git push origin HEAD:main && exit 0
             sleep $((2 ** i)); git pull --rebase origin main

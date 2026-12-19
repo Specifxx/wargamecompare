@@ -64,6 +64,11 @@ export default function NewReleasesPage({ params }: { params: { region: string }
 
       <section className="mt-12">
         <h2 className="sec-title">On pre-order now</h2>
+        <p className="mt-1 text-sm">
+          <Link href={`/${r.region}/pre-orders`} prefetch={false} className="link">
+            This Saturday&rsquo;s batch, with the cheapest shop for each kit
+          </Link>
+        </p>
         {preorders.length ? (
           <Rows items={preorders.slice(0, 120)} region={r.region} kind="pre" />
         ) : (

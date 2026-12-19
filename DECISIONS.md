@@ -1698,3 +1698,24 @@ the more popular sealed products". The 16 Dec family takeover skipped this site 
 - **Logo**: a red die seen from a corner (`lib/logo-mark.ts`, one source for the header, the share images and `app/icon.svg`;
   `tests/logo.test.ts`). Santa hat stays until 27 December (`xmas-cap`). Next hashes `app/icon.svg`'s URL, so phones pick up the new
   favicon; the JSON-LD logo URL `/icon.svg` is a crawler hint only.
+
+## 2026-12-19: Relaunch: daily releases again, and "This Saturday's pre-orders" (owner)
+
+Owner, 19 Dec, picked "Pokemon push + Warhammer relaunch" on the growth-ventures card (accepting about A$1 a day of hosting).
+Why this site: Warhammer has a weekly release cycle (Games Workshop opens pre-orders most Saturdays) and buyers ask "who is
+cheapest for the new kits" every week, which is the recipe that grew DexCompare (a release cycle, a buyer who already shops around,
+a sub that takes price tables). Baseline (Vercel Web Analytics, 30 days to 19 Dec, idle): 2,455 visitors, 839 buy-click visitors,
+1,821 buy clicks, about 409 of them paid (eBay); past earnings about A$0.21 per paid click. Most clicks go to unpaid shops.
+
+- **Daily releases**: `refresh-prices.yml` runs every day at 19:20 UTC again and its data commit is `data: daily prices <day>
+  [deploy]` (the gate always builds a "data: daily prices" subject, 2026-12-04). The scheduled eBay pass stays on Mondays only:
+  the "API4" keyset is TCG Prices' on the other days and keeps 2,800 calls for this Monday run (tcgcompare `ebay-budget.ts`); a
+  manual run with eBay ticked still searches. The ops monitor runs every six hours; the import check fails after 36 hours.
+- **`/<region>/pre-orders`**: this Saturday's batch (products that went on pre-order since the last Saturday) with the cheapest
+  orderable shop per kit, its saving on the stated RRP, and a button straight to that shop (placement `preorders-best`, the same
+  `storeUrl` as a price row, so partner codes and Awin apply); then every other kit still on pre-order. "On pre-order" is
+  `lib/releases.ts` unchanged (the shops' own titles). "When" is new: `scripts/record-preorders.ts` keeps the first import day each
+  product was on pre-order per market in `data/preorders-seen.json`. The first run seeds the file; a kit already on pre-order that
+  day is never called this week's (its day is unknown) unless the import first saw the product itself this week. In sitemap and nav.
+- Wayland Games' own programme (5%, cookie 90 days per its FAQ) is applied for again; its row appears once `WAYLAND_SEARCH_TEMPLATE`
+  is set (2026-10-28 entry). Board games and manga stay unbuilt. Read at two weeks (~2 Jan) and month three (~19 Mar 2027).
