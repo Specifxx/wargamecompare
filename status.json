@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "site": "wargamecompare.com",
+ "at": "2026-12-19T17:16:22.107Z",
+ "overall": "fail",
+ "checks": [
+  {
+   "name": "Price import",
+   "status": "fail",
+   "detail": "Last import 98.2 h ago (daily, refresh-prices.yml)."
+  },
+  {
+   "name": "Products",
+   "status": "ok",
+   "detail": "6662 products in data/products.json."
+  },
+  {
+   "name": "Store reads",
+   "status": "warn",
+   "detail": "4 of 404 stores failed: goblingaming (page 1 of /collections/games-workshop/products.json unreadable); millenniumcomics (429 from millenniumcomics.com.au); playntradewpg (page 1 of /collections/games-workshop/products.json unreadable); southtexastcg (page 1 of /collections/warhammer/products.json unreadable)"
+  },
+  {
+   "name": "eBay listings",
+   "status": "ok",
+   "detail": "Last eBay pass 98.2 h ago."
+  },
+  {
+   "name": "eBay calls",
+   "status": "ok",
+   "detail": "0 of 2500 Browse calls used today (Pacific time)."
+  },
+  {
+   "name": "Live site",
+   "status": "ok",
+   "detail": "GET /uk answered 200."
+  },
+  {
+   "name": "Amazon ASINs",
+   "status": "ok",
+   "detail": "US 2293 ASINs (453 waiting); UK 988 ASINs (1632 waiting); CA 480 ASINs (2770 waiting); AU 528 ASINs (1970 waiting)"
+  },
+  {
+   "name": "Store partner codes",
+   "status": "ok",
+   "detail": "No code needs a re-check this week."
+  },
+  {
+   "name": "Family feed (sister sites)",
+   "status": "warn",
+   "detail": "Written 98 hours ago: read the Family feed step of refresh-prices.yml."
+  }
+ ]
+}
