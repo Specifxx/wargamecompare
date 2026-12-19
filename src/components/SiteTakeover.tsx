@@ -17,7 +17,8 @@ import type { Region } from "@/lib/regions";
 import type { TakeoverTile } from "@/lib/takeover-tiles";
 
 /** The kill switch for this site. */
-export const SITE_TAKEOVER_ON = true;
+// Off since 19 Dec 2026 (owner: "Tone it down"; the pop-up retention read found weak tile clicks here). Kit k3.
+export const SITE_TAKEOVER_ON = false;
 
 function Takeover({ region, tiles }: { region: Region; tiles: TakeoverTile[] }) {
   const cfg: KitConfig = {
