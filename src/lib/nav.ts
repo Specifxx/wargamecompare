@@ -56,6 +56,7 @@ export function navGroups(region: Region, live?: LiveHubs): NavGroup[] {
     {
       title: "Deals & more",
       links: [
+        { href: `/${region}/pre-orders`, label: "This Saturday's pre-orders" },
         { href: `/${region}/new-releases`, label: "New releases and pre-orders" },
         { href: `/${region}/deals`, label: "Today's deals" },
         { href: `/${region}/black-friday`, label: "Black Friday deals" },

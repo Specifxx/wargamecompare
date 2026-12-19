@@ -13,6 +13,8 @@ test("import: stale, small or failing reads fail the run", () => {
   });
   assert.deepEqual(checkImport(meta(2, 5000, 0) as never, 10, now).map((c) => c.status), ["ok", "ok", "ok"]);
   assert.equal(checkImport(meta(7 * 24 + 31, 5000, 0) as never, 10, now)[0].status, "fail");
+  assert.equal(checkImport(meta(37, 5000, 0) as never, 10, now)[0].status, "fail", "daily again since the relaunch (2026-12-19)");
+  assert.equal(checkImport(meta(30, 5000, 0) as never, 10, now)[0].status, "ok");
   assert.equal(checkImport(meta(2, 100, 0) as never, 10, now)[1].status, "fail");
   assert.equal(checkImport(meta(2, 5000, 3) as never, 10, now)[2].status, "fail");
 });

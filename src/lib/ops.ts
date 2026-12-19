@@ -14,14 +14,15 @@ export interface Check {
 }
 
 const H = 3_600_000;
-/** Idle since 2026-11-19 (owner): the import runs weekly, so a check allows a week plus the old daily margin. */
+/** The import runs daily again since the relaunch (2026-12-19): a day plus a margin. eBay still searches weekly (Mondays). */
+const DAY = 24;
 const WEEK = 7 * 24;
 
 export function checkImport(meta: Meta | null, storeCount: number, now: Date): Check[] {
   if (!meta || !meta.updatedAt) return [{ name: "Price import", status: storeCount ? "fail" : "unknown", detail: "No import has written data/meta.json yet." }];
   const age = (now.getTime() - Date.parse(meta.updatedAt)) / H;
   const out: Check[] = [
-    { name: "Price import", status: age > WEEK + 30 ? "fail" : "ok", detail: `Last import ${age.toFixed(1)} h ago (weekly, refresh-prices.yml).` },
+    { name: "Price import", status: age > DAY + 12 ? "fail" : "ok", detail: `Last import ${age.toFixed(1)} h ago (daily, refresh-prices.yml).` },
     { name: "Products", status: meta.products < 300 ? "fail" : "ok", detail: `${meta.products} products in data/products.json.` },
   ];
   const stores = Object.entries(meta.stores);
@@ -69,7 +70,7 @@ export function checkFamilyFeed(generatedAt: string | null, now: Date): Check {
   if (!generatedAt) return { name, status: "unknown", detail: "data/family/family-feed.json not written yet." };
   const h = (now.getTime() - Date.parse(generatedAt)) / H;
   if (!Number.isFinite(h)) return { name, status: "unknown", detail: "family-feed.json has no readable date." };
-  return h > WEEK + 50
+  return h > DAY + 50
     ? { name, status: "warn", detail: `Written ${Math.round(h)} hours ago: read the Family feed step of refresh-prices.yml.` }
     : { name, status: "ok", detail: `Written ${Math.round(h)} hours ago.` };
 }

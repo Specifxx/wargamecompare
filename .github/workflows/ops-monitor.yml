@@ -1,10 +1,10 @@
 name: Ops monitor
 
-# Weekly (Mondays, after the import; idle since 2026-11-19): is the import fresh, are the stores being read, is eBay within its budget, is the live site up?
+# Every six hours again since the relaunch (2026-12-19; weekly while idle 19 Nov to 19 Dec): is the import fresh, are the stores being read, is eBay within its budget, is the live site up?
 # A failing check fails this run and GitHub emails the owner (src/lib/ops.ts, docs in DEPLOY.md "Monitoring").
 on:
   schedule:
-    - cron: "40 21 * * 1"
+    - cron: "40 */6 * * *"
   workflow_dispatch:
 
 permissions:

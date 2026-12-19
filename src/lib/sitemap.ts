@@ -38,6 +38,7 @@ export function sitemapPart(part: string): SitemapUrl[] | null {
   const at = (p: string) => out.push({ url: `${SITE_URL}/${region}${p}`, lastModified });
   at("");
   at("/deals");
+  at("/pre-orders");
   at("/new-releases");
   at("/black-friday");
   at("/cyber-monday");

@@ -13,8 +13,13 @@ so. `vercel.json` disables every branch except production (`"**": false`), so no
 Never dispatch a manual release just to ship a merge. DECISIONS.md, 2026-11-02.
 
 Production builds only a commit whose SUBJECT carries `[deploy]` (`scripts/vercel-ignore-build.sh`,
-`tests/vercel-ignore-build.test.ts`). **IDLE since 2026-11-19 (owner):** `refresh-prices.yml` runs weekly (Mondays) and its data commit carries NO marker, so the
-site does not rebuild; the ops monitor runs weekly. No agent work here except a fix for something broken live.
+`tests/vercel-ignore-build.test.ts`). **RELAUNCHED 2026-12-19 (owner's "Pokemon push + Warhammer relaunch" card; idle weekly
+19 Nov to 19 Dec):** `refresh-prices.yml` imports DAILY and its data commit (`data: daily prices … [deploy]`) is the one production
+build a day (~A$1 a day of hosting, accepted by the owner); the subject always builds (owner, 2026-12-04: price releases ignore the
+gap). The scheduled eBay pass stays MONDAYS only (the "API4" keyset is TCG Prices' on the other days). The ops monitor runs every six
+hours again. On trial: results read at two weeks (~2 Jan 2027) and month three (~19 Mar 2027) against the baseline of A$0.21 per paid
+click. The growth piece is `/<region>/pre-orders` (this Saturday's Games Workshop pre-orders, cheapest shop per kit;
+`lib/preorder-week.ts`, `data/preorders-seen.json` from `scripts/record-preorders.ts`). Board games and manga stay unbuilt.
 Never put `[deploy]` in a code commit's subject on your own initiative; "ship it" means land on `main`. Use
 `release.yml` only when the owner says it is urgent, and say so. Previews build only with `[preview]` in the subject,
 when the owner asks. `claude/*` and `ccr-*` branches never deploy (`vercel.json`).
@@ -88,8 +93,8 @@ deployed while the keyset exists.
 
 ## The site watches itself
 
-`ops-monitor.yml` runs `scripts/ops-monitor.ts` weekly since the site went idle (2026-11-19; checks in `src/lib/ops.ts`, tests in
-`tests/ops.test.ts`). A new scheduled job, external API or limit gets a check there.
+`ops-monitor.yml` runs `scripts/ops-monitor.ts` every six hours (weekly while idle, 19 Nov to 19 Dec 2026; checks in `src/lib/ops.ts`,
+tests in `tests/ops.test.ts`). A new scheduled job, external API or limit gets a check there.
 
 ## URL freeze, and no surprise navigation (owner, 2026-11-17; Grok growth report, items 5 and 9)
 

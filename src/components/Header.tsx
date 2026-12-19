@@ -27,7 +27,7 @@ export function headerNavItems(region: Region, today = new Date().toISOString().
   const sale = saleStrip(today);
   const more = groups[3].links;
   const pick = (hrefs: string[]) => hrefs.map((h) => more.find((l) => l.href === h)).filter((l): l is NonNullable<typeof l> => !!l);
-  const dealsColumn = { title: "Deals & releases", links: pick([`/${region}/deals`, `/${region}/new-releases`, `/${region}/black-friday`, `/${region}/cyber-monday`]) };
+  const dealsColumn = { title: "Deals & releases", links: pick([`/${region}/deals`, `/${region}/pre-orders`, `/${region}/new-releases`, `/${region}/black-friday`, `/${region}/cyber-monday`]) };
   const guidesColumn = {
     title: "Guides & community",
     links: more.filter((l) => !dealsColumn.links.includes(l) && l.href !== `/${region}/stores`),
@@ -39,7 +39,7 @@ export function headerNavItems(region: Region, today = new Date().toISOString().
     { href: groups[2].links[0]?.href ?? `/${region}/search`, label: "Armies", also: [`/${region}/faction`], menu: [groups[2]] },
     { href: groups[1].links[0]?.href ?? `/${region}/search`, label: "Products", also: [`/${region}/type`], menu: [groups[1]] },
     // Deals and Guides open dropdowns too (owner, 2026-11-09); the "Deals & more" group of lib/nav.ts is split between them.
-    { href: `/${region}/deals`, label: "Deals", also: [`/${region}/new-releases`, `/${region}/black-friday`, `/${region}/cyber-monday`, `/${region}/boxing-day`, `/${region}/january-sales`, `/${region}/lunar-new-year`], menu: [dealsColumn] },
+    { href: `/${region}/deals`, label: "Deals", also: [`/${region}/pre-orders`, `/${region}/new-releases`, `/${region}/black-friday`, `/${region}/cyber-monday`, `/${region}/boxing-day`, `/${region}/january-sales`, `/${region}/lunar-new-year`], menu: [dealsColumn] },
     { href: `/${region}/guides`, label: "Guides", also: ["/forum", "/creators", "/about"], menu: [guidesColumn] },
     // From xl, as the comment above says (the footer carries it below): the row overflowed 1024-1280px once the sale item led it.
     { href: `/${region}/stores`, label: "Stores", xl: true },
