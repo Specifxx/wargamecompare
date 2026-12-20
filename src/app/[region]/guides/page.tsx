@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { fill, GUIDES } from "@/lib/guides";
 import { regionOr404 } from "@/lib/page";
+import { GuideThumb } from "@/components/GuideThumb";
 import { REGION_LIST } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
 
@@ -27,9 +28,12 @@ export default function GuidesIndex({ params }: { params: { region: string } }) 
       <ul role="list" className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4">
         {GUIDES.map((g) => (
           <li key={g.slug} className="min-w-0">
-            <Link href={`/${r.region}/guides/${g.slug}`} className="guide-card group">
-              <p className="font-display text-lg font-bold leading-snug group-hover:text-brand">{fill(g.h1, r.inName)}</p>
-              <p className="mt-1.5 text-sm leading-6 text-muted">{fill(g.description, r.inName)}</p>
+            <Link href={`/${r.region}/guides/${g.slug}`} className="guide-card group overflow-hidden !p-0">
+              <GuideThumb slug={g.slug} region={r.region} title={fill(g.h1, r.inName)} className="border-b border-line" />
+              <span className="block p-5">
+                <span className="block font-display text-lg font-bold leading-snug group-hover:text-brand">{fill(g.h1, r.inName)}</span>
+                <span className="mt-1.5 block text-sm leading-6 text-muted">{fill(g.description, r.inName)}</span>
+              </span>
             </Link>
           </li>
         ))}

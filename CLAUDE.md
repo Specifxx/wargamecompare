@@ -52,6 +52,15 @@ holds a mail key. Keep the feed's price the cheapest in-stock store price (never
   is text only.
 - `GW_DISCLAIMER` (`src/lib/site.ts`) stays in the footer, `/about` and `/terms`.
 
+## Guide thumbnails: a real product photo, always (owner, 2026-12-18)
+
+"Make sure all the guides we output have an image thumbnail of an actual product or card or item ... a requirement for any guide
+or blog we write in the future." Every guide names its kinds of box in `GUIDE_TYPES` (`src/lib/guide-photos.ts`); its picture is the
+stores' own photos (hotlinked) of the most-stocked in-stock box of each kind in that region today (`guidePhotos`, drawn by
+`GuideThumb`): its card on the home page and the guides index, its header picture, og:image and JSON-LD image. This is the one
+place a share image carries a product photo (the site's own share image stays text only). Never a drawn cover or AI art.
+`tests/guide-photos.test.ts`. The home page's guides row sits right after the savings row and shows on phones (owner, 2026-12-20).
+
 ## Identity: a wrong merge is worse than a missing price
 
 `src/lib/identify.ts` joins listings only by Games Workshop's codes (box code in brackets, item number, barcode), and
