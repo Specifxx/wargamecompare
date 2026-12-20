@@ -1719,3 +1719,13 @@ a sub that takes price tables). Baseline (Vercel Web Analytics, 30 days to 19 De
   day is never called this week's (its day is unknown) unless the import first saw the product itself this week. In sitemap and nav.
 - Wayland Games' own programme (5%, cookie 90 days per its FAQ) is applied for again; its row appears once `WAYLAND_SEARCH_TEMPLATE`
   is set (2026-10-28 entry). Board games and manga stay unbuilt. Read at two weeks (~2 Jan) and month three (~19 Mar 2027).
+
+## Guides high on the home page, with real box photos (owner, 2026-12-18 and 2026-12-20)
+
+Bill, 20 Dec: "blogs and guides are our biggest lever to get visitors ... I see a lot of sites putting it on the homepage." The
+guides were a text list near the bottom of the home page, hidden on phones. Now a "Warhammer guides for <country>" row of photo
+cards sits right after the savings row (products first) and before the categories, as a sideways row on a phone. WargameCompare
+was idle when the 18 Dec photo rule rolled out, so its guides had no picture (two had drawn covers as link previews). Each guide
+now names its kinds of box (`GUIDE_TYPES`); its card, header picture, og:image and JSON-LD image are the stores' own photos of the
+most-stocked in-stock box of each kind in that region (`lib/guide-photos.ts`, `components/GuideThumb.tsx`). The owner's later rule
+wins over "the share image is text only" for guides only; the site's own share image is unchanged. `tests/guide-photos.test.ts`.

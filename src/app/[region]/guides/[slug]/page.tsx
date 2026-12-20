@@ -11,6 +11,8 @@ import { breadcrumbLd, jsonLd, ogFor, regionAlternates } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { STORE_BY_KEY } from "@/lib/stores";
 import { detailIndexed } from "@/lib/index-tiers";
+import { guidePhotos } from "@/lib/guide-photos";
+import { GuideThumb } from "@/components/GuideThumb";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +33,8 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
     // Indexed in INDEXED_DETAIL_REGIONS only (2026-11-08): New Zealand's copy is noindex, its own canonical, no hreflang.
     alternates: detailIndexed(r.region) ? regionAlternates(r.region, `/guides/${g.slug}`, REGION_LIST.map((x) => x.region).filter(detailIndexed)) : { canonical: `${SITE_URL}/${r.region}/guides/${g.slug}` },
     robots: detailIndexed(r.region) ? undefined : { index: false, follow: true },
-    openGraph: ogFor(`/${r.region}/guides/${g.slug}`, title, description, g.image),
+    // The link preview is a real box photo (owner, 2026-12-18; lib/guide-photos.ts), never the drawn cover.
+    openGraph: ogFor(`/${r.region}/guides/${g.slug}`, title, description, guidePhotos(g.slug, r.region)[0]?.src),
   };
 }
 
@@ -393,13 +396,15 @@ export default function GuidePage({ params }: { params: { region: string; slug: 
   const url = `${SITE_URL}/${r.region}/guides/${g.slug}`;
   // datePublished is the day the guide first shipped; dateModified is the day's price data it is written around (data/meta.json).
   const modified = meta().updatedAt;
-  const ld = { "@context": "https://schema.org", "@type": "Article", headline: h1, description: fill(g.description, r.inName), url, mainEntityOfPage: url, datePublished: g.published, ...(modified ? { dateModified: modified } : {}), author: { "@type": "Organization", name: "WargameCompare", url: SITE_URL }, publisher: { "@type": "Organization", name: "WargameCompare", url: SITE_URL } };
+  const ld = { "@context": "https://schema.org", "@type": "Article", headline: h1, description: fill(g.description, r.inName), url, mainEntityOfPage: url, datePublished: g.published, ...(modified ? { dateModified: modified } : {}), author: { "@type": "Organization", name: "WargameCompare", url: SITE_URL }, publisher: { "@type": "Organization", name: "WargameCompare", url: SITE_URL }, image: guidePhotos(g.slug, r.region).map((ph) => ph.src) };
   return (
     <article className="page py-6 sm:py-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd([{ name: r.name, path: `/${r.region}` }, { name: "Guides", path: `/${r.region}/guides` }, { name: h1, path: `/${r.region}/guides/${g.slug}` }])) }} />
       {/* The trail only: this page writes its own BreadcrumbList above. */}
       <PageHead crumbs={[{ path: `/${r.region}`, label: r.name }, { path: `/${r.region}/guides`, label: "Guides" }, { path: `/${r.region}/guides/${g.slug}`, label: h1 }]} title={h1} />
+      {/* The guide's picture: real box photos from today's stores (lib/guide-photos.ts, owner 2026-12-18). */}
+      <GuideThumb slug={g.slug} region={r.region} title={h1} className="mb-8 max-w-3xl rounded-2xl border border-line" lazy={false} />
       {g.slug === "warhammer-black-friday-2026" ? <BlackFriday r={r} all={all} /> : g.slug === "cheapest-way-to-start" ? <Start r={r} all={all} /> : g.slug === "discount-stores-vs-rrp" ? <Discounts r={r} all={all} /> : g.slug === "warhammer-gift-guide" ? <Gifts r={r} all={all} /> : <Trajectory r={r} all={all} />}
       {/* The other guides as a short list of cards (the guides index's card, title only), not one run-on line of links. */}
       <nav aria-label="Other guides" className="mt-14">

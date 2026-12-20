@@ -10,6 +10,7 @@ import { Section } from "@/components/Section";
 import { mediansFor, summariesFor } from "@/lib/data";
 import { deals } from "@/lib/deals";
 import { GUIDES, fill } from "@/lib/guides";
+import { GuideThumb } from "@/components/GuideThumb";
 import { categoryTiles, heroPicks } from "@/lib/home";
 import { rankSummaries } from "@/lib/home-demand";
 import { productIndexable } from "@/lib/index-tiers";
@@ -114,6 +115,26 @@ export default function Landing() {
             </div>
           ) : null,
         )}
+
+        {/* Guides high on the page, on phones too (owner, 2026-12-20: "blogs and guides are our biggest lever to get visitors"):
+            right after the savings row (products first), each with real box photos (lib/guide-photos.ts). A sideways row on a
+            phone, a grid from sm up. Until then they were a text list near the bottom, hidden on phones. */}
+        {REGION_LIST.map((r) => (
+          <div key={r.region} className={`hr hr-${r.region}`}>
+            <Section title={`Warhammer guides for ${r.inName}`} kicker="Written around today's store prices" href={`/${r.region}/guides`} linkLabel="All guides">
+              <ul role="list" className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+                {[...GUIDES].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 4).map((g) => (
+                  <li key={g.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
+                    <Link href={`/${r.region}/guides/${g.slug}`} prefetch={false} className="guide-card group overflow-hidden !p-0">
+                      <GuideThumb slug={g.slug} region={r.region} title={fill(g.h1, r.inName)} className="border-b border-line" />
+                      <span className="block p-4 font-semibold leading-snug group-hover:text-brand">{fill(g.h1, r.inName)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          </div>
+        ))}
 
         <Section title="Shop by category" kicker="Every game and every kind of box, each with its own cheapest-first list">
           {blocks.map(({ r, tiles }) => (
