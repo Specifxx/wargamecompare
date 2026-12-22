@@ -3,9 +3,10 @@ import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { FamilyCluster } from "@/components/FamilyCluster";
 import { OutboundLink } from "@/components/OutboundLink";
-import { offersFor, preorderSeenFor, releasesFor, rrpFor } from "@/lib/data";
+import { meta, offersFor, preorderSeenFor, releasesFor, rrpFor } from "@/lib/data";
 import { storeRel, storeUrl } from "@/lib/affiliate";
 import { thumb } from "@/lib/images";
+import { listAnswer, releaseKits } from "@/lib/list-answer";
 import { regionOr404 } from "@/lib/page";
 import { cheapestShop, weekBatch, type WeekRow } from "@/lib/preorder-week";
 import { formatPrice, REGION_LIST, type Region } from "@/lib/regions";
@@ -71,17 +72,24 @@ export default function PreordersPage({ params }: { params: { region: string } }
   const { preorders } = releasesFor(r.region, today);
   const { seen, seeded } = preorderSeenFor(r.region);
   const { saturday, batch, earlier } = weekBatch(preorders, seen, seeded, today);
+  // The first line: this Saturday's batch, or what is still on pre-order before a shop has listed it.
+  const kits = (list: readonly WeekRow[]) => releaseKits(list, (id) => offersFor(id, r.region), r.region);
+  const answer =
+    listAnswer(`Cheapest shops for this Saturday's Warhammer pre-orders in ${r.inName}`, meta().updatedAt, kits(batch)) ??
+    listAnswer(`Cheapest shops for Warhammer kits still on pre-order in ${r.inName}`, meta().updatedAt, kits(earlier));
   return (
     <div className="page py-6 sm:py-8">
       <PageHead
         crumbs={[{ path: `/${r.region}`, label: r.name }, { path: `/${r.region}/pre-orders`, label: "This Saturday's pre-orders" }]}
         title={<>This Saturday&rsquo;s Warhammer pre-orders in {r.inName}</>}
         lead={
-          <p>
-            Games Workshop opens new pre-orders most Saturdays. Here is this week&rsquo;s batch with the cheapest shop for each kit, from the shops we compare in {r.inName},
-            checked every day. Prices are the shops&rsquo; own, in {r.currency}, item price only; shipping is extra. Release dates are the ones the shops
-            state.
-          </p>
+          <>
+            {answer && <p data-answer="" className="mb-2 text-ink">{answer}</p>}
+            <p>
+              Games Workshop opens new pre-orders most Saturdays. Here is this week&rsquo;s batch with the cheapest shop for each kit, checked every day. Item price;
+              shipping is extra. Release dates are the ones the shops state.
+            </p>
+          </>
         }
       />
 

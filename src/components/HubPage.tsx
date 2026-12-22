@@ -1,6 +1,7 @@
 import Link from "@/components/Link";
-import type { Summary } from "@/lib/data";
+import { meta, type Summary } from "@/lib/data";
 import { productIndexable, detailIndexed } from "@/lib/index-tiers";
+import { listAnswer, mostStocked, stockedKits } from "@/lib/list-answer";
 import { formatPrice, type RegionInfo } from "@/lib/regions";
 import { PageHead } from "./PageHead";
 import { ProductGrid } from "./ProductCard";
@@ -12,6 +13,7 @@ const SHOWN = 96;
 export function HubPage({
   r,
   title,
+  about,
   intro,
   items,
   searchHref,
@@ -23,6 +25,8 @@ export function HubPage({
   /** This page's path, for its BreadcrumbList. */
   path: string;
   title: string;
+  /** What the list is of, for the first line: "Necrons", "Warhammer paints". */
+  about: string;
   intro: string;
   items: Summary[];
   searchHref: string;
@@ -36,6 +40,7 @@ export function HubPage({
     .filter(s => productIndexable(s) && s.best != null)
     .sort((a, b) => b.inStock - a.inStock || a.best! - b.best!).slice(0, 48) : [];
   const sold = items.filter((s) => s.inStock === 0);
+  const answer = listAnswer(`Cheapest prices for ${about} in ${r.inName}`, meta().updatedAt, stockedKits(mostStocked(items), r.region));
   return (
     <div className="page py-6 sm:py-8">
       <PageHead
@@ -45,7 +50,12 @@ export function HubPage({
           { path, label: title },
         ]}
         title={title}
-        lead={intro}
+        lead={
+          <>
+            {answer && <p data-answer="" className="mb-2 text-ink">{answer}</p>}
+            <p>{intro}</p>
+          </>
+        }
       >
         {/* The page's ways onward, as a compact toolbar: one sideways row each on a phone, wrapped from lg (globals.css .chip-row). */}
         {chips && chips.length > 0 && (

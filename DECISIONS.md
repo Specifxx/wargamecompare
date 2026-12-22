@@ -1767,3 +1767,17 @@ a dead page answers from another site.
   Addresses the catalogue holds today are unchanged.
 - `/llms-full.txt`, `/methodology`, `/how-it-works` and `/how-we-compare`, which AI assistants try every day, lead to `/llms.txt` and
   `/about`. No page is new, and titles, headings and the sitemap are as they were. `tests/nearest-page.test.ts`.
+
+## 2026-12-22: The first line under a list's heading is the answer
+
+Owner: "Im starting to realise how important AEO is so we need to focus". Free ChatGPT answers mostly from OpenAI's own index, which
+keeps a page's address, its title and about 200 characters from the heading on. On a product page those characters already held the
+price, the shop and the day; on the lists they were "Every combat patrols & spearheads product the stores we compare list…".
+
+- `lib/list-answer.ts` writes one sentence for the game, army and type lists, `/deals`, `/compare-*`, `/pre-orders` and
+  `/new-releases`: two kits, each with its price and its shop, the country, the day the shops were read, and our name.
+- Which two: on a list, the kits most shops have in stock (prices more than one shop stands behind); on the others, the page's own first
+  two rows. Only a shop's own price, in stock or open for pre-order; never eBay or Amazon. Nothing to name, no line.
+- The paragraph under it is shorter, to make room (the line is about six rows on a phone). The type lists no longer say "cheapest in
+  stock first": they are ordered by how many shops stock a kit.
+- Titles, headings, descriptions, links and robots are unchanged (Google's freeze to 25 December). `tests/list-answer.test.ts`.
