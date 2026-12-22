@@ -1738,3 +1738,9 @@ product pages: it no longer covers the hero or the price table. `BuyBarReveal` s
 above the top of the screen; hidden, it is `data-buybar="hidden"`, aria-hidden and inert. It is one line and one button (the
 cheapest price, the store, its button): the paid-alternative line and any second eBay button left the bar (they stay in the hero
 and the price table). `tests/buybar-reveal.test.ts`.
+
+## No ad tiles above the quick view's prices (2026-12-22)
+
+Bill, 22 Dec: growing new and returning visitors comes first, and annoying ads go. The quick view opened on up to six eBay tiles of
+OTHER kits before the prices the shopper had asked for. They are off (`QUICK_EBAY_ADS_ON`, `lib/quick-ebay-ads.ts`) in the panel and in
+`/api/quick`, whose answer is smaller for it. The pinned eBay and Amazon price rows are unchanged.

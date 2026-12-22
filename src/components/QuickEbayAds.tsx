@@ -4,6 +4,7 @@
 // comes after engagement and is never in a crawled page's HTML. Labelled "Ad", rel sponsored, tagged `quickview-ebay-more`;
 // never a price row, never "the cheapest", never Amazon. Tiles come from /api/quick (lib/ebay-tiles.ts), no eBay call.
 // Bigger tiles (DexCompare mobile review, 2026-12-02): 140px wide, text-xs names and disclosure, so they are tappable and legible.
+import { QUICK_EBAY_ADS_ON } from "@/lib/quick-ebay-ads";
 import { EBAY_DISCLOSURE, REL_PAID } from "@/lib/affiliate";
 import type { Tile } from "@/lib/ebay-tiles";
 import { formatPrice, type Region } from "@/lib/regions";
@@ -15,7 +16,7 @@ export interface QuickEbayAdsData {
 }
 
 export function QuickEbayAds({ data, region }: { data: QuickEbayAdsData; region: Region }) {
-  if (data.tiles.length < 3) return null;
+  if (!QUICK_EBAY_ADS_ON || data.tiles.length < 3) return null;
   const priceRegion: Region = region === "nz" ? "au" : region;
   return (
     <aside data-ad="quickview" aria-label={`Ad listings on ${data.label}`} className="card mb-4 p-4">
