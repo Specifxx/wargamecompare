@@ -39,6 +39,7 @@ export default function FactionPage({ params }: { params: { region: string; fact
       r={r}
       path={`/${r.region}/faction/${f.slug}`}
       title={`${f.name} prices in ${r.inName}`}
+      about={f.name}
       intro={`${f.name} (${sys?.name ?? ""}) at the stores we compare in ${r.inName}: units, Combat Patrols and army sets, books and dice, matched by box code.`}
       items={items}
       searchHref={`/${r.region}/search?faction=${f.slug}`}

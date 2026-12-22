@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { FamilyCluster } from "@/components/FamilyCluster";
-import { mediansFor, summariesFor } from "@/lib/data";
+import { mediansFor, meta, summariesFor } from "@/lib/data";
 import { deals } from "@/lib/deals";
 import { thumb } from "@/lib/images";
+import { listAnswer } from "@/lib/list-answer";
 import { regionOr404 } from "@/lib/page";
 import { formatPrice, REGION_LIST } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
@@ -23,16 +24,23 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
 export default function DealsPage({ params }: { params: { region: string } }) {
   const r = regionOr404(params.region);
   const list = deals(summariesFor(r.region), mediansFor(r.region)).slice(0, 150);
+  const answer = listAnswer(
+    `Biggest Warhammer savings in ${r.inName}`,
+    meta().updatedAt,
+    list.map((d) => ({ name: d.s.product.name, price: formatPrice(d.s.best!, r.region), shop: STORE_BY_KEY.get(d.s.bestStore ?? "")?.name ?? d.s.bestStore!, note: `${Math.round(d.saving * 100)}% under ${d.basis === "rrp" ? "the RRP" : "the median"} of ${formatPrice(d.ref, r.region)}` })),
+  );
   return (
     <div className="page py-6 sm:py-8">
       <PageHead
         crumbs={[{ path: `/${r.region}`, label: r.name }, { path: `/${r.region}/deals`, label: "Deals" }]}
         title={<>Warhammer deals in {r.inName} today</>}
         lead={
-          <p>
-            In-stock products whose cheapest price is at least 10% under the RRP two or more stores state, or under the median price of three or more stores today.
-            Nothing here is history: it is today&rsquo;s prices only. Item price; shipping extra.
-          </p>
+          <>
+            {answer && <p data-answer="" className="mb-2 text-ink">{answer}</p>}
+            <p>
+              In stock today at least 10% under the RRP two or more stores state, or under the median price of three or more stores. Item price; shipping extra.
+            </p>
+          </>
         }
       />
       <ShareButton title={`Warhammer deals in ${r.inName} today`} path={`/${r.region}/deals`} medium="deals" text={`${list.length} Warhammer products under RRP or the median store price in ${r.inName} today`} className="mt-4" />

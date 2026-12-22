@@ -6,6 +6,8 @@ import Link from "@/components/Link";
 import { PageHead } from "./PageHead";
 import { ProductGrid } from "./ProductCard";
 import { Empty, Section } from "./Section";
+import { meta } from "@/lib/data";
+import { listAnswer, stockedKits } from "@/lib/list-answer";
 import { faqLd, jsonLd } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import type { ComparePageData } from "@/lib/compare-pages";
@@ -17,6 +19,7 @@ export function CompareLanding({ page }: { page: ComparePageData }) {
     "@type": "ItemList",
     itemListElement: popular.slice(0, 10).map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.product.name, url: `${SITE_URL}/${r.region}/p/${s.product.id}` })),
   };
+  const answer = listAnswer(`Cheapest prices for ${def.name} in ${r.inName}`, meta().updatedAt, stockedKits(popular, r.region));
   return (
     <div className="page py-6 sm:py-8">
       <PageHead
@@ -28,8 +31,11 @@ export function CompareLanding({ page }: { page: ComparePageData }) {
         title={title}
         lead={
           <>
-            {total.toLocaleString("en")} {def.name} products, {inStock.toLocaleString("en")} of them in stock today, compared across {stores} independent stores in {r.inName}.
-            Every price is the store&rsquo;s own, in {r.currency}, cheapest first. {r.taxNote}
+            {answer && <p data-answer="" className="mb-2 text-ink">{answer}</p>}
+            <p>
+              {total.toLocaleString("en")} {def.name} products, {inStock.toLocaleString("en")} of them in stock today, compared across {stores} independent stores in {r.inName}.
+              {r.taxNote}
+            </p>
           </>
         }
       >

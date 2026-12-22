@@ -37,7 +37,8 @@ export default function TypePage({ params }: { params: { region: string; type: s
       r={r}
       path={`/${r.region}/type/${t.slug}`}
       title={`${t.name}: prices in ${r.inName}`}
-      intro={`Every ${t.name.toLowerCase()} product the stores we compare list in ${r.inName}, in ${r.currency}, cheapest in stock first.`}
+      about={`Warhammer ${t.name.toLowerCase()}`}
+      intro={`${items.length.toLocaleString("en")} compared in ${r.inName}, the most widely stocked first. Prices are the stores' own, in ${r.currency}.`}
       items={items}
       searchHref={`/${r.region}/search?type=${t.slug}`}
       more={[

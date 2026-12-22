@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
 import { FamilyCluster } from "@/components/FamilyCluster";
-import { releasesFor } from "@/lib/data";
+import { meta, offersFor, releasesFor } from "@/lib/data";
 import { thumb } from "@/lib/images";
+import { listAnswer, releaseKits } from "@/lib/list-answer";
 import { regionOr404 } from "@/lib/page";
 import { formatPrice, REGION_LIST } from "@/lib/regions";
 import type { ReleaseItem } from "@/lib/releases";
@@ -49,16 +50,23 @@ function Rows({ items, region, kind }: { items: ReleaseItem[]; region: Parameter
 export default function NewReleasesPage({ params }: { params: { region: string } }) {
   const r = regionOr404(params.region);
   const { preorders, arrivals } = releasesFor(r.region);
+  const kits = (list: readonly ReleaseItem[]) => releaseKits(list, (id) => offersFor(id, r.region), r.region);
+  const answer =
+    listAnswer(`Cheapest prices for Warhammer pre-orders in ${r.inName}`, meta().updatedAt, kits(preorders)) ??
+    listAnswer(`Cheapest prices for new Warhammer kits in ${r.inName}`, meta().updatedAt, kits(arrivals));
   return (
     <div className="page py-6 sm:py-8">
       <PageHead
         crumbs={[{ path: `/${r.region}`, label: r.name }, { path: `/${r.region}/new-releases`, label: "New releases" }]}
         title={<>New Warhammer releases and pre-orders in {r.inName}</>}
         lead={
-          <p>
-        Games Workshop opens pre-orders most Saturdays. Here is every product the stores we compare are taking pre-orders for, with the release date the stores
-        state, then what has just arrived. Every price is the store&rsquo;s own, in {r.currency}, item price only; shipping is extra.
-      </p>
+          <>
+            {answer && <p data-answer="" className="mb-2 text-ink">{answer}</p>}
+            <p>
+              Games Workshop opens pre-orders most Saturdays. Here is everything the stores we compare are taking pre-orders for, with the release date they
+              state, then what has just arrived. Item price; shipping is extra.
+            </p>
+          </>
         }
       />
 
