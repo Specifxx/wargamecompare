@@ -1813,3 +1813,8 @@ these changes"), rather than waiting for the next scheduled build. This entry is
   is back by itself; a list that cannot be read closes nobody.
 - Not a judgement on the shop: its rows stay on the page, marked sold out. `tests/closed-shops.test.ts`. Undo: remove `closed` from
   `scripts/import.ts`.
+
+## 2026-12-22: Second release of the day, on the owner's yes
+
+A second release of what merged after the first one. The owner asked for urgent release of the 22 December work ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is the second release; no code changes with it.
