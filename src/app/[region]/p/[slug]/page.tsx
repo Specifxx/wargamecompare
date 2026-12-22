@@ -30,6 +30,7 @@ import { FACTION_BY_SLUG, SYSTEM_BY_SLUG, TYPE_BY_SLUG } from "@/lib/catalog";
 import { culledType, ebayFor, historyFor, meta, offersFor, product, productAsksIndex, regionsListing, rrpFor, summariesFor, summaryOf } from "@/lib/data";
 import { thumb } from "@/lib/images";
 import { productIndexable } from "@/lib/index-tiers";
+import { kitAnswer } from "@/lib/list-answer";
 import { pageForUnknownProduct } from "@/lib/nearest-page";
 import { paidAlternativeFor, priceRows } from "@/lib/price-rows";
 import { isCheckoutLink } from "@/lib/checkout-link";
@@ -114,6 +115,9 @@ export default function ProductPage({ params }: { params: { region: string; slug
         : null;
   const heroCheckout = !!bestHref && isCheckoutLink(bestHref);
   const inStock = offers.filter((o) => o.in).length;
+  const line = best
+    ? kitAnswer(region, updated, { name: p.name, price: formatPrice(best.p, region), shop: storeName(best.s), note: rrp && rrp > best.p ? `RRP ${formatPrice(rrp, region)}` : null, inStock, stores: offers.length })
+    : null;
   const history = historyFor(p.id, region);
   const ld =
     productIndexable(s) && offers.some((o) => o.in)
@@ -172,14 +176,13 @@ export default function ProductPage({ params }: { params: { region: string; slug
             {type && <Link href={`/${region}/type/${type.slug}`}>{type.name}</Link>}
             {p.code && <span className="tabular">Box code {p.code}</span>}
           </p>
-          {/* One quotable sentence for answer engines (AEO review, 2026-12-18): the cheapest store you can buy from now (never
-              eBay or Amazon), the day of our last check and how many stores have it. */}
-          {best && (
+          {/* One quotable sentence for answer engines (AEO review, 2026-12-18; price first since 2026-12-22, kitAnswer): the cheapest store
+              you can buy from now (never eBay or Amazon), the day of our last check and how many stores have it. */}
+          {line && (
             <p data-answer="" className="mt-2 text-sm text-muted">
-              Cheapest in-stock price for {p.name} in {r.inName}
-              {updated ? ` (checked ${new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })})` : ""}:{" "}
-              <strong className="text-ink">{formatPrice(best.p, region)}</strong> at {storeName(best.s)}, in stock at {inStock} of {offers.length} {offers.length === 1 ? "store" : "stores"}
-              {rrp && rrp > best.p ? ` (RRP ${formatPrice(rrp, region)})` : ""}.
+              {line.before}
+              <strong className="text-ink">{line.price}</strong>
+              {line.after}
             </p>
           )}
           <div className="mt-2 flex flex-wrap items-center gap-2.5">

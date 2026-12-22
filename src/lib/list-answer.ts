@@ -82,3 +82,22 @@ export function homeAnswer(region: Region, updatedAt: string | null | undefined,
   const day = longDay(updatedAt);
   return k ? `Cheapest ${k.name} in ${STORES_OF[region]} stores${day ? ` on ${day}` : ""}: ${k.price} at ${k.shop}${k.note ? ` (${k.note})` : ""}.`.replace(/\.\.$/, ".") : null;
 }
+
+/**
+ * A kit's page: the day, the price and the shop before the kit's name. The heading says the name right above, with the game, the army and
+ * the box code under it, so said again first a long name put the price past what an index keeps. The page sets `price` in bold.
+ */
+export function kitAnswer(
+  region: Region,
+  updatedAt: string | null | undefined,
+  kit: AnswerKit & { inStock: number; stores: number },
+): { before: string; price: string; after: string } {
+  const day = longDay(updatedAt);
+  return {
+    before: day ? `As of ${day}: ` : "",
+    price: kit.price,
+    after:
+      ` at ${kit.shop} is the cheapest in-stock price in ${STORES_OF[region]} stores for ${kit.name}, ` +
+      `in stock at ${kit.inStock} of ${kit.stores} ${kit.stores === 1 ? "store" : "stores"}${kit.note ? ` (${kit.note})` : ""}.`,
+  };
+}

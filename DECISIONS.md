@@ -1847,3 +1847,14 @@ Tests: `tests/ebay.test.ts`, `tests/ebay-cheapest.test.ts`.
   said so, six of them the lowest price or the only one (all in Australia and New Zealand). They are written as sold out too (`isCounterOnly`,
   `lib/listing-filter.ts`). Only the title counts: a web address keeps the words of an earlier title.
 - `tests/closed-shops.test.ts`, `tests/listing-filter.test.ts`. Undo: the `EVERY_SHOP` line in `loadClosedShops`; `isCounterOnly` in `scripts/import.ts`.
+
+## 2026-12-22: A kit's page says the price before the kit's name
+
+ChatGPT's own index keeps about 200 characters of a page, from the heading on. A kit's page says the name in the heading, the game, the army and the
+box code under it, and then said the name again before the price: on 5,269 of the 15,349 kit pages with a store in stock the price stood past that.
+
+- `kitAnswer` (`lib/list-answer.ts`) puts the day, the price and the shop first: "As of 22 December 2026: £76.50 at … is the cheapest in-stock price in
+  UK stores for Combat Patrol: Necrons, in stock at 12 of 14 stores (RRP £95.00)." None is past it now, the longest price ends at 181.
+- **"in UK stores", not "in the UK":** the card right below names eBay as the best price when a seller there asks less, so the line may only speak for
+  the stores, as the home page's first line already does.
+- Same rows and the same facts as before. Titles, headings and descriptions are unchanged (title freeze to 25 Dec). `tests/list-answer.test.ts`.
