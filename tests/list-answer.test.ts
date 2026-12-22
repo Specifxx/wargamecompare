@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { backedUp, homeAnswer, listAnswer, longDay, mostStocked, releaseKits, stockedKits, wantedKits } from "@/lib/list-answer";
+import { backedUp, homeAnswer, kitAnswer, listAnswer, longDay, mostStocked, releaseKits, stockedKits, wantedKits } from "@/lib/list-answer";
 import { meta, offersFor, summariesFor, type Summary } from "@/lib/data";
 import { rankSummaries } from "@/lib/home-demand";
 import { REGION_LIST } from "@/lib/regions";
@@ -70,4 +70,16 @@ test("every list page puts the line straight under its heading", () => {
     assert.ok(existsSync(f), f);
     assert.match(readFileSync(f, "utf8"), /lead=\{\s*<>\s*\{answer && <p data-answer="" className="mb-2 text-ink">\{answer\}<\/p>\}/, f);
   }
+});
+
+test("a kit's page says the day, the price and the shop before the name its heading already says", () => {
+  const said = (over: Partial<Parameters<typeof kitAnswer>[2]> = {}, region: "uk" | "au" = "uk", at: string | null = AT) => {
+    const l = kitAnswer(region, at, { name: "Combat Patrol: Necrons", price: "£76.50", shop: B.name, note: "RRP £95.00", inStock: 12, stores: 14, ...over });
+    return `${l.before}${l.price}${l.after}`;
+  };
+  assert.equal(said(), `As of 22 December 2026: £76.50 at ${B.name} is the cheapest in-stock price in UK stores for Combat Patrol: Necrons, in stock at 12 of 14 stores (RRP £95.00).`);
+  assert.equal(said({ price: "A$1.00", note: null, inStock: 1, stores: 1 }, "au", null), `A$1.00 at ${B.name} is the cheapest in-stock price in Australian stores for Combat Patrol: Necrons, in stock at 1 of 1 store.`);
+  const page = readFileSync("src/app/[region]/p/[slug]/page.tsx", "utf8");
+  assert.ok(page.indexOf("{line.before}") > page.indexOf("<h1"));
+  assert.ok(page.indexOf("{line.before}") < page.indexOf("<StockPill"), "nothing but the kit's facts between the heading and the line");
 });
