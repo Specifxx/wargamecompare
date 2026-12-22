@@ -36,6 +36,7 @@ export default function DealsPage({ params }: { params: { region: string } }) {
         }
       />
       <ShareButton title={`Warhammer deals in ${r.inName} today`} path={`/${r.region}/deals`} medium="deals" text={`${list.length} Warhammer products under RRP or the median store price in ${r.inName} today`} className="mt-4" />
+      <p className="mt-3 text-sm"><Link href="/is-this-a-good-price" className="font-bold text-brand hover:underline">Is this a good price? Check a kit against its stores</Link></p>
       <div className="card mt-6 divide-y divide-line overflow-hidden">
         {list.map((d) => (
           <Link key={d.s.product.id} href={`/${r.region}/p/${d.s.product.id}`} className="lr group">
