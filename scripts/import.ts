@@ -12,6 +12,7 @@
 //
 // Usage: tsx scripts/import.ts [--only key1,key2] [--concurrency 2]
 import { loadDenylist, withoutDenied } from "@/lib/denylist";
+import { closedKeys, loadClosedShops } from "@/lib/closed-shops";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -115,6 +116,10 @@ async function main() {
   }
   await Promise.all(Array.from({ length: concurrency }, worker));
 
+  // A shop whose own pages say it takes no online orders or posts nothing is sold out here (lib/closed-shops.ts).
+  const closed = new Set(closedKeys(live, await loadClosedShops()));
+  if (closed.size) console.log(`Written as sold out (no online orders, or nothing posted): ${[...closed].join(", ")}`);
+
   // Every store's last good read, if it is fresh enough.
   const all: StoreListing[] = [];
   const now = Date.now();
@@ -124,7 +129,7 @@ async function main() {
     const c = JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString("utf8")) as CacheFile;
     if (now - Date.parse(c.at) > STALE_HOURS * 3_600_000) continue;
     // A loop, not a spread: with every store cached the list passes the engine's argument limit (RangeError, 2026-11-18).
-    for (const l of c.listings) all.push(l);
+    for (const l of c.listings) all.push(closed.has(s.key) ? { ...l, inStock: false } : l);
   }
   // Registry entries that were removed leave their cache behind: delete it.
   const keys = new Set(live.map((s) => s.key));

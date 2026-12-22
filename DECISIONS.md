@@ -1801,3 +1801,15 @@ these changes"), rather than waiting for the next scheduled build. This entry is
   day is moved under the list. They said "every" product 10% under RRP; they show the 100 biggest savings, and say so now.
 - The lines take the place of longer ones and stay off phones in the hero, as before. Titles, headings, descriptions and links are
   unchanged (Google's freeze to 25 December). `tests/list-answer.test.ts`.
+
+## 2026-12-22: A shop that ships nothing is no longer the cheapest
+
+- Eight US shops here say on their own pages that they take no online orders or post nothing (Common Ground Games: "We do not ship";
+  Larry's Game Store: "in-store pickup only"), while their feeds say "in stock" and their cart button works. One of them was the cheapest
+  shop on 139 of 3,855 US products, and the only one in stock on 48. The home page's US$163 Armageddon box was one of those.
+- DexCompare and MTG Compare open a page of every shop they read and, since today, publish the ones that say so
+  (`data/public/closed-shops.json`). The import reads both lists (`lib/closed-shops.ts`) and writes those shops' rows as sold out, as TCG
+  Prices does. No shop is asked anything twice. An entry lapses 72 hours after the shop last said it, so a shop that starts posting again
+  is back by itself; a list that cannot be read closes nobody.
+- Not a judgement on the shop: its rows stay on the page, marked sold out. `tests/closed-shops.test.ts`. Undo: remove `closed` from
+  `scripts/import.ts`.
