@@ -225,8 +225,11 @@ export function build(listings: StoreListing[], previous: Product[], today: stri
     const prev = codes.map((c) => prevByCode.get(c)).find(Boolean);
     let id = prev && !usedSlugs.has(prev.id) ? prev.id : slugify(name) || slugify(codes[0] ?? "product");
     if (usedSlugs.has(id)) {
+      // A name already taken gets the product's own code, never its place in the list: that changed every day a box was away, and
+      // left the address it had the day before leading nowhere (2026-12-22).
       const short = codes.find((c) => c.startsWith("short:"))?.slice(6);
-      id = short ? `${id}-${short}` : `${id}-${products.length}`;
+      const own = codes.map((c) => /(\d{5})$/.exec(c)?.[1]).find(Boolean);
+      id = `${id}-${short ?? own ?? products.length}`;
     }
     if (usedSlugs.has(id)) continue;
     usedSlugs.add(id);
