@@ -32,6 +32,9 @@ module.exports = {
       // site as a duplicate host). Only the project's own alias: deployment URLs keep serving, and /api/* is never redirected.
       { source: "/", has: [{ type: "host", value: "wargamecompare\\.vercel\\.app" }], destination: "https://wargamecompare.com/", permanent: true },
       { source: "/:path((?!api/).+)", has: [{ type: "host", value: "wargamecompare\\.vercel\\.app" }], destination: "https://wargamecompare.com/:path", permanent: true },
+      // Names AI assistants try on every site, every day (2026-12-22): the page here that answers them.
+      { source: "/llms-full.txt", destination: "/llms.txt", permanent: true },
+      { source: "/:path(methodology|how-it-works|how-we-compare)", destination: "/about", permanent: true },
     ];
   },
   async rewrites() {

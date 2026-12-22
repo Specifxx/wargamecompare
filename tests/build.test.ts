@@ -52,6 +52,17 @@ test("a product keeps yesterday's slug while it shares a code", () => {
   assert.equal(r.products[0].firstSeen, "2026-01-01");
 });
 
+test("a name already taken gets the product's own code, not its place in the list (2026-12-22)", () => {
+  const two = [
+    L({ store: "a", title: "Citadel Skulls", skus: ["99239999105"] }), L({ store: "b", title: "Citadel Skulls", skus: ["99239999105"] }), L({ store: "c", title: "Citadel Skulls", skus: ["99239999105"] }),
+    L({ store: "d", title: "Citadel Skulls", skus: ["99239955021"] }), L({ store: "e", title: "Citadel Skulls", skus: ["99239955021"] }),
+  ];
+  const more = [L({ store: "a", title: "Orks: Trukk", skus: ["99120103071"] }), L({ store: "b", title: "Orks: Trukk", skus: ["99120103071"] })];
+  const ids = (ls: StoreListing[]) => build(ls, [], "2026-12-22").products.map((p) => p.id).filter((id) => id.startsWith("citadel"));
+  assert.deepEqual(ids(two), ["citadel-skulls", "citadel-skulls-55021"]);
+  assert.deepEqual(ids([...more, ...more.map((l) => ({ ...l, store: `${l.store}2` })), ...two]), ids(two), "the same address on a day with more products");
+});
+
 test("Black Library books: one format per product, no stock-blind stores (visitor feedback, 2026-10-31)", () => {
   assert.deepEqual(["Ghost Legion (Hb)", "Interceptor City (PB)", "Above And Beyond (Pb) Black Library Book", "Cold Covenant (Hardback) - Black Library", "Lords of Silence Limited Edition", "Dark Imperium"].map(bookFormat), ["hb", "pb", "pb", "hb", "ltd", null]);
   // Real titles from one SKU group in Canada: two paperbacks, two hardbacks, one unlabelled; the slug names the paperback.

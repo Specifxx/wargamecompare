@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { OutboundLink } from "@/components/OutboundLink";
 import { PriceList, PriceListNote } from "@/components/PriceList";
@@ -30,6 +30,7 @@ import { FACTION_BY_SLUG, SYSTEM_BY_SLUG, TYPE_BY_SLUG } from "@/lib/catalog";
 import { culledType, ebayFor, historyFor, meta, offersFor, product, productAsksIndex, regionsListing, rrpFor, summariesFor, summaryOf } from "@/lib/data";
 import { thumb } from "@/lib/images";
 import { productIndexable } from "@/lib/index-tiers";
+import { pageForUnknownProduct } from "@/lib/nearest-page";
 import { paidAlternativeFor, priceRows } from "@/lib/price-rows";
 import { isCheckoutLink } from "@/lib/checkout-link";
 import { regionOr404 } from "@/lib/page";
@@ -53,6 +54,10 @@ function load(params: { region: string; slug: string }) {
     // Culled by the low-traction rule (lib/focus.ts): its type page lists what is left.
     const type = culledType(params.slug);
     if (type) permanentRedirect(`/${r.region}/type/${type}`);
+    // An address from before the box was renamed or renumbered, or one written from memory (lib/nearest-page.ts).
+    const near = pageForUnknownProduct(params.slug, r.region);
+    if (near?.kind === "same") permanentRedirect(near.path);
+    if (near) redirect(near.path);
     notFound();
   }
   return { r, p, s: summaryOf(p.id, r.region) };

@@ -1744,3 +1744,20 @@ and the price table). `tests/buybar-reveal.test.ts`.
 Bill, 22 Dec: growing new and returning visitors comes first, and annoying ads go. The quick view opened on up to six eBay tiles of
 OTHER kits before the prices the shopper had asked for. They are off (`QUICK_EBAY_ADS_ON`, `lib/quick-ebay-ads.ts`) in the panel and in
 `/api/quick`, whose answer is smaller for it. The pinned eBay and Amazon price rows are unchanged.
+
+## 2026-12-22: No dead ends
+
+In one day (to 04:00 UTC) 832 addresses here answered 404: 631 were a shop's page under another country (270 of those opens were
+people, 56 search engines), 153 a box under an address it no longer has. AI assistants opened both kinds, and an assistant that opens
+a dead page answers from another site.
+
+- **A shop's page under another country goes to its own country** (301: a shop belongs to one country). The country switcher made
+  those addresses by keeping the path; from a shop's page it now goes to the other country's list of shops.
+- **An old product address goes to the same box** (301) when its words, or the address without its number, are exactly those of one
+  we list (`lib/nearest-page.ts`), never across two games or two years: `/uk/p/combat-patrol-astra-militarum-3316`. Otherwise to the
+  faction, game or kind of product it names (307, the box may come back). An address that names nothing we know is still a 404.
+- **Why the addresses changed:** a second box with a name already taken got its place in the list as a number
+  (`citadel-skulls-3223`), and lost it whenever no shop listed it for a day. `lib/import/build.ts` now adds the box's own code instead.
+  Addresses the catalogue holds today are unchanged.
+- `/llms-full.txt`, `/methodology`, `/how-it-works` and `/how-we-compare`, which AI assistants try every day, lead to `/llms.txt` and
+  `/about`. No page is new, and titles, headings and the sitemap are as they were. `tests/nearest-page.test.ts`.

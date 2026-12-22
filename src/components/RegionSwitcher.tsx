@@ -16,11 +16,14 @@ export function pathAfterRegion(pathname: string): string {
 
 /**
  * The same page in another country. On a region page (`current` set) that is the same path with the first segment swapped;
- * on a page with no region of its own (About, the legal pages, a 404 even under /au/…) it is the country's home.
+ * on a page with no region of its own (About, the legal pages, a 404 even under /au/…) it is the country's home. A shop sells in one
+ * country, so from its page the switch goes to the other country's shops (2026-12-22; the same path was a 404).
  */
 export function regionSwitchHref(pathname: string, to: Region, current: Region | null): string {
   const first = pathname.split("/").filter(Boolean)[0];
-  return current && isRegion(first) ? `/${to}${pathAfterRegion(pathname)}` : `/${to}`;
+  if (!current || !isRegion(first)) return `/${to}`;
+  const path = pathAfterRegion(pathname);
+  return `/${to}${to !== first && path.startsWith("/stores/") ? "/stores" : path}`;
 }
 
 /**

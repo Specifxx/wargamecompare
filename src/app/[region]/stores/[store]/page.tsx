@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { OutboundLink } from "@/components/OutboundLink";
 import { PageHead } from "@/components/PageHead";
@@ -8,6 +8,7 @@ import { ProductGrid } from "@/components/ProductCard";
 import { storeRel, storeUrl } from "@/lib/affiliate";
 import { meta, offersFor, summariesFor } from "@/lib/data";
 import { regionOr404 } from "@/lib/page";
+import { regionOfMarket } from "@/lib/regions";
 import { breadcrumbLd, jsonLd, ogFor } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { StoreBadgeBox } from "@/components/StoreBadgeBox";
@@ -20,7 +21,11 @@ export const dynamic = "force-dynamic";
 function load(params: { region: string; store: string }) {
   const r = regionOr404(params.region);
   const s = STORE_BY_KEY.get(params.store);
-  if (!s || s.market !== r.market) notFound();
+  if (!s) notFound();
+  // A shop belongs to one country: its page under another country's address goes to its own.
+  const home = regionOfMarket(s.market);
+  if (!home) notFound();
+  if (home.region !== r.region) permanentRedirect(`/${home.region}/stores/${s.key}`);
   return { r, s };
 }
 
