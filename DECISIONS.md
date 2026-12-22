@@ -1831,3 +1831,19 @@ magazine issues stand as the kit.
 - An eBay price more than 72 hours old keeps its row and its age but never carries the Best price badge (`EBAY_BEST_MAX_AGE_MS`,
   `lib/price-rows.ts`). With the eBay pass on Mondays only, eBay can hold the badge from about Monday to Thursday.
 Tests: `tests/ebay.test.ts`, `tests/ebay-cheapest.test.ts`.
+
+## 2026-12-22: Closed shops, from one daily list of every shop
+
+- The rule of this morning (a shop whose own pages say it posts nothing is sold out here) knew only the shops DexCompare and MTG Compare read, and
+  most miniature shops are not among them. Two UK shops alone led 380 products: Loaded Dice ("Our website is temporarily unavailable while we
+  work through orders") on 203, and Battleground Gaming ("Our online store will be temporarily closed still while we complete work on the new
+  website", and its stock levels "are not accurate or up to date") on 177. They were the only shop on 97 more.
+- RiftCompare now asks every card and wargame shop once a day, on its home page and shipping policy, and publishes one list (`closed-shops`
+  branch of TCGEmpire). `lib/closed-shops.ts` reads it beside the two it had. Same terms: only the shop's own words, 72 hours, a list that cannot
+  be read closes nobody.
+- **A shop may post some things only,** so an entry can name them and we ask for kits: Bulwark Games posts everything but sealed cards and stays, Game
+  Grid Lehi posts single cards and nothing else and goes.
+- **One product at a shop that does post:** sprays and some battleforces are "(PICKUP ONLY)" or "NO POST ITEM" in the shop's own title. 67 in-stock rows
+  said so, six of them the lowest price or the only one (all in Australia and New Zealand). They are written as sold out too (`isCounterOnly`,
+  `lib/listing-filter.ts`). Only the title counts: a web address keeps the words of an earlier title.
+- `tests/closed-shops.test.ts`, `tests/listing-filter.test.ts`. Undo: the `EVERY_SHOP` line in `loadClosedShops`; `isCounterOnly` in `scripts/import.ts`.

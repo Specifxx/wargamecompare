@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { refuse } from "../src/lib/listing-filter";
+import { isCounterOnly, refuse } from "../src/lib/listing-filter";
 
 const l = (title: string, vendor = "Games Workshop", productType = "", hasCode = true) => ({ title, vendor, productType, tags: [], hasCode });
 
@@ -59,4 +59,18 @@ test("audiobooks, audio dramas and e-books are not the printed book (visitor fee
   assert.equal(refuse(l("Eisenhorn: Xenos (eBook)", "Black Library")), "digital");
   assert.equal(refuse(l("Eisenhorn: Xenos (Paperback)", "Black Library")), null);
   assert.equal(refuse(l("Codex: Space Marines (HB)")), null);
+});
+
+test("a listing the shop hands over its counter only is not one a visitor can order (22 December 2026)", () => {
+  for (const title of [
+    "Warhammer 40,000: Chaos Knights Battleforce: Helhunt Lance - Local Pick Up Only",
+    "Space Marines Battleforce: Indomitus Task Force | Warhammer 40,000 *Pick Up Only*",
+    "Citadel Spray Paint | Runelord Brass 400ml (Pick-up Only)",
+    "[In Store Pickup Only] Citadel Spray Retributor Armour",
+    "Citadel Spray Paint: Chaos Black **Local Pick-Up and Purchase Only**",
+    "Space Marines: Vanguard Assault Battle Group (COLLECTION ONLY)",
+    "Citadel Tools: Super Fine Detail Cutters (NO POST ITEM)",
+  ]) assert.ok(isCounterOnly(title), title);
+  for (const title of ["Warhammer 40,000: Starter Set", "Citadel Paint Rack - in store and online", "Warhammer Colour: Chaos Black Spray (pickup available)", "Black Library: The Collection"])
+    assert.ok(!isCounterOnly(title), title);
 });
