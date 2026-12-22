@@ -1781,3 +1781,8 @@ price, the shop and the day; on the lists they were "Every combat patrols & spea
 - The paragraph under it is shorter, to make room (the line is about six rows on a phone). The type lists no longer say "cheapest in
   stock first": they are ordered by how many shops stock a kit.
 - Titles, headings, descriptions, links and robots are unchanged (Google's freeze to 25 December). `tests/list-answer.test.ts`.
+
+## 2026-12-22: Released the same day, on the owner's yes
+
+The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
+these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
