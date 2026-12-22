@@ -14,7 +14,7 @@ export interface Check {
 }
 
 const H = 3_600_000;
-/** The import runs daily again since the relaunch (2026-12-19): a day plus a margin. eBay still searches weekly (Mondays). */
+/** The import runs daily again since the relaunch (2026-12-19): a day plus a margin. eBay still searches weekly (a Pacific Monday or Tuesday). */
 const DAY = 24;
 const WEEK = 7 * 24;
 

@@ -62,10 +62,10 @@ test("previews only with [preview] in the subject", () => {
   assert.equal(gate(repo("Fix"), "development", ""), SKIP);
 });
 
-test("relaunch (owner, 2026-12-19): the import runs daily and its data commit is the one release a day; eBay stays Mondays", () => {
+test("relaunch (owner, 2026-12-19): the import runs daily and its data commit is the one release a day; eBay stays weekly", () => {
   const wf = readFileSync(join(ROOT, ".github/workflows/refresh-prices.yml"), "utf8");
   assert.match(wf, /cron: "20 19 \* \* \*"/);
   assert.match(wf, /git commit -q -m "data: daily prices [^"\n]*\[deploy\]"/);
-  assert.match(wf, /github\.event_name == 'schedule' && env\.DOW == '1'/, "the scheduled eBay pass runs on Mondays only (shared keyset)");
+  assert.match(wf, /EBAY_WEEKLY: \$\{\{ github\.event_name == 'schedule' \}\}/, "the scheduled eBay pass runs once a week only (shared keyset; lib/import/ebay-week.ts)");
   assert.match(wf, /record-preorders\.ts/);
 });
