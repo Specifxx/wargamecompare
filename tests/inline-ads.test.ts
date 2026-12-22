@@ -96,6 +96,13 @@ test("the phone dock: narrow screens only, never on the first screen, never besi
   assert.doesNotMatch(d + s, /amazon/i, "no Amazon in the dock");
 });
 
+// Owner, 22 Dec 2026: no ad tiles between a shopper and the prices in the quick view.
+test("the quick view's eBay ad tiles are off, in the panel and in its API", () => {
+  assert.match(readFileSync(new URL("../src/lib/quick-ebay-ads.ts", import.meta.url), "utf8"), /QUICK_EBAY_ADS_ON: boolean = false/);
+  assert.match(readFileSync(new URL("../src/components/QuickEbayAds.tsx", import.meta.url), "utf8"), /if \(!QUICK_EBAY_ADS_ON/);
+  assert.match(readFileSync(new URL("../src/app/api/quick/[region]/[slug]/route.ts", import.meta.url), "utf8"), /QUICK_EBAY_ADS_ON && p\.system/);
+});
+
 // Owner, 2026-12-05: the ad strips stay, but their label is a small "Ad" tag, never the word "Sponsored".
 test("the ad strips are labelled Ad, not Sponsored (owner, 2026-12-05)", () => {
   for (const f of ["src/components/InlineAds.tsx", "src/components/QuickEbayAds.tsx", "src/components/DockAds.tsx"]) {

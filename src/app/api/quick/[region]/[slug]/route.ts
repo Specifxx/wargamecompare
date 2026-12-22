@@ -1,5 +1,6 @@
 import { offersFor, product, summariesFor, summaryOf } from "@/lib/data";
 import { pickTiles } from "@/lib/ebay-tiles";
+import { QUICK_EBAY_ADS_ON } from "@/lib/quick-ebay-ads";
 import { ebayLabel } from "@/lib/affiliate";
 import { productShareText } from "@/lib/share-link";
 import { STORE_BY_KEY } from "@/lib/stores";
@@ -23,7 +24,7 @@ export function GET(_req: Request, { params }: { params: { region: string; slug:
   // same game, widest stocked first, photo and delivered price only. Read from the import's own eBay matches: no eBay call.
   const region = params.region as Region;
   const sameGame = summariesFor(region).filter((x) => x.product.id !== p.id && x.inStock > 0 && x.product.system === p.system).slice(0, 40);
-  const ebayTiles = p.system ? pickTiles(region, sameGame, 40, "quickview-ebay-more").filter((t) => t.image && t.price != null).slice(0, 6) : [];
+  const ebayTiles = QUICK_EBAY_ADS_ON && p.system ? pickTiles(region, sameGame, 40, "quickview-ebay-more").filter((t) => t.image && t.price != null).slice(0, 6) : [];
   const full = ebayTiles.length >= 3 ? { ...body, ebayAds: { label: ebayLabel(region), tiles: ebayTiles } } : body;
   return new Response(JSON.stringify(full), {
     headers: {

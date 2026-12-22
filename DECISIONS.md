@@ -1729,3 +1729,9 @@ was idle when the 18 Dec photo rule rolled out, so its guides had no picture (tw
 now names its kinds of box (`GUIDE_TYPES`); its card, header picture, og:image and JSON-LD image are the stores' own photos of the
 most-stocked in-stock box of each kind in that region (`lib/guide-photos.ts`, `components/GuideThumb.tsx`). The owner's later rule
 wins over "the share image is text only" for guides only; the site's own share image is unchanged. `tests/guide-photos.test.ts`.
+
+## No ad tiles above the quick view's prices (2026-12-22)
+
+Bill, 22 Dec: growing new and returning visitors comes first, and annoying ads go. The quick view opened on up to six eBay tiles of
+OTHER kits before the prices the shopper had asked for. They are off (`QUICK_EBAY_ADS_ON`, `lib/quick-ebay-ads.ts`) in the panel and in
+`/api/quick`, whose answer is smaller for it. The pinned eBay and Amazon price rows are unchanged.
