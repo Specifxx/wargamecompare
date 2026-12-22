@@ -1730,6 +1730,15 @@ now names its kinds of box (`GUIDE_TYPES`); its card, header picture, og:image a
 most-stocked in-stock box of each kind in that region (`lib/guide-photos.ts`, `components/GuideThumb.tsx`). The owner's later rule
 wins over "the share image is text only" for guides only; the site's own share image is unchanged. `tests/guide-photos.test.ts`.
 
+
+## 2026-12-22: The phone buy bar waits until the price table has scrolled away (owner: "make it better")
+
+After "I want all the intrusive stuff removed", the owner took our recommendation for the buy bar stuck to the bottom of phone
+product pages: it no longer covers the hero or the price table. `BuyBarReveal` slides it up only once the price table has gone
+above the top of the screen; hidden, it is `data-buybar="hidden"`, aria-hidden and inert. It is one line and one button (the
+cheapest price, the store, its button): the paid-alternative line and any second eBay button left the bar (they stay in the hero
+and the price table). `tests/buybar-reveal.test.ts`.
+
 ## No ad tiles above the quick view's prices (2026-12-22)
 
 Bill, 22 Dec: growing new and returning visitors comes first, and annoying ads go. The quick view opened on up to six eBay tiles of

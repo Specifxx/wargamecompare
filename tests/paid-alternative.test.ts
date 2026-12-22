@@ -26,5 +26,5 @@ test("the best-price card and the phone buy bar carry it under their own placeme
   for (const p of ["product-best-alt", "product-sticky-alt"]) assert.ok((PLACEMENTS as readonly string[]).includes(p));
   const page = fs.readFileSync("src/app/[region]/p/[slug]/page.tsx", "utf8");
   assert.match(page, /"product-best-alt", false/, "eBay has its own button on the card");
-  assert.match(page, /"product-sticky-alt", true/);
+  assert.doesNotMatch(page, /"product-sticky-alt", true/, "the phone buy bar is one line, one button (owner, 2026-12-22)");
 });
