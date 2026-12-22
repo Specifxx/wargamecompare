@@ -10,12 +10,13 @@ import { SearchBox } from "@/components/SearchBox";
 import { Section } from "@/components/Section";
 import { SiteReviews } from "@/components/site-reviews/SiteReviews";
 import { FACTIONS, SYSTEMS } from "@/lib/catalog";
-import { mediansFor, meta, releasesFor, summariesFor } from "@/lib/data";
+import { mediansFor, meta, offersFor, releasesFor, summariesFor } from "@/lib/data";
 import { deals } from "@/lib/deals";
 import { categoryTiles, dearer, heroPicks, homeFloor } from "@/lib/home";
+import { homeAnswer, wantedKits } from "@/lib/list-answer";
 import { regionOr404 } from "@/lib/page";
 import { homeAlternates, ogFor } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { storesInMarket } from "@/lib/stores";
 import { rankSummaries } from "@/lib/home-demand";
 
@@ -46,7 +47,8 @@ export default function RegionHome({ params }: { params: { region: string } }) {
   const inHero = new Set(hero.map((s) => s.product.id));
   const top = dealt.filter((s) => !inHero.has(s.product.id)).slice(0, 12);
   const tiles = categoryTiles(all, r.region);
-  const popular = rankSummaries(dearer(all.filter((s) => s.inStock > 0), floor)).slice(0, 12);
+  const wanted = rankSummaries(dearer(all.filter((s) => s.inStock > 0), floor));
+  const popular = wanted.slice(0, 12);
   const count = (pred: (s: (typeof all)[number]) => boolean) => all.filter(pred).length;
   const systems = SYSTEMS.map((s) => ({ s, n: count((x) => x.product.system === s.slug) })).filter((x) => x.n > 0);
   const factions = FACTIONS.map((f) => ({ f, n: count((x) => x.product.faction === f.slug) }))
@@ -54,6 +56,7 @@ export default function RegionHome({ params }: { params: { region: string } }) {
     .sort((a, b) => b.n - a.n)
     .slice(0, 24);
   const updated = meta().updatedAt;
+  const answer = homeAnswer(r.region, updated, wantedKits(wanted, (id) => offersFor(id, r.region), r.region));
   // New releases and pre-orders (lib/releases.ts): the soonest pre-orders, else the newest arrivals, as product tiles.
   const rel = releasesFor(r.region);
   const ids = new Set([...rel.preorders, ...rel.arrivals].slice(0, 6).map((x) => x.product.id));
@@ -74,9 +77,9 @@ export default function RegionHome({ params }: { params: { region: string } }) {
             <h1 className="mt-3 max-w-3xl font-display text-[28px] font-bold leading-[1.1] tracking-tight sm:text-5xl">
               Warhammer prices in <span className="text-brand">{r.inName}</span>, compared across {stores.length} independent stores
             </h1>
-            <p className="mt-3 hidden max-w-2xl text-base leading-7 text-muted sm:block sm:text-lg">
-              {all.length.toLocaleString("en")} products tracked, {inStock.toLocaleString("en")} in stock somewhere today. Every price is the store&rsquo;s own, in {r.currency}, cheapest first. {r.taxNote}
-              {updated && <> Prices checked {new Date(updated).toUTCString().slice(5, 16)}.</>}
+            <p data-answer="" className="mt-3 hidden max-w-2xl text-base leading-7 text-muted sm:block sm:text-lg">
+              {answer ?? `${all.length.toLocaleString("en")} products tracked, ${inStock.toLocaleString("en")} in stock somewhere today.`} {SITE_NAME} shows each store&rsquo;s
+              own price, in {r.currency}. {r.taxNote}
             </p>
             <div className="mt-6 max-w-2xl">
               <SearchBox region={r.region} size="lg" />

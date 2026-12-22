@@ -7,13 +7,14 @@ import { CategoryTiles, HeroCards } from "@/components/HomeVisuals";
 import { ProductGrid } from "@/components/ProductCard";
 import { RegionSuggest } from "@/components/RegionSuggest";
 import { Section } from "@/components/Section";
-import { mediansFor, summariesFor } from "@/lib/data";
+import { mediansFor, meta, offersFor, summariesFor } from "@/lib/data";
 import { deals } from "@/lib/deals";
 import { GUIDES, fill } from "@/lib/guides";
 import { GuideThumb } from "@/components/GuideThumb";
-import { categoryTiles, heroPicks } from "@/lib/home";
+import { categoryTiles, dearer, heroPicks, homeFloor } from "@/lib/home";
 import { rankSummaries } from "@/lib/home-demand";
 import { productIndexable } from "@/lib/index-tiers";
+import { homeAnswer, wantedKits } from "@/lib/list-answer";
 import { REGION_LIST, REGIONS } from "@/lib/regions";
 import { faqLd, homeAlternates, jsonLd, ogFor } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -58,7 +59,9 @@ export default function Landing() {
     const hero = heroPicks(all, top, 2);
     const shown = new Set(hero.map((s) => s.product.id));
     const savings = top.filter((s) => !shown.has(s.product.id) && productIndexable(s)).slice(0, 12);
-    return { r, hero, savings, tiles: categoryTiles(all, r.region) };
+    const wanted = rankSummaries(dearer(all.filter((s) => s.inStock > 0), homeFloor(all)));
+    const answer = homeAnswer(r.region, meta().updatedAt, wantedKits(wanted, (id) => offersFor(id, r.region), r.region));
+    return { r, hero, savings, answer, tiles: categoryTiles(all, r.region) };
   });
   return (
     <div>
@@ -70,10 +73,17 @@ export default function Landing() {
             <h1 className="mt-3 max-w-3xl font-display text-[28px] font-bold leading-[1.1] tracking-tight sm:text-5xl">
               Compare Warhammer prices across the <span className="text-brand">discount stores</span>
             </h1>
-            <p className="mt-3 hidden max-w-2xl text-base leading-7 text-muted sm:block sm:text-lg">
-              Warhammer 40,000, Age of Sigmar, Kill Team, The Horus Heresy, The Old World and Citadel paints: every kit matched by its box code across independent
-              stores, cheapest in stock first, with the saving on RRP. Free, and no account needed.
-            </p>
+            {/* A price first (lib/list-answer.ts): an assistant's index keeps about 200 characters from the heading on. */}
+            <div className="mt-3 hidden max-w-2xl text-base leading-7 text-muted sm:block sm:text-lg">
+              {blocks.map(({ r, answer }) =>
+                answer ? (
+                  <p key={r.region} data-answer="" className={`hr hr-${r.region}`}>
+                    {answer}
+                  </p>
+                ) : null,
+              )}
+              <p>{SITE_NAME} matches every kit by its box code across independent stores, cheapest in stock first. Free, and no account needed.</p>
+            </div>
             <div className="mt-6 max-w-2xl">
               <RegionSuggest />
             </div>

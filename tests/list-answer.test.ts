@@ -3,8 +3,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { listAnswer, longDay, mostStocked, releaseKits, stockedKits } from "@/lib/list-answer";
-import type { Summary } from "@/lib/data";
+import { backedUp, homeAnswer, listAnswer, longDay, mostStocked, releaseKits, stockedKits, wantedKits } from "@/lib/list-answer";
+import { meta, offersFor, summariesFor, type Summary } from "@/lib/data";
+import { rankSummaries } from "@/lib/home-demand";
+import { REGION_LIST } from "@/lib/regions";
 import type { ReleaseItem } from "@/lib/releases";
 import { STORES } from "@/lib/stores";
 import type { Offer, Product } from "@/lib/types";
@@ -40,6 +42,27 @@ test("a pre-order names the cheapest shop that takes the order now, never a sold
   ] as unknown as ReleaseItem[];
   const offers: Record<string, Offer[]> = { closed: [offer(A.key, 100, false)], open: [offer(A.key, 100, false), offer(B.key, 4500)] };
   assert.deepEqual(releaseKits(items, (id) => offers[id], "us"), [{ name: "Open", price: "US$45.00", shop: B.name, note: "out 9 January 2027" }]);
+});
+
+test("the home and sale pages name the kits people want most, at a price a second shop stands behind", () => {
+  assert.equal(backedUp([offer(A.key, 16300), offer(B.key, 21314)]), false, "a third below the next shop: often a wrong listing");
+  assert.equal(backedUp([offer(A.key, 17850), offer(B.key, 19999)]), true);
+  assert.equal(backedUp([offer(A.key, 17850), offer(A.key, 17900), offer(B.key, 17900, false)]), false, "one shop twice, or a sold-out one, is no second shop");
+  const offers: Record<string, Offer[]> = { lone: [offer(A.key, 4000), offer(B.key, 6600)], starter: [offer(A.key, 17850), offer(B.key, 19999)], commander: [offer(A.key, 3100), offer(B.key, 3150)], monolith: [offer(A.key, 9000), offer(B.key, 9100)] };
+  const ranked = [kit("Lone", 4000, 2), kit("Starter", 17850, 2, A.key, 25500), kit("Commander", 3100, 2), kit("Monolith", 9000, 2)];
+  const kits = wantedKits(ranked, (id) => offers[id], "us");
+  assert.deepEqual(kits.map((k) => `${k.name} ${k.price}`), ["Starter US$178.50", "Commander US$31.00"]);
+  assert.equal(homeAnswer("us", AT, kits), `Cheapest Starter in US stores on 22 December 2026: US$178.50 at ${A.name} (RRP US$255.00).`);
+  assert.equal(homeAnswer("us", AT, []), null);
+});
+
+test("every country's home page has a line today, its first kit inside the first 200 characters", () => {
+  for (const r of REGION_LIST) {
+    const kits = wantedKits(rankSummaries(summariesFor(r.region).filter((s) => s.inStock > 0)), (id) => offersFor(id, r.region), r.region);
+    const line = homeAnswer(r.region, meta().updatedAt, kits);
+    assert.match(line!.slice(0, 200), new RegExp(`^Cheapest .+ in (US|UK|Australian|Canadian|New Zealand) stores on \\d+ \\w+ 20\\d\\d: \\S*[£$]\\d[\\d,.]* at \\S`), r.region);
+  }
+  for (const f of ["src/app/(site)/page.tsx", "src/app/[region]/page.tsx", "src/components/SaleSeasonPage.tsx"]) assert.match(readFileSync(f, "utf8"), /data-answer=""/, f);
 });
 
 test("every list page puts the line straight under its heading", () => {

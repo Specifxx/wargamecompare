@@ -38,6 +38,21 @@ export function stockedKits(items: readonly Summary[], region: Region): AnswerKi
   });
 }
 
+/** A price a second shop stands behind: the next shop asks at most a fifth more. A lone low price is often a wrong listing. */
+export function backedUp(offers: readonly Offer[]): boolean {
+  const byShop = new Map<string, number>();
+  for (const o of offers) if (o.in) byShop.set(o.s, Math.min(o.p, byShop.get(o.s) ?? Infinity));
+  const [first, second] = [...byShop.values()].sort((a, b) => a - b);
+  return second != null && second <= first * 1.2;
+}
+
+/** For the home and sale pages, which are about no one list: the first two of `ranked` (most wanted first) with such a price. */
+export function wantedKits(ranked: readonly Summary[], offersOf: (id: string) => readonly Offer[], region: Region): AnswerKit[] {
+  const two: Summary[] = [];
+  for (const s of ranked) if (two.length < 2 && s.inStock > 1 && backedUp(offersOf(s.product.id))) two.push(s);
+  return stockedKits(two, region);
+}
+
 /** The same for kits on pre-order or just arrived: the cheapest shop that takes the order now, and the day a shop says it is out. */
 export function releaseKits(items: readonly ReleaseItem[], offersOf: (id: string) => readonly Offer[], region: Region): AnswerKit[] {
   return items.slice(0, 10).flatMap((it) => {
@@ -54,4 +69,16 @@ export function listAnswer(what: string, updatedAt: string | null | undefined, k
   const day = longDay(updatedAt);
   const named = kits.slice(0, 2).map((k) => `${k.name} ${k.price} at ${k.shop}${k.note ? ` (${k.note})` : ""}`);
   return `${what}, checked by ${SITE_NAME}${day ? ` on ${day}` : ""}: ${named.join(", ")}.`.replace(/\.\.$/, ".");
+}
+
+const STORES_OF: Record<Region, string> = { us: "US", uk: "UK", au: "Australian", ca: "Canadian", nz: "New Zealand" };
+
+/**
+ * A home page names one kit, as its first line: "Cheapest Warhammer 40,000: Armageddon in UK stores on 22 December 2026: £166.00 at The
+ * Gamers Lodge (RRP £185.00)." In its stores, not in the country: a seller on eBay may ask less.
+ */
+export function homeAnswer(region: Region, updatedAt: string | null | undefined, kits: readonly AnswerKit[]): string | null {
+  const [k] = kits;
+  const day = longDay(updatedAt);
+  return k ? `Cheapest ${k.name} in ${STORES_OF[region]} stores${day ? ` on ${day}` : ""}: ${k.price} at ${k.shop}${k.note ? ` (${k.note})` : ""}.`.replace(/\.\.$/, ".") : null;
 }
