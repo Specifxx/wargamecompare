@@ -1858,3 +1858,14 @@ box code under it, and then said the name again before the price: on 5,269 of th
 - **"in UK stores", not "in the UK":** the card right below names eBay as the best price when a seller there asks less, so the line may only speak for
   the stores, as the home page's first line already does.
 - Same rows and the same facts as before. Titles, headings and descriptions are unchanged (title freeze to 25 Dec). `tests/list-answer.test.ts`.
+
+## 2026-12-23: The weekly eBay pass runs whatever hour GitHub starts it
+
+The eBay prices were a week old: nothing had searched since 15 December. The scheduled pass asked "is it Monday in UTC?" after the store import, and GitHub
+starts a scheduled run hours late. Monday 21 December's run (19:20 UTC) was started at 01:30 on Tuesday, so the pass was skipped, and no other run that
+week would have made up for it. TCG Prices, which shares the keyset, held 2,800 of its 4,600 daily calls for it on both days.
+
+- `weekPassDue` (`lib/import/ebay-week.ts`) asks what TCG Prices asks (its `wargameDue`): is it Monday or Tuesday in Pacific time, eBay's own day, with no call
+  of ours since that Monday? So a late Monday run still searches, Tuesday's makes up for a Monday that did not, and neither searches twice.
+- Still once a week, the same cap (2,500) and the same keyset. A manual run with "ebay" ticked always searches, as before.
+- `tests/ebay-week.test.ts`. The ops check "eBay listings" would have gone red on 23 December (a week and 30 hours without a pass).

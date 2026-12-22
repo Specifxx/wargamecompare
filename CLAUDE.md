@@ -16,7 +16,7 @@ Production builds only a commit whose SUBJECT carries `[deploy]` (`scripts/verce
 `tests/vercel-ignore-build.test.ts`). **RELAUNCHED 2026-12-19 (owner's "Pokemon push + Warhammer relaunch" card; idle weekly
 19 Nov to 19 Dec):** `refresh-prices.yml` imports DAILY and its data commit (`data: daily prices … [deploy]`) is the one production
 build a day (~A$1 a day of hosting, accepted by the owner); the subject always builds (owner, 2026-12-04: price releases ignore the
-gap). The scheduled eBay pass stays MONDAYS only (the "API4" keyset is TCG Prices' on the other days). The ops monitor runs every six
+gap). The scheduled eBay pass stays WEEKLY, on a Pacific Monday or Tuesday (`lib/import/ebay-week.ts`; the "API4" keyset is TCG Prices' on the other days). The ops monitor runs every six
 hours again. On trial: results read at two weeks (~2 Jan 2027) and month three (~19 Mar 2027) against the baseline of A$0.21 per paid
 click. The growth piece is `/<region>/pre-orders` (this Saturday's Games Workshop pre-orders, cheapest shop per kit;
 `lib/preorder-week.ts`, `data/preorders-seen.json` from `scripts/record-preorders.ts`). Board games and manga stay unbuilt.

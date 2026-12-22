@@ -1,10 +1,11 @@
-// The daily eBay pass (GitHub Actions, refresh-prices.yml after the store import): for the products worth a call, the
+// The weekly eBay pass (GitHub Actions, refresh-prices.yml after the store import): for the products worth a call, the
 // cheapest new Buy It Now listing per eBay site, written to data/ebay.json. Off (a green no-op) until both
 // EBAY_CLIENT_ID and EBAY_CLIENT_SECRET exist; keys that are set but refused fail the run red.
 import fs from "node:fs";
 import path from "node:path";
 import { EBAY_CAMPAIGN_ID, affiliateSubId } from "@/lib/affiliate";
 import { EBAY_SITES, endUserContext, pickBest, plan, searchFilter, searchQuery, type Candidate } from "@/lib/import/ebay";
+import { pacificDay, weekPassDue } from "@/lib/import/ebay-week";
 import { REGIONS, type Market, type Region } from "@/lib/regions";
 import type { EbayFile, OffersFile, Product, RrpFile } from "@/lib/types";
 
@@ -16,8 +17,6 @@ const read = <T>(f: string, d: T): T => {
     return d;
   }
 };
-
-const pacificDay = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(d);
 
 async function token(id: string, secret: string): Promise<string> {
   const res = await fetch("https://api.ebay.com/identity/v1/oauth2/token", {
@@ -56,6 +55,10 @@ async function main() {
   const state = read<EbayFile>("ebay.json", { updatedAt: null, items: {} });
   state.checked ??= {};
   state.calls ??= {};
+  if (process.env.EBAY_WEEKLY === "true" && !weekPassDue(new Date(), state.calls)) {
+    console.log("eBay: this week's pass has run, or it is not a Pacific Monday or Tuesday. Nothing to do.");
+    return;
+  }
   const today = pacificDay();
   const spentToday = state.calls[today] ?? 0;
 

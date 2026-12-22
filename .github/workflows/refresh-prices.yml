@@ -1,7 +1,7 @@
 name: Refresh prices
 
 # The DAILY import (relaunched 2026-12-19, owner's "Pokemon push + Warhammer relaunch" card; idle weekly 19 Nov to 19 Dec):
-# every store in src/data/stores.json → data/ → pre-order days → the eBay pass (MONDAYS only, see below) → one commit to main
+# every store in src/data/stores.json → data/ → pre-order days → the eBay pass (once a week, see below) → one commit to main
 # whose subject carries [deploy]: the one production build a day (scripts/vercel-ignore-build.sh; a "data: daily prices"
 # subject always builds, owner 2026-12-04). No database anywhere.
 # 19:20 UTC is early morning in Australia and New Zealand and evening in the UK.
@@ -67,13 +67,13 @@ jobs:
       # uses it to show this Saturday's batch.
       - name: Pre-order days
         run: npx tsx scripts/record-preorders.ts
-      # eBay stays WEEKLY (Mondays UTC) on a schedule: the keyset ("API4") is TCG Prices' on every other day, which keeps 2,800 calls
-      # for this Monday run (tcgcompare lib/import/ebay-budget.ts, owner 2026-12-09). A manual run with "ebay" ticked still searches.
-      - name: Day of the week (UTC)
-        run: echo "DOW=$(date -u +%u)" >> "$GITHUB_ENV"
+      # eBay stays WEEKLY on a schedule: the keyset ("API4") is TCG Prices' on every other day, which keeps 2,800 calls for this run on
+      # a Pacific Monday and Tuesday (tcgcompare lib/import/ebay-budget.ts, owner 2026-12-09). scripts/ebay.ts decides by the same rule
+      # (lib/import/ebay-week.ts), because GitHub starts a run hours late. A manual run with "ebay" ticked always searches.
       - name: eBay listings
-        if: (github.event_name == 'schedule' && env.DOW == '1') || (github.event_name == 'workflow_dispatch' && inputs.ebay)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.ebay)
         env:
+          EBAY_WEEKLY: ${{ github.event_name == 'schedule' }}
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           EBAY_DAILY_CAP: ${{ vars.EBAY_DAILY_CAP }}
