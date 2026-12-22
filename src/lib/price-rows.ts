@@ -73,6 +73,10 @@ export interface PriceListData {
 /** An eBay price more than 25% under the cheapest store is a wrong product, never the cheapest. */
 export const EBAY_MAX_UNDER_STORES = 0.75;
 
+/** An eBay price read longer ago than this may have sold: its row stays, with its age, but never as the cheapest (2026-12-22). */
+export const EBAY_BEST_MAX_AGE_MS = 72 * 3_600_000;
+export const ebayFreshForBest = (at: string, now: number = Date.now()): boolean => now - Date.parse(at) <= EBAY_BEST_MAX_AGE_MS;
+
 export function priceRows(p: Product, region: Region, surface: "product" | "quickview"): PriceListData {
   const offers = offersFor(p.id, region);
   const best = offers.find((o) => o.in) ?? null;
@@ -92,7 +96,7 @@ export function priceRows(p: Product, region: Region, surface: "product" | "quic
   // The eBay row carries "Cheapest" when its delivered price is genuinely under the cheapest in-stock store (owner, 2026-11-18, withdrawing "eBay is
   // never the cheapest"): a new listing only (the import takes new Buy It Now), in the store's own currency, and never more than 25% under it
   // (a wrong product, not a deal). Then the store row loses the badge, and the cheapest row leads the list (PriceList.tsx).
-  const ebayCheapest = !!(ebay && best && ebayRegion === region && total < best.p && total >= best.p * EBAY_MAX_UNDER_STORES);
+  const ebayCheapest = !!(ebay && ebayFreshForBest(ebay.at) && best && ebayRegion === region && total < best.p && total >= best.p * EBAY_MAX_UNDER_STORES);
   const at = <T extends string>(x: T) => `${surface}-${x}` as Placement;
   // The Creators API's own listing when this build fetched one (owner, 2026-11-05), else the tagged search; the price is
   // Amazon's row's alone, never a sort, the cheapest badge, a deal or the feed. The quick view carries the same tagged

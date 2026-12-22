@@ -88,3 +88,21 @@ test("a search that finds nothing keeps the last price, stamped with its last-ch
   const list = readFileSync(new URL("../src/components/PriceList.tsx", import.meta.url), "utf8");
   assert.match(list, /In stock as of <LiveAgo iso=\{ebay\.at\}/);
 });
+
+test("another product sold under the kit's name is refused (2026-12-22)", () => {
+  const box = P("Warhammer 40,000: Armageddon");
+  assert.ok(!listingMatches(box, "WARHAMMER 40,000 ARMAGEDDON BATTALION: ADEPTA SORORITAS 52-65 NEW"));
+  assert.ok(!listingMatches(box, "Warhammer 40,000 Armageddon Battalion - Adepta Sororitas | Games Work"));
+  assert.ok(listingMatches(box, "Warhammer 40,000 Armageddon Box Set NEW SEALED"));
+  assert.ok(!listingMatches(P("Kill Team: Raveners"), "Kill Team Datacards: Raveners"));
+  assert.ok(!listingMatches(P("Kill Team: Hierotek Circle"), "Kill Team - Hierotek Circle Dice Set (103-20)"));
+  assert.ok(!listingMatches(P("Necromunda: Escher Gang"), "Warhammer GW Necromunda Underhive Escher Gang Cards New Unused Sealed"));
+  assert.ok(!listingMatches(P("Aeldari: Wraithlord"), "Warhammer 40k Combat Patrol Issue 26 Aeldari Eldar Wraithlord Sealed"));
+  // The same words in our own product's name still match.
+  assert.ok(listingMatches(P("Kill Team Datacards: Raveners"), "Kill Team Datacards: Raveners"));
+  assert.ok(listingMatches(P("Blood Bowl: Tomb Kings Team Dice"), "Games Workshop Blood Bowl Tomb Kings Team Dice BNIB"));
+});
+
+test("a stored eBay row is matched again when it is read, so a new rule removes it before the next pass", () => {
+  assert.match(readFileSync(new URL("../src/lib/data.ts", import.meta.url), "utf8"), /return p && listingMatches\(p, item\.t\) \? item : null;/);
+});

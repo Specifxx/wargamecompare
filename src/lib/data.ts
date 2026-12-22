@@ -6,6 +6,7 @@ import path from "node:path";
 import { REGIONS, type Market, type Region } from "./regions";
 import { median } from "./deals";
 import { ebayRowShown } from "./ebay-rows";
+import { listingMatches } from "./import/ebay";
 import { STORE_BY_KEY } from "./stores";
 import type { EbayFile, Meta, Offer, OffersFile, Product, RrpFile } from "./types";
 import { firstImportDay, releases } from "./releases";
@@ -86,7 +87,10 @@ export function ebayFor(id: string, region: Region) {
   // NZ has no eBay site of its own in EPN: NZ buyers are shown eBay Australia's listing, labelled in A$.
   const market = region === "nz" ? "AU" : REGIONS[region].market;
   const item = data().ebay.items[market]?.[id] ?? null;
-  return item && ebayRowShown(item, market) ? item : null;
+  if (!item || !ebayRowShown(item, market)) return null;
+  // The matcher again on the stored title: a rule added since the last eBay pass (weekly) takes its wrong rows off at once.
+  const p = product(id);
+  return p && listingMatches(p, item.t) ? item : null;
 }
 export function ebayUpdatedAt(): string | null {
   return data().ebay.updatedAt;

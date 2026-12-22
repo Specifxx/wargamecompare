@@ -105,9 +105,17 @@ export function plan(cands: Candidate[], state: EbayFile, budget: number, now: D
 
 const JUNK = /\blot\b|\bjob lot\b|\bbundle\b|\bx\s?[2-9]\b|\b[2-9]\s?x\b|\bbits?\b|\bsprues?\b|\bunbuilt\b|\bopened\b|\bspares?\b|\bcustom\b|\bpainted\b|\bstl\b|\b3d\b|\bresin\b|\bproxy\b|\bcompatible\b|\balternative\b|\bnot gw\b|\bdecals?\b|\btransfers?\b|\bcards? only\b|\bbox only\b|\bempty\b|\bjapanese\b|\bgerman\b|\bfrench\b|\bspanish\b|\bitalian\b/i;
 
+/**
+ * Words that make a listing something else sold under the kit's name, unless our product's own name says the word: a kill team's
+ * datacards or dice, a gang's card pack, a magazine issue, and the "Armageddon Battalion" boxes, which are not the Armageddon box
+ * (2026-12-22: US$149.95 Adepta Sororitas, shown as that box's best price).
+ */
+const OTHER_PRODUCT = [/\bbattalions?\b/i, /\b(?:data|tactics?)?\s?cards?\b/i, /\bdice\b/i, /\bmagazines?\b|\bissues?\s?\d/i];
+
 /** Does an eBay title describe this product (new, whole, the same kit)? */
 export function listingMatches(p: Product, title: string): boolean {
   if (JUNK.test(title)) return false;
+  if (OTHER_PRODUCT.some((re) => re.test(title) && !re.test(p.name))) return false;
   if (refuse({ title, vendor: "", productType: "", tags: [], hasCode: true }) === "not-new") return false;
   const want = [...new Set(titleTokens(p.name))].filter((t) => t.length > 1 || /\d/.test(t));
   if (!want.length) return false;
