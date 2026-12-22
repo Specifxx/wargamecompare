@@ -1818,3 +1818,16 @@ these changes"), rather than waiting for the next scheduled build. This entry is
 
 A second release of what merged after the first one. The owner asked for urgent release of the 22 December work ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is the second release; no code changes with it.
+
+## 2026-12-22: An eBay listing is the box itself, and an old eBay price is never the best price
+
+The live check after the day's second release found the US Armageddon page leading with "Best price US$149.95" on eBay: an Armageddon
+Battalion box (Adepta Sororitas), another product, read a week earlier. The same gap let kill team datacards, dice sets, gang cards and
+magazine issues stand as the kit.
+- `listingMatches` (`lib/import/ebay.ts`) refuses a title that says battalion, cards, dice or a magazine issue unless our product's own
+  name says it too. It may lose a box sold "+ cards"; a wrong product is worse than a missing price.
+- `ebayFor` (`lib/data.ts`) runs the matcher again on the stored title, so a new rule removes its wrong rows at the next release, not at
+  the next weekly eBay pass. `data/` is not edited by hand.
+- An eBay price more than 72 hours old keeps its row and its age but never carries the Best price badge (`EBAY_BEST_MAX_AGE_MS`,
+  `lib/price-rows.ts`). With the eBay pass on Mondays only, eBay can hold the badge from about Monday to Thursday.
+Tests: `tests/ebay.test.ts`, `tests/ebay-cheapest.test.ts`.

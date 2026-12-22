@@ -4,6 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { ebayFreshForBest } from "../src/lib/price-rows";
 
 test("the eBay row is cheapest only when its delivered price is under the cheapest store and not a wrong product", () => {
   const s = readFileSync(new URL("../src/lib/price-rows.ts", import.meta.url), "utf8");
@@ -13,4 +14,12 @@ test("the eBay row is cheapest only when its delivered price is under the cheape
   assert.match(s, /cheapest: ebayWins,/);
   assert.match(s, /cheapest: amazonWins,/);
   assert.match(readFileSync(new URL("../src/components/PriceList.tsx", import.meta.url), "utf8"), /\{ebay\.cheapest && <span className=\{BEST_BADGE\}>★ Best price<\/span>\}/);
+});
+
+test("an eBay price read more than three days ago is never the best price", () => {
+  const now = Date.parse("2026-12-22T12:00:00Z");
+  assert.ok(ebayFreshForBest("2026-12-20T12:00:00Z", now));
+  assert.ok(!ebayFreshForBest("2026-12-15T15:06:18Z", now));
+  assert.ok(!ebayFreshForBest("", now));
+  assert.match(readFileSync(new URL("../src/lib/price-rows.ts", import.meta.url), "utf8"), /ebayCheapest = !!\(ebay && ebayFreshForBest\(ebay\.at\) && best/);
 });
