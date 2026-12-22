@@ -293,11 +293,9 @@ export default function ProductPage({ params }: { params: { region: string; slug
         </Section>
       )}
 
-      {best && bestHref && (() => {
-        // The phone bar has no eBay button, so eBay counts here (lib/price-rows.ts paidAlternativeFor).
-        const alt = paidAlternativeFor(p, region, "product-sticky-alt", true);
-        return <StickyBuyBar price={paidHero?.price ?? formatPrice(best.p, region)} store={paidHero?.name ?? storeName(best.s)} href={paidHero?.href ?? bestHref} alt={alt ? { ...alt, price: formatPrice(alt.c.p, region) } : null} />;
-      })()}
+      {best && bestHref && (
+        <StickyBuyBar price={paidHero?.price ?? formatPrice(best.p, region)} store={paidHero?.name ?? storeName(best.s)} href={paidHero?.href ?? bestHref} />
+      )}
 
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />}
     </div>
