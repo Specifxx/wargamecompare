@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wargame",
- "generatedAt": "2026-12-20T22:58:48.683Z",
+ "generatedAt": "2026-12-22T01:57:41.744Z",
  "links": {
   "UK": {
    "deals": "https://wargamecompare.com/uk/deals"
@@ -276,13 +276,27 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "CA",
-   "title": "Legions Imperialis: Leman Russ Strike Squadron",
-   "url": "https://wargamecompare.com/ca/p/legions-imperialis-leman-russ-strike-squadron",
-   "cents": 3397,
+   "title": "Necrons: Canoptek Spyder",
+   "url": "https://wargamecompare.com/ca/p/necrons-canoptek-spyder",
+   "cents": 2549,
+   "currency": "CAD",
+   "store": "Rain City Games - New West",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/Warhammer-40000-Necrons-Canoptek-Spyder.jpg?v=1698429251&width=200",
+   "refCents": 4973,
+   "refLabel": "median store price",
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "CA",
+   "title": "Battletome: Beasts of Chaos",
+   "url": "https://wargamecompare.com/ca/p/battletome-beasts-of-chaos",
+   "cents": 2797,
    "currency": "CAD",
    "store": "JR Toy Company",
-   "image": "https://cdn.shopify.com/s/files/1/0635/4812/9501/files/0hf0b0ggvou.jpg?v=1723840277&width=200",
-   "refCents": 6600,
+   "image": "https://cdn.shopify.com/s/files/1/2009/7935/products/https___trade.games-workshop.com_assets_2023_01_TR-81-01-60030216004-BattletomeBeastsofChaos.jpg?v=1674876944&width=200",
+   "refCents": 5500,
    "refLabel": "RRP",
    "savingPct": 49
   },
@@ -318,20 +332,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "CA",
-   "title": "Legions Imperialis: Sicaran Arcus/Punisher Squadron",
-   "url": "https://wargamecompare.com/ca/p/legions-imperialis-sicaran-arcus-punisher-squadron",
-   "cents": 3397,
-   "currency": "CAD",
-   "store": "JR Toy Company",
-   "image": "https://cdn.shopify.com/s/files/1/0663/4301/0534/files/SicaranArcusAndPunisherSquadron.jpg?v=1728300832&width=200",
-   "refCents": 6600,
-   "refLabel": "RRP",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "CA",
    "title": "Legions Imperialis: Termite Assault Drills",
    "url": "https://wargamecompare.com/ca/p/legions-imperialis-termite-assault-drills",
    "cents": 3397,
@@ -355,6 +355,34 @@
    "refCents": 7000,
    "refLabel": "RRP",
    "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
+   "title": "Broken Realms: Kragnos",
+   "url": "https://wargamecompare.com/us/p/broken-realms-kragnos",
+   "cents": 2000,
+   "currency": "USD",
+   "store": "Game Realm",
+   "image": "https://cdn.shopify.com/s/files/1/0133/7039/2634/products/KragnosBattletome01_1.jpg?v=1622276079&width=200",
+   "refCents": 4000,
+   "refLabel": "median store price",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
+   "title": "Broken Realms: Be'Lakor",
+   "url": "https://wargamecompare.com/us/p/broken-realms-belakor",
+   "cents": 2000,
+   "currency": "USD",
+   "store": "Game Realm",
+   "image": "https://cdn.shopify.com/s/files/1/0133/7039/2634/products/https___trade.games-workshop.com_assets_2021_04_TR-80-36-60040299091-Broken_Realms_-Be_Lakor_ENG.jpg?v=1618647940&width=200",
+   "refCents": 4000,
+   "refLabel": "median store price",
+   "savingPct": 50
   },
   {
    "kind": "deal",
@@ -411,34 +439,6 @@
    "refCents": 5850,
    "refLabel": "median store price",
    "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "US",
-   "title": "Space Marines: Infernus Squad",
-   "url": "https://wargamecompare.com/us/p/space-marines-infernus-squad",
-   "cents": 3150,
-   "currency": "USD",
-   "store": "AFK Games",
-   "image": "https://cdn.shopify.com/s/files/1/0931/5267/4090/files/SMInfernusPaintSet07.jpg?v=1762200998&width=200",
-   "refCents": 6200,
-   "refLabel": "RRP",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "US",
-   "title": "Codex: Aeldari",
-   "url": "https://wargamecompare.com/us/p/codex-aeldari",
-   "cents": 2995,
-   "currency": "USD",
-   "store": "Lazarus Games",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/2025_01_60030104013_AeldariHBStdEdCodex1.jpg?v=1737821487&width=200",
-   "refCents": 5799,
-   "refLabel": "median store price",
-   "savingPct": 48
   }
  ]
 }

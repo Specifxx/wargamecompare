@@ -1,539 +1,539 @@
 {
- "updatedAt": "2026-12-20T22:48:58.731Z",
+ "updatedAt": "2026-12-22T01:49:34.978Z",
  "stores": {
   "401games": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:29:03.793Z",
+   "lastOkAt": "2026-12-22T01:30:31.744Z",
    "listed": 501,
-   "inStock": 424
+   "inStock": 421
   },
   "88gamesarena": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:29:04.704Z",
+   "lastOkAt": "2026-12-22T01:30:32.639Z",
    "listed": 86,
    "inStock": 86
   },
   "seventhcity": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:29:16.316Z",
-   "listed": 2169,
-   "inStock": 1827
+   "lastOkAt": "2026-12-22T01:30:43.491Z",
+   "listed": 2168,
+   "inStock": 1823
   },
   "alchemistsrefuge": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:15.169Z",
+   "lastOkAt": "2026-12-22T01:32:39.737Z",
    "listed": 7029,
    "inStock": 306
   },
   "alphaomegahobby": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:22.077Z",
+   "lastOkAt": "2026-12-22T01:32:45.409Z",
    "listed": 1309,
-   "inStock": 598
+   "inStock": 597
   },
   "animeimports": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:43.124Z",
-   "listed": 6071,
-   "inStock": 1183
+   "lastOkAt": "2026-12-22T01:33:04.863Z",
+   "listed": 6069,
+   "inStock": 1180
   },
   "armada": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:46.744Z",
+   "lastOkAt": "2026-12-22T01:33:08.169Z",
    "listed": 197,
    "inStock": 130
   },
   "astralgamesonline": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:55.342Z",
-   "listed": 1557,
-   "inStock": 1545
+   "lastOkAt": "2026-12-22T01:33:16.804Z",
+   "listed": 1549,
+   "inStock": 1538
   },
   "amusengames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:02.218Z",
-   "listed": 148730,
-   "inStock": 7283
+   "lastOkAt": "2026-12-22T01:32:28.039Z",
+   "listed": 148735,
+   "inStock": 7276
   },
   "aussiehobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:08.952Z",
+   "lastOkAt": "2026-12-22T01:33:28.943Z",
    "listed": 288,
-   "inStock": 238
+   "inStock": 237
   },
   "axionnow": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:17.869Z",
+   "lastOkAt": "2026-12-22T01:33:37.498Z",
    "listed": 3302,
-   "inStock": 563
+   "inStock": 560
   },
   "battleground": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:32.904Z",
+   "lastOkAt": "2026-12-22T01:33:51.507Z",
    "listed": 1526,
    "inStock": 1175
   },
   "blackvaultgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:45.004Z",
-   "listed": 1094,
-   "inStock": 970
+   "lastOkAt": "2026-12-22T01:34:03.155Z",
+   "listed": 1090,
+   "inStock": 966
   },
   "baxtersrealm": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:33.634Z",
+   "lastOkAt": "2026-12-22T01:33:54.191Z",
    "listed": 903,
-   "inStock": 496
+   "inStock": 495
   },
   "boutiquefdb": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:00.056Z",
+   "lastOkAt": "2026-12-22T01:34:18.981Z",
    "listed": 733,
    "inStock": 249
   },
   "manacore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:57.871Z",
+   "lastOkAt": "2026-12-22T01:34:16.448Z",
    "listed": 165,
    "inStock": 165
   },
   "brimstonegames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:04.170Z",
+   "lastOkAt": "2026-12-22T01:34:22.059Z",
    "listed": 1130,
-   "inStock": 928
+   "inStock": 925
   },
   "boardsandswords": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:55.171Z",
+   "lastOkAt": "2026-12-22T01:34:13.005Z",
    "listed": 1998,
-   "inStock": 465
+   "inStock": 464
   },
   "bulwark": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:05.640Z",
+   "lastOkAt": "2026-12-22T01:34:23.401Z",
    "listed": 428,
    "inStock": 142
   },
   "bristolindependentgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:08.668Z",
+   "lastOkAt": "2026-12-22T01:34:26.935Z",
    "listed": 1148,
-   "inStock": 362
+   "inStock": 359
   },
   "gamebridge": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:10.730Z",
+   "lastOkAt": "2026-12-22T01:34:29.198Z",
    "listed": 371,
    "inStock": 151
   },
   "cardbrawlers": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:24.505Z",
+   "lastOkAt": "2026-12-22T01:34:42.698Z",
    "listed": 1626,
-   "inStock": 1051
+   "inStock": 1043
   },
   "carddynasty": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:18.696Z",
+   "lastOkAt": "2026-12-22T01:34:36.600Z",
    "listed": 207,
    "inStock": 169
   },
   "cardboardclassics": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:29.490Z",
+   "lastOkAt": "2026-12-22T01:34:46.704Z",
    "listed": 864,
-   "inStock": 829
+   "inStock": 827
   },
   "capefear": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:17.929Z",
-   "listed": 2033,
-   "inStock": 918
+   "lastOkAt": "2026-12-22T01:34:35.775Z",
+   "listed": 2022,
+   "inStock": 907
   },
   "cartessportivesrivesud": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:32.336Z",
+   "lastOkAt": "2026-12-22T01:34:49.495Z",
    "listed": 805,
-   "inStock": 573
+   "inStock": 572
   },
   "carlitosgamecafe": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:29.954Z",
+   "lastOkAt": "2026-12-22T01:34:47.592Z",
    "listed": 3079,
-   "inStock": 340
+   "inStock": 339
   },
   "championcardcollector": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:36.277Z",
+   "lastOkAt": "2026-12-22T01:34:53.171Z",
    "listed": 954,
-   "inStock": 654
+   "inStock": 655
   },
   "chimeragamingonline": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:39.748Z",
+   "lastOkAt": "2026-12-22T01:34:56.552Z",
    "listed": 684,
    "inStock": 515
   },
   "collectorclash": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:47.591Z",
+   "lastOkAt": "2026-12-22T01:35:03.689Z",
    "listed": 0,
    "inStock": 0
   },
   "collecteebles": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:46.880Z",
+   "lastOkAt": "2026-12-22T01:35:03.168Z",
    "listed": 843,
    "inStock": 345
   },
   "collectorsemporium": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:55.235Z",
-   "listed": 655,
-   "inStock": 655
+   "lastOkAt": "2026-12-22T01:35:11.287Z",
+   "listed": 658,
+   "inStock": 658
   },
   "comicsandbeyond": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:57.524Z",
+   "lastOkAt": "2026-12-22T01:35:15.043Z",
    "listed": 217,
    "inStock": 216
   },
   "cgcemporium": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:04.895Z",
+   "lastOkAt": "2026-12-22T01:35:20.019Z",
    "listed": 1215,
    "inStock": 1201
   },
   "cosmiccollectables": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:07.585Z",
+   "lastOkAt": "2026-12-22T01:35:22.539Z",
    "listed": 357,
-   "inStock": 238
+   "inStock": 237
   },
   "boardgamesdallas": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:20.526Z",
-   "listed": 3033,
-   "inStock": 2381
+   "lastOkAt": "2026-12-22T01:35:36.951Z",
+   "listed": 3031,
+   "inStock": 2378
   },
   "danireonca": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:29.353Z",
+   "lastOkAt": "2026-12-22T01:35:44.611Z",
    "listed": 863,
    "inStock": 757
   },
   "darkfoxtcg": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:23.656Z",
+   "lastOkAt": "2026-12-22T01:35:39.248Z",
    "listed": 321,
-   "inStock": 256
+   "inStock": 255
   },
   "dvgtcg": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:28.132Z",
+   "lastOkAt": "2026-12-22T01:35:43.717Z",
    "listed": 825,
-   "inStock": 766
+   "inStock": 765
   },
   "darkholdgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:35.423Z",
+   "lastOkAt": "2026-12-22T01:35:50.740Z",
    "listed": 1175,
-   "inStock": 409
+   "inStock": 404
   },
   "desertcitygamestcg": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:30.985Z",
+   "lastOkAt": "2026-12-22T01:35:46.189Z",
    "listed": 326,
    "inStock": 61
   },
   "doublesleeved": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:44.490Z",
+   "lastOkAt": "2026-12-22T01:35:59.481Z",
    "listed": 469,
    "inStock": 396
   },
   "elemental": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:46.592Z",
+   "lastOkAt": "2026-12-22T01:36:01.478Z",
    "listed": 386,
    "inStock": 298
   },
   "enterthebattlefield": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:53.665Z",
-   "listed": 1767,
-   "inStock": 1565
+   "lastOkAt": "2026-12-22T01:36:08.530Z",
+   "listed": 1760,
+   "inStock": 1558
   },
   "entoyment": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:54.507Z",
+   "lastOkAt": "2026-12-22T01:36:09.377Z",
    "listed": 363,
-   "inStock": 338
+   "inStock": 337
   },
   "dicesaloon": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:44.665Z",
+   "lastOkAt": "2026-12-22T01:35:59.508Z",
    "listed": 3027,
-   "inStock": 262
+   "inStock": 261
   },
   "eternalmagic": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:55.890Z",
+   "lastOkAt": "2026-12-22T01:36:10.611Z",
    "listed": 1205,
    "inStock": 151
   },
   "ettingames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:57.877Z",
-   "listed": 555,
-   "inStock": 342
+   "lastOkAt": "2026-12-22T01:36:12.700Z",
+   "listed": 560,
+   "inStock": 352
   },
   "everythinggames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:59.116Z",
+   "lastOkAt": "2026-12-22T01:36:13.865Z",
    "listed": 223,
    "inStock": 102
   },
   "eventhorizonhobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:02.316Z",
-   "listed": 1121,
-   "inStock": 1093
+   "lastOkAt": "2026-12-22T01:36:17.247Z",
+   "listed": 1102,
+   "inStock": 1086
   },
   "fabledgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:11.327Z",
+   "lastOkAt": "2026-12-22T01:36:25.125Z",
    "listed": 8540,
    "inStock": 168
   },
   "fanofthesport": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:15.613Z",
+   "lastOkAt": "2026-12-22T01:36:29.916Z",
    "listed": 296,
    "inStock": 296
   },
   "fafnirshoard": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:21.288Z",
+   "lastOkAt": "2026-12-22T01:36:34.753Z",
    "listed": 15165,
    "inStock": 149
   },
   "vaultcollectables": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:26.283Z",
+   "lastOkAt": "2026-12-22T01:36:40.973Z",
    "listed": 272,
-   "inStock": 116
+   "inStock": 115
   },
   "firstgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:27.485Z",
+   "lastOkAt": "2026-12-22T01:36:41.922Z",
    "listed": 356,
    "inStock": 315
   },
   "fantasyforged": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:24.322Z",
+   "lastOkAt": "2026-12-22T01:36:39.104Z",
    "listed": 1257,
-   "inStock": 689
+   "inStock": 687
   },
   "flukeandbox": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:38.135Z",
+   "lastOkAt": "2026-12-22T01:36:53.246Z",
    "listed": 179,
-   "inStock": 139
+   "inStock": 138
   },
   "shop": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:40.371Z",
+   "lastOkAt": "2026-12-22T01:36:55.317Z",
    "listed": 689,
    "inStock": 247
   },
   "freshbrewed": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:42.860Z",
+   "lastOkAt": "2026-12-22T01:36:57.786Z",
    "listed": 105,
    "inStock": 87
   },
   "funtimetoysandgifts": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:49.961Z",
-   "listed": 632,
-   "inStock": 624
+   "lastOkAt": "2026-12-22T01:37:04.592Z",
+   "listed": 631,
+   "inStock": 623
   },
   "fusiongamingonline": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:53.048Z",
+   "lastOkAt": "2026-12-22T01:37:07.529Z",
    "listed": 3255,
-   "inStock": 124
+   "inStock": 123
   },
   "galactictoys": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:58.134Z",
-   "listed": 717,
-   "inStock": 717
+   "lastOkAt": "2026-12-22T01:37:12.304Z",
+   "listed": 722,
+   "inStock": 722
   },
   "flipsidegaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:01.588Z",
+   "lastOkAt": "2026-12-22T01:37:16.026Z",
    "listed": 4945,
-   "inStock": 2478
+   "inStock": 2468
   },
   "galleongames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:06.912Z",
+   "lastOkAt": "2026-12-22T01:37:20.759Z",
    "listed": 1619,
    "inStock": 435
   },
   "gamerealm": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:14.726Z",
-   "listed": 670,
-   "inStock": 664
+   "lastOkAt": "2026-12-22T01:37:27.816Z",
+   "listed": 667,
+   "inStock": 661
   },
   "gameshack": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:18.368Z",
+   "lastOkAt": "2026-12-22T01:37:31.071Z",
    "listed": 267,
-   "inStock": 49
+   "inStock": 47
   },
   "game3": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:17.672Z",
+   "lastOkAt": "2026-12-22T01:37:31.907Z",
    "listed": 15873,
-   "inStock": 673
+   "inStock": 671
   },
   "gameknight": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:26.412Z",
+   "lastOkAt": "2026-12-22T01:37:39.767Z",
    "listed": 1616,
-   "inStock": 1112
+   "inStock": 1100
   },
   "gamelandia": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:22.927Z",
-   "listed": 407,
-   "inStock": 80
+   "lastOkAt": "2026-12-22T01:37:36.150Z",
+   "listed": 405,
+   "inStock": 78
   },
   "gamerholic": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:26.916Z",
-   "listed": 59,
-   "inStock": 39
+   "lastOkAt": "2026-12-22T01:37:39.944Z",
+   "listed": 45,
+   "inStock": 26
   },
   "gameology": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:25.499Z",
+   "lastOkAt": "2026-12-22T01:37:38.553Z",
    "listed": 435,
    "inStock": 350
   },
   "gamersguildaz": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:31.091Z",
+   "lastOkAt": "2026-12-22T01:37:43.853Z",
    "listed": 976,
-   "inStock": 723
+   "inStock": 721
   },
   "gamersgrove": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:31.247Z",
+   "lastOkAt": "2026-12-22T01:37:44.735Z",
    "listed": 1119,
    "inStock": 640
   },
   "gamersparadisela": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:33.742Z",
-   "listed": 622,
-   "inStock": 437
+   "lastOkAt": "2026-12-22T01:37:47.158Z",
+   "listed": 640,
+   "inStock": 450
   },
   "gamersngeeks": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:38.435Z",
-   "listed": 1662,
-   "inStock": 1223
+   "lastOkAt": "2026-12-22T01:37:51.098Z",
+   "listed": 1644,
+   "inStock": 1218
   },
   "gamesempire": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:45.889Z",
+   "lastOkAt": "2026-12-22T01:37:57.950Z",
    "listed": 1690,
-   "inStock": 1247
+   "inStock": 1255
   },
   "gamersvillage": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:36.673Z",
+   "lastOkAt": "2026-12-22T01:37:49.968Z",
    "listed": 684,
-   "inStock": 326
+   "inStock": 325
   },
   "gamesportal": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:48.836Z",
+   "lastOkAt": "2026-12-22T01:38:01.776Z",
    "listed": 1540,
-   "inStock": 1419
+   "inStock": 1415
   },
   "gamescape": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:51.475Z",
+   "lastOkAt": "2026-12-22T01:38:03.061Z",
    "listed": 1155,
-   "inStock": 857
+   "inStock": 855
   },
   "gamesland": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:52.837Z",
+   "lastOkAt": "2026-12-22T01:38:05.965Z",
    "listed": 579,
    "inStock": 374
   },
   "gapgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:06.045Z",
+   "lastOkAt": "2026-12-22T01:38:17.405Z",
    "listed": 595,
-   "inStock": 485
+   "inStock": 480
   },
   "gametime": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:58.309Z",
+   "lastOkAt": "2026-12-22T01:38:10.153Z",
    "listed": 8610,
    "inStock": 322
   },
   "geekerygames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:15.657Z",
-   "listed": 623,
-   "inStock": 611
+   "lastOkAt": "2026-12-22T01:38:28.053Z",
+   "listed": 622,
+   "inStock": 610
   },
   "generalgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:17.055Z",
-   "listed": 505,
-   "inStock": 242
+   "lastOkAt": "2026-12-22T01:38:29.343Z",
+   "listed": 508,
+   "inStock": 243
   },
   "goblingames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:33.062Z",
+   "lastOkAt": "2026-12-22T01:38:44.652Z",
    "listed": 1317,
-   "inStock": 821
+   "inStock": 820
   },
   "gatheringgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:22.895Z",
+   "lastOkAt": "2026-12-22T01:38:33.751Z",
    "listed": 1650,
-   "inStock": 412
+   "inStock": 411
   },
   "goodgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:37.783Z",
-   "listed": 1431,
-   "inStock": 424
+   "lastOkAt": "2026-12-22T01:38:47.961Z",
+   "listed": 1432,
+   "inStock": 422
   },
   "gotitemgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:35.059Z",
+   "lastOkAt": "2026-12-22T01:38:46.648Z",
    "listed": 1530,
    "inStock": 306
   },
   "grimdice": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:39.169Z",
-   "listed": 331,
-   "inStock": 307
+   "lastOkAt": "2026-12-22T01:38:50.234Z",
+   "listed": 332,
+   "inStock": 303
   },
   "goblingaming": {
    "ok": false,
@@ -544,235 +544,235 @@
   },
   "grognardgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:44.248Z",
-   "listed": 944,
-   "inStock": 941
+   "lastOkAt": "2026-12-22T01:38:55.115Z",
+   "listed": 943,
+   "inStock": 940
   },
   "guf": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:50.151Z",
+   "lastOkAt": "2026-12-22T01:39:00.740Z",
    "listed": 5156,
    "inStock": 746
   },
   "harlequinsgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:52.274Z",
-   "listed": 360,
-   "inStock": 329
+   "lastOkAt": "2026-12-22T01:39:02.808Z",
+   "listed": 359,
+   "inStock": 328
   },
   "gtgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:48.894Z",
+   "lastOkAt": "2026-12-22T01:38:59.223Z",
    "listed": 1242,
-   "inStock": 1024
+   "inStock": 1021
   },
   "herrick": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:00.371Z",
+   "lastOkAt": "2026-12-22T01:39:09.949Z",
    "listed": 1339,
-   "inStock": 581
+   "inStock": 580
   },
   "hfxgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:04.399Z",
+   "lastOkAt": "2026-12-22T01:39:14.125Z",
    "listed": 1315,
-   "inStock": 634
+   "inStock": 633
   },
   "highlandergames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:02.786Z",
+   "lastOkAt": "2026-12-22T01:39:13.095Z",
    "listed": 466,
    "inStock": 466
   },
   "hoarditall": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:04.523Z",
+   "lastOkAt": "2026-12-22T01:39:14.535Z",
    "listed": 307,
    "inStock": 288
   },
   "hobbycollectorsaustralia": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:13.606Z",
+   "lastOkAt": "2026-12-22T01:39:24.136Z",
    "listed": 1049,
    "inStock": 870
   },
   "hobbiesvilleca": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:14.940Z",
+   "lastOkAt": "2026-12-22T01:39:23.919Z",
    "listed": 5037,
-   "inStock": 141
+   "inStock": 140
   },
   "hrgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:24.671Z",
+   "lastOkAt": "2026-12-22T01:39:34.066Z",
    "listed": 632,
-   "inStock": 362
+   "inStock": 361
   },
   "impactleague": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:31.560Z",
+   "lastOkAt": "2026-12-22T01:39:40.500Z",
    "listed": 172,
    "inStock": 129
   },
   "incom": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:41.210Z",
+   "lastOkAt": "2026-12-22T01:39:49.451Z",
    "listed": 486,
-   "inStock": 339
+   "inStock": 338
   },
   "inngames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:41.970Z",
+   "lastOkAt": "2026-12-22T01:39:50.163Z",
    "listed": 245,
    "inStock": 115
   },
   "invasioncnc": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:45.478Z",
+   "lastOkAt": "2026-12-22T01:39:53.677Z",
    "listed": 529,
    "inStock": 504
   },
   "jacksonqueen": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:57.571Z",
+   "lastOkAt": "2026-12-22T01:40:06.177Z",
    "listed": 624,
    "inStock": 583
   },
   "3dragons": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:01.100Z",
+   "lastOkAt": "2026-12-22T01:40:09.818Z",
    "listed": 2123,
    "inStock": 206
   },
   "impactgamingcenter": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:48.665Z",
+   "lastOkAt": "2026-12-22T01:39:57.929Z",
    "listed": 2859,
-   "inStock": 2189
+   "inStock": 2185
   },
   "jeuxaz": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:02.358Z",
-   "listed": 1256,
-   "inStock": 1147
+   "lastOkAt": "2026-12-22T01:40:12.538Z",
+   "listed": 1255,
+   "inStock": 1144
   },
   "justplay": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:07.478Z",
-   "listed": 372,
-   "inStock": 337
+   "lastOkAt": "2026-12-22T01:40:17.411Z",
+   "listed": 370,
+   "inStock": 334
   },
   "kirton": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:33.697Z",
-   "listed": 751,
-   "inStock": 715
+   "lastOkAt": "2026-12-22T01:40:42.179Z",
+   "listed": 757,
+   "inStock": 720
   },
   "koolthings": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:34.580Z",
+   "lastOkAt": "2026-12-22T01:40:43.114Z",
    "listed": 214,
    "inStock": 160
   },
   "journeysendgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:30.181Z",
+   "lastOkAt": "2026-12-22T01:40:38.646Z",
    "listed": 6253,
-   "inStock": 2208
+   "inStock": 2219
   },
   "laboutiquemythique": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:42.597Z",
-   "listed": 5360,
-   "inStock": 873
+   "lastOkAt": "2026-12-22T01:40:50.649Z",
+   "listed": 5320,
+   "inStock": 869
   },
   "cryptmtg": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:43.420Z",
-   "listed": 79,
-   "inStock": 79
+   "lastOkAt": "2026-12-22T01:40:51.355Z",
+   "listed": 78,
+   "inStock": 78
   },
   "larrysgamestore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:50.365Z",
+   "lastOkAt": "2026-12-22T01:40:58.377Z",
    "listed": 995,
    "inStock": 991
   },
   "lazarusgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:01.415Z",
+   "lastOkAt": "2026-12-22T01:41:08.872Z",
    "listed": 2164,
    "inStock": 1988
   },
   "lecoindujeu": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:23.303Z",
-   "listed": 2259,
-   "inStock": 1268
+   "lastOkAt": "2026-12-22T01:41:31.143Z",
+   "listed": 2247,
+   "inStock": 1266
   },
   "legendarycollectables": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:09.274Z",
+   "lastOkAt": "2026-12-22T01:41:16.410Z",
    "listed": 11600,
-   "inStock": 157
+   "inStock": 155
   },
   "levelonegameshop": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:27.486Z",
-   "listed": 1854,
-   "inStock": 1218
+   "lastOkAt": "2026-12-22T01:41:34.342Z",
+   "listed": 1852,
+   "inStock": 1216
   },
   "lotsmoore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:45.967Z",
+   "lastOkAt": "2026-12-22T01:41:39.543Z",
    "listed": 719,
-   "inStock": 669
+   "inStock": 667
   },
   "lvlupgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:56.967Z",
-   "listed": 2499,
-   "inStock": 791
+   "lastOkAt": "2026-12-22T01:42:02.662Z",
+   "listed": 2484,
+   "inStock": 788
   },
   "lvlup": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:02.291Z",
+   "lastOkAt": "2026-12-22T01:41:57.227Z",
    "listed": 3176,
-   "inStock": 2800
+   "inStock": 2802
   },
   "managaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:06.189Z",
+   "lastOkAt": "2026-12-22T01:42:05.652Z",
    "listed": 8920,
    "inStock": 674
   },
   "manamarket": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:08.905Z",
-   "listed": 853,
-   "inStock": 646
+   "lastOkAt": "2026-12-22T01:42:08.969Z",
+   "listed": 835,
+   "inStock": 639
   },
   "manyrealms": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:13.218Z",
-   "listed": 1153,
-   "inStock": 317
+   "lastOkAt": "2026-12-22T01:42:12.445Z",
+   "listed": 1148,
+   "inStock": 315
   },
   "metagames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:22.859Z",
+   "lastOkAt": "2026-12-22T01:42:22.700Z",
    "listed": 155,
    "inStock": 2
   },
   "megagames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:21.487Z",
-   "listed": 536,
-   "inStock": 536
+   "lastOkAt": "2026-12-22T01:42:21.399Z",
+   "listed": 535,
+   "inStock": 535
   },
   "mightylancer": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:24.506Z",
+   "lastOkAt": "2026-12-22T01:42:24.712Z",
    "listed": 215,
    "inStock": 175
   },
@@ -785,1209 +785,1211 @@
   },
   "mindgamesandmagic": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:42:14.504Z",
+   "lastOkAt": "2026-12-22T01:43:13.647Z",
    "listed": 2385,
-   "inStock": 1081
+   "inStock": 1079
   },
   "minmax": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:42:15.387Z",
+   "lastOkAt": "2026-12-22T01:43:14.403Z",
    "listed": 115,
    "inStock": 107
   },
   "metrohobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:23.370Z",
+   "lastOkAt": "2026-12-22T01:42:23.348Z",
    "listed": 107,
-   "inStock": 60
+   "inStock": 59
   },
   "moxinthehole": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:42:31.121Z",
+   "lastOkAt": "2026-12-22T01:43:28.924Z",
    "listed": 4390,
    "inStock": 171
   },
   "multizone": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:17.973Z",
-   "listed": 2246,
-   "inStock": 1995
+   "lastOkAt": "2026-12-22T01:44:14.102Z",
+   "listed": 2242,
+   "inStock": 1990
   },
   "mperor": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:42:47.684Z",
+   "lastOkAt": "2026-12-22T01:43:44.389Z",
    "listed": 2662,
    "inStock": 1969
   },
   "nabemacollectibles": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:25.073Z",
+   "lastOkAt": "2026-12-22T01:44:20.616Z",
    "listed": 775,
    "inStock": 671
   },
   "narthex": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:28.281Z",
+   "lastOkAt": "2026-12-22T01:44:23.709Z",
    "listed": 739,
    "inStock": 723
   },
   "obsidiangames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:36.711Z",
+   "lastOkAt": "2026-12-22T01:44:33.464Z",
    "listed": 155,
    "inStock": 61
   },
   "ocare": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:37.343Z",
+   "lastOkAt": "2026-12-22T01:44:34.798Z",
    "listed": 147,
    "inStock": 87
   },
   "novagames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:34.912Z",
+   "lastOkAt": "2026-12-22T01:44:32.355Z",
    "listed": 738,
-   "inStock": 602
+   "inStock": 593
   },
   "onboardgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:45.159Z",
-   "listed": 1513,
-   "inStock": 1218
+   "lastOkAt": "2026-12-22T01:44:42.246Z",
+   "listed": 1511,
+   "inStock": 1213
   },
   "otakumart": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:46.537Z",
+   "lastOkAt": "2026-12-22T01:44:43.610Z",
    "listed": 437,
    "inStock": 233
   },
   "onyxdawngames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:48.093Z",
+   "lastOkAt": "2026-12-22T01:44:45.423Z",
    "listed": 685,
    "inStock": 117
   },
   "outpostgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:51.503Z",
+   "lastOkAt": "2026-12-22T01:44:48.577Z",
    "listed": 597,
-   "inStock": 131
+   "inStock": 130
   },
   "pandorasboox": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:53.028Z",
+   "lastOkAt": "2026-12-22T01:44:50.132Z",
    "listed": 347,
-   "inStock": 108
+   "inStock": 107
   },
   "paragoncity": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:55.343Z",
+   "lastOkAt": "2026-12-22T01:44:52.287Z",
    "listed": 528,
-   "inStock": 184
+   "inStock": 182
   },
   "overthebrick": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:58.341Z",
+   "lastOkAt": "2026-12-22T01:44:55.313Z",
    "listed": 1857,
-   "inStock": 769
+   "inStock": 767
   },
   "pendulumgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:04.739Z",
-   "listed": 943,
-   "inStock": 908
+   "lastOkAt": "2026-12-22T01:45:01.467Z",
+   "listed": 941,
+   "inStock": 906
   },
   "pastime": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:08.086Z",
-   "listed": 1686,
-   "inStock": 1418
+   "lastOkAt": "2026-12-22T01:45:05.965Z",
+   "listed": 1688,
+   "inStock": 1421
   },
   "playx": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:15.683Z",
+   "lastOkAt": "2026-12-22T01:45:13.386Z",
    "listed": 100,
-   "inStock": 76
+   "inStock": 73
   },
   "playmantis": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:14.829Z",
+   "lastOkAt": "2026-12-22T01:45:12.571Z",
    "listed": 2093,
-   "inStock": 311
+   "inStock": 309
   },
   "progamers": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:29.953Z",
+   "lastOkAt": "2026-12-22T01:45:27.073Z",
    "listed": 287,
    "inStock": 253
   },
   "prosoulgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:34.917Z",
-   "listed": 638,
-   "inStock": 370
+   "lastOkAt": "2026-12-22T01:45:30.974Z",
+   "listed": 637,
+   "inStock": 368
   },
   "pucapucagames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:35.782Z",
+   "lastOkAt": "2026-12-22T01:45:31.635Z",
    "listed": 245,
    "inStock": 79
   },
   "rnrhobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:38.224Z",
+   "lastOkAt": "2026-12-22T01:45:34.509Z",
    "listed": 509,
    "inStock": 301
   },
   "plentyofgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:28.670Z",
+   "lastOkAt": "2026-12-22T01:45:25.894Z",
    "listed": 1509,
-   "inStock": 1357
+   "inStock": 1355
   },
   "redfoxgamingonline": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:54.979Z",
+   "lastOkAt": "2026-12-22T01:45:51.640Z",
    "listed": 16840,
-   "inStock": 219
+   "inStock": 218
   },
   "reefsidegames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:55.979Z",
+   "lastOkAt": "2026-12-22T01:45:52.447Z",
    "listed": 233,
    "inStock": 198
   },
   "reddragon": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:02.330Z",
+   "lastOkAt": "2026-12-22T01:45:58.561Z",
    "listed": 2014,
-   "inStock": 1365
+   "inStock": 1362
   },
   "retrofixgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:06.707Z",
+   "lastOkAt": "2026-12-22T01:46:02.469Z",
    "listed": 1399,
-   "inStock": 817
+   "inStock": 788
   },
   "rollnplay": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:07.675Z",
+   "lastOkAt": "2026-12-22T01:46:03.293Z",
    "listed": 118,
    "inStock": 78
   },
   "riftgate": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:18.355Z",
+   "lastOkAt": "2026-12-22T01:46:14.303Z",
    "listed": 1604,
-   "inStock": 1026
+   "inStock": 1022
   },
   "seatoskygames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:25.726Z",
+   "lastOkAt": "2026-12-22T01:46:21.195Z",
    "listed": 1294,
    "inStock": 102
   },
   "shuffled": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:28.251Z",
+   "lastOkAt": "2026-12-22T01:46:23.302Z",
    "listed": 238,
    "inStock": 0
   },
   "skyfoxgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:29.960Z",
+   "lastOkAt": "2026-12-22T01:46:25.878Z",
    "listed": 179,
    "inStock": 142
   },
   "spellroo": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:32.737Z",
+   "lastOkAt": "2026-12-22T01:46:28.379Z",
    "listed": 459,
-   "inStock": 287
+   "inStock": 286
   },
   "stylecreep": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:35.162Z",
+   "lastOkAt": "2026-12-22T01:46:30.671Z",
    "listed": 190,
-   "inStock": 150
+   "inStock": 148
   },
   "roningames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:21.863Z",
-   "listed": 1523,
-   "inStock": 912
+   "lastOkAt": "2026-12-22T01:46:17.243Z",
+   "listed": 1524,
+   "inStock": 908
   },
   "tabletopdominion": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:40.240Z",
+   "lastOkAt": "2026-12-22T01:46:35.355Z",
    "listed": 137,
    "inStock": 3
   },
   "sweetsandgeeks": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:43.997Z",
+   "lastOkAt": "2026-12-22T01:46:38.656Z",
    "listed": 1382,
-   "inStock": 891
+   "inStock": 884
   },
   "tcgandgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:49.301Z",
+   "lastOkAt": "2026-12-22T01:46:43.983Z",
    "listed": 214,
    "inStock": 127
   },
   "tcgcollectornz": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:50.000Z",
+   "lastOkAt": "2026-12-22T01:46:44.625Z",
    "listed": 109,
    "inStock": 23
   },
   "tabletopheaven": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:44.614Z",
+   "lastOkAt": "2026-12-22T01:46:39.259Z",
    "listed": 1113,
-   "inStock": 978
+   "inStock": 974
   },
   "theboardgamehut": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:52.633Z",
+   "lastOkAt": "2026-12-22T01:46:47.047Z",
    "listed": 4,
    "inStock": 0
   },
   "cgrealm": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:53.550Z",
+   "lastOkAt": "2026-12-22T01:46:48.021Z",
    "listed": 178,
    "inStock": 175
   },
   "combatcompany": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:54.907Z",
+   "lastOkAt": "2026-12-22T01:46:49.410Z",
    "listed": 224,
-   "inStock": 193
+   "inStock": 194
   },
   "thecardhubaustralia": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:55.958Z",
-   "listed": 1852,
-   "inStock": 428
+   "lastOkAt": "2026-12-22T01:46:50.288Z",
+   "listed": 1848,
+   "inStock": 425
   },
   "thegamecornergames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:59.369Z",
-   "listed": 667,
-   "inStock": 259
+   "lastOkAt": "2026-12-22T01:46:53.466Z",
+   "listed": 669,
+   "inStock": 297
   },
   "evvgamingguild": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:15.899Z",
+   "lastOkAt": "2026-12-22T01:47:10.016Z",
    "listed": 734,
-   "inStock": 654
+   "inStock": 651
   },
   "thegamingvault": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:15.115Z",
+   "lastOkAt": "2026-12-22T01:47:08.305Z",
    "listed": 198,
-   "inStock": 86
+   "inStock": 85
   },
   "thegrumpygoblin": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:16.398Z",
-   "listed": 281,
-   "inStock": 72
+   "lastOkAt": "2026-12-22T01:47:08.880Z",
+   "listed": 283,
+   "inStock": 74
   },
   "thegamestore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:13.222Z",
+   "lastOkAt": "2026-12-22T01:47:07.745Z",
    "listed": 1585,
-   "inStock": 1061
+   "inStock": 1060
   },
   "thehallofheroes": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:27.649Z",
+   "lastOkAt": "2026-12-22T01:47:21.306Z",
    "listed": 2075,
-   "inStock": 2017
+   "inStock": 2016
   },
   "hauntedgamecafe": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:31.899Z",
+   "lastOkAt": "2026-12-22T01:47:24.407Z",
    "listed": 1213,
-   "inStock": 761
+   "inStock": 753
   },
   "thetcggroup": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:37.484Z",
+   "lastOkAt": "2026-12-22T01:47:29.840Z",
    "listed": 410,
    "inStock": 403
   },
   "manalounge": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:30.730Z",
-   "listed": 513,
-   "inStock": 464
+   "lastOkAt": "2026-12-22T01:47:24.194Z",
+   "listed": 514,
+   "inStock": 463
   },
   "tierzerogames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:44.428Z",
+   "lastOkAt": "2026-12-22T01:47:36.414Z",
    "listed": 996,
-   "inStock": 561
+   "inStock": 559
   },
   "thewarp": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:42.352Z",
+   "lastOkAt": "2026-12-22T01:47:34.389Z",
    "listed": 837,
-   "inStock": 773
+   "inStock": 772
   },
   "torchlight": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:47.988Z",
+   "lastOkAt": "2026-12-22T01:47:40.945Z",
    "listed": 895,
-   "inStock": 294
+   "inStock": 296
   },
   "topshelf": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:53.641Z",
+   "lastOkAt": "2026-12-22T01:47:45.178Z",
    "listed": 1790,
-   "inStock": 973
+   "inStock": 972
   },
   "totalcards": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:51.790Z",
+   "lastOkAt": "2026-12-22T01:47:44.602Z",
    "listed": 891,
    "inStock": 210
   },
   "travellingman": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:02.172Z",
+   "lastOkAt": "2026-12-22T01:47:54.803Z",
    "listed": 1056,
-   "inStock": 791
+   "inStock": 834
   },
   "trinity": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:09.461Z",
-   "listed": 1177,
-   "inStock": 1087
+   "lastOkAt": "2026-12-22T01:48:01.738Z",
+   "listed": 1173,
+   "inStock": 1080
   },
   "trolltradercards": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:17.504Z",
+   "lastOkAt": "2026-12-22T01:48:08.389Z",
    "listed": 3067,
-   "inStock": 1305
+   "inStock": 1300
   },
   "turtletcg": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:16.898Z",
-   "listed": 1518,
-   "inStock": 753
+   "lastOkAt": "2026-12-22T01:48:09.184Z",
+   "listed": 1521,
+   "inStock": 751
   },
   "unpluggedgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:18.984Z",
-   "listed": 404,
-   "inStock": 304
+   "lastOkAt": "2026-12-22T01:48:10.405Z",
+   "listed": 409,
+   "inStock": 305
   },
   "vaultgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:40.231Z",
+   "lastOkAt": "2026-12-22T01:48:31.060Z",
    "listed": 1711,
-   "inStock": 337
+   "inStock": 319
   },
   "wanderingadventures": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:42.168Z",
-   "listed": 497,
-   "inStock": 479
+   "lastOkAt": "2026-12-22T01:48:32.894Z",
+   "listed": 495,
+   "inStock": 477
   },
   "wizardtower": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:09.682Z",
+   "lastOkAt": "2026-12-22T01:48:59.145Z",
    "listed": 2600,
-   "inStock": 356
+   "inStock": 353
   },
   "vortex": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:45.515Z",
+   "lastOkAt": "2026-12-22T01:48:36.769Z",
    "listed": 2131,
-   "inStock": 1698
+   "inStock": 1697
   },
   "yardsgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:15.276Z",
+   "lastOkAt": "2026-12-22T01:49:04.651Z",
    "listed": 594,
    "inStock": 594
   },
   "wulfgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:12.508Z",
-   "listed": 529,
-   "inStock": 176
+   "lastOkAt": "2026-12-22T01:49:01.747Z",
+   "listed": 534,
+   "inStock": 180
   },
   "zatu": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:24.098Z",
-   "listed": 2882,
-   "inStock": 1602
+   "lastOkAt": "2026-12-22T01:49:12.929Z",
+   "listed": 3039,
+   "inStock": 1775
   },
   "1stcapitalgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:29:02.860Z",
+   "lastOkAt": "2026-12-22T01:30:30.544Z",
    "listed": 52,
    "inStock": 44
   },
   "4gsgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:29:03.904Z",
+   "lastOkAt": "2026-12-22T01:30:31.498Z",
    "listed": 132,
    "inStock": 72
   },
   "aztoyhobby": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:29:21.722Z",
+   "lastOkAt": "2026-12-22T01:30:49.108Z",
    "listed": 790,
-   "inStock": 677
+   "inStock": 671
   },
   "accentgamingdunferml": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:01.971Z",
+   "lastOkAt": "2026-12-22T01:32:26.180Z",
    "listed": 207,
    "inStock": 193
   },
   "accessmodels": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:07.661Z",
+   "lastOkAt": "2026-12-22T01:32:30.544Z",
    "listed": 617,
    "inStock": 573
   },
   "accidentallycoolgame": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:08.501Z",
+   "lastOkAt": "2026-12-22T01:32:33.500Z",
    "listed": 882,
-   "inStock": 621
+   "inStock": 619
   },
   "afk": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:23.624Z",
-   "listed": 1781,
-   "inStock": 1780
+   "lastOkAt": "2026-12-22T01:32:45.694Z",
+   "listed": 1811,
+   "inStock": 1810
   },
   "archerongames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:48.369Z",
-   "listed": 2631,
-   "inStock": 2599
+   "lastOkAt": "2026-12-22T01:33:10.006Z",
+   "listed": 2656,
+   "inStock": 2624
   },
   "cobbco": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:45.851Z",
-   "listed": 564,
-   "inStock": 434
+   "lastOkAt": "2026-12-22T01:33:07.499Z",
+   "listed": 566,
+   "inStock": 436
   },
   "abyssgamestore2": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:00.792Z",
+   "lastOkAt": "2026-12-22T01:32:25.175Z",
    "listed": 16395,
-   "inStock": 3774
+   "inStock": 3769
   },
   "ashdowngaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:31:52.128Z",
-   "listed": 970,
-   "inStock": 921
+   "lastOkAt": "2026-12-22T01:33:13.229Z",
+   "listed": 968,
+   "inStock": 916
   },
   "athenagames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:07.119Z",
+   "lastOkAt": "2026-12-22T01:33:27.067Z",
    "listed": 1720,
-   "inStock": 1284
+   "inStock": 1262
   },
   "badwolfgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:18.592Z",
+   "lastOkAt": "2026-12-22T01:33:38.142Z",
    "listed": 56,
    "inStock": 14
   },
   "bamcards": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:19.194Z",
+   "lastOkAt": "2026-12-22T01:33:38.807Z",
    "listed": 105,
    "inStock": 105
   },
   "bardsandcards": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:20.078Z",
-   "listed": 521,
-   "inStock": 519
+   "lastOkAt": "2026-12-22T01:33:39.654Z",
+   "listed": 518,
+   "inStock": 516
   },
   "atlantiscomics": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:29.307Z",
+   "lastOkAt": "2026-12-22T01:33:50.113Z",
    "listed": 2994,
-   "inStock": 1241
+   "inStock": 1265
   },
   "bazookagamestore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:35.445Z",
+   "lastOkAt": "2026-12-22T01:33:53.824Z",
    "listed": 691,
-   "inStock": 628
+   "inStock": 625
   },
   "blackknightgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:42.559Z",
+   "lastOkAt": "2026-12-22T01:34:01.148Z",
    "listed": 1709,
-   "inStock": 1100
+   "inStock": 1095
   },
   "bluejayscauldron": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:45.522Z",
+   "lastOkAt": "2026-12-22T01:34:03.593Z",
    "listed": 59,
    "inStock": 9
   },
   "bdcosmos": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:53.654Z",
+   "lastOkAt": "2026-12-22T01:34:13.685Z",
    "listed": 2788,
-   "inStock": 1069
+   "inStock": 1068
   },
   "abbyboardwalk": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:54.438Z",
+   "lastOkAt": "2026-12-22T01:34:13.724Z",
    "listed": 51,
    "inStock": 51
   },
   "bonafidecomicstore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:55.029Z",
+   "lastOkAt": "2026-12-22T01:34:14.254Z",
    "listed": 105,
    "inStock": 66
   },
   "bootownsgamesandhobb": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:57.032Z",
-   "listed": 288,
-   "inStock": 284
+   "lastOkAt": "2026-12-22T01:34:15.645Z",
+   "listed": 286,
+   "inStock": 282
   },
   "brickandboardgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:02.318Z",
-   "listed": 302,
-   "inStock": 236
+   "lastOkAt": "2026-12-22T01:34:21.230Z",
+   "listed": 308,
+   "inStock": 242
   },
   "brazosvalleyhobbyand": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:01.291Z",
-   "listed": 666,
-   "inStock": 627
+   "lastOkAt": "2026-12-22T01:34:19.232Z",
+   "listed": 663,
+   "inStock": 625
   },
   "bytheboardgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:09.175Z",
+   "lastOkAt": "2026-12-22T01:34:27.168Z",
    "listed": 809,
-   "inStock": 720
+   "inStock": 717
   },
   "capesandcrepes": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:12.082Z",
+   "lastOkAt": "2026-12-22T01:34:30.457Z",
    "listed": 305,
    "inStock": 188
   },
   "cardmerchantnelson": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:19.240Z",
+   "lastOkAt": "2026-12-22T01:34:37.270Z",
    "listed": 369,
    "inStock": 247
   },
   "cardboardmemories": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:25.512Z",
+   "lastOkAt": "2026-12-22T01:34:43.504Z",
    "listed": 98,
    "inStock": 79
   },
   "collectbinghamton": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:42.891Z",
+   "lastOkAt": "2026-12-22T01:34:59.544Z",
    "listed": 290,
    "inStock": 200
   },
   "coldfoilheroes": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:41.880Z",
+   "lastOkAt": "2026-12-22T01:34:58.736Z",
    "listed": 551,
    "inStock": 497
   },
   "collectorstore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:51.813Z",
+   "lastOkAt": "2026-12-22T01:35:07.992Z",
    "listed": 1100,
    "inStock": 569
   },
   "cosmicgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:15.841Z",
+   "lastOkAt": "2026-12-22T01:35:31.378Z",
    "listed": 1094,
-   "inStock": 750
+   "inStock": 748
   },
   "creatorpultgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:21.135Z",
+   "lastOkAt": "2026-12-22T01:35:36.725Z",
    "listed": 1224,
-   "inStock": 170
+   "inStock": 169
   },
   "criticalhitgaminglou": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:21.287Z",
+   "lastOkAt": "2026-12-22T01:35:37.382Z",
    "listed": 44,
    "inStock": 44
   },
   "crypticcabin": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:21.700Z",
+   "lastOkAt": "2026-12-22T01:35:37.446Z",
    "listed": 62,
    "inStock": 52
   },
   "curiousminds": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:22.130Z",
+   "lastOkAt": "2026-12-22T01:35:37.980Z",
    "listed": 291,
-   "inStock": 266
+   "inStock": 265
   },
   "dejouer": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:29.823Z",
+   "lastOkAt": "2026-12-22T01:35:45.122Z",
    "listed": 124,
    "inStock": 96
   },
   "diablosvault": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:33.597Z",
+   "lastOkAt": "2026-12-22T01:35:48.910Z",
    "listed": 554,
-   "inStock": 474
+   "inStock": 470
   },
   "diceanddestiny": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:37.307Z",
+   "lastOkAt": "2026-12-22T01:35:52.311Z",
    "listed": 573,
-   "inStock": 339
+   "inStock": 337
   },
   "dicehead": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:41.088Z",
+   "lastOkAt": "2026-12-22T01:35:56.144Z",
    "listed": 765,
    "inStock": 614
   },
   "digitalheroes": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:43.118Z",
+   "lastOkAt": "2026-12-22T01:35:58.133Z",
    "listed": 638,
    "inStock": 626
   },
   "diostreasures": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:43.639Z",
+   "lastOkAt": "2026-12-22T01:35:58.611Z",
    "listed": 185,
    "inStock": 185
   },
   "empiretradings": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:47.079Z",
+   "lastOkAt": "2026-12-22T01:36:01.961Z",
    "listed": 46,
    "inStock": 46
   },
   "envycardstore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:55.382Z",
-   "listed": 399,
-   "inStock": 284
+   "lastOkAt": "2026-12-22T01:36:10.190Z",
+   "listed": 401,
+   "inStock": 286
   },
   "epictradingcollectib": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:55.264Z",
+   "lastOkAt": "2026-12-22T01:36:10.074Z",
    "listed": 80,
    "inStock": 79
   },
   "expresstcg": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:04.823Z",
-   "listed": 546,
-   "inStock": 358
+   "lastOkAt": "2026-12-22T01:36:19.420Z",
+   "listed": 548,
+   "inStock": 361
   },
   "exorgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:13.699Z",
-   "listed": 3043,
-   "inStock": 1645
+   "lastOkAt": "2026-12-22T01:36:27.972Z",
+   "listed": 3041,
+   "inStock": 1660
   },
   "five6gaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:28.110Z",
-   "listed": 158,
-   "inStock": 158
+   "lastOkAt": "2026-12-22T01:36:42.514Z",
+   "listed": 157,
+   "inStock": 157
   },
   "fonefunshop": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:39.635Z",
-   "listed": 164,
-   "inStock": 150
+   "lastOkAt": "2026-12-22T01:36:54.441Z",
+   "listed": 160,
+   "inStock": 153
   },
   "shop2": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:41.003Z",
-   "listed": 121,
-   "inStock": 121
+   "lastOkAt": "2026-12-22T01:36:55.910Z",
+   "listed": 119,
+   "inStock": 119
   },
   "foxfablehaven": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:41.765Z",
+   "lastOkAt": "2026-12-22T01:36:56.715Z",
    "listed": 156,
    "inStock": 138
   },
   "frontlinegaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:47.199Z",
-   "listed": 821,
-   "inStock": 580
+   "lastOkAt": "2026-12-22T01:37:02.007Z",
+   "listed": 822,
+   "inStock": 574
   },
   "gambitgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:02.444Z",
+   "lastOkAt": "2026-12-22T01:37:16.726Z",
    "listed": 54,
    "inStock": 49
   },
   "gglayton": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:08.190Z",
+   "lastOkAt": "2026-12-22T01:37:21.654Z",
    "listed": 54,
    "inStock": 54
   },
   "gameguru": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:08.788Z",
-   "listed": 57,
-   "inStock": 27
+   "lastOkAt": "2026-12-22T01:37:22.078Z",
+   "listed": 56,
+   "inStock": 24
   },
   "gameonarizona": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:09.596Z",
+   "lastOkAt": "2026-12-22T01:37:22.826Z",
    "listed": 213,
    "inStock": 67
   },
   "gameroost": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:16.005Z",
-   "listed": 378,
-   "inStock": 374
+   "lastOkAt": "2026-12-22T01:37:28.971Z",
+   "listed": 377,
+   "inStock": 373
   },
   "itsgametime": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:18.620Z",
+   "lastOkAt": "2026-12-22T01:37:31.755Z",
    "listed": 89,
    "inStock": 78
   },
   "gamecraftgamestore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:19.651Z",
+   "lastOkAt": "2026-12-22T01:37:32.788Z",
    "listed": 204,
    "inStock": 204
   },
   "gamersgauntlet": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:26.607Z",
+   "lastOkAt": "2026-12-22T01:37:39.479Z",
    "listed": 68,
    "inStock": 51
   },
   "gclegion": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:38.540Z",
+   "lastOkAt": "2026-12-22T01:37:51.532Z",
    "listed": 446,
-   "inStock": 283
+   "inStock": 281
   },
   "gameskingstore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:38.899Z",
+   "lastOkAt": "2026-12-22T01:37:51.891Z",
    "listed": 44,
    "inStock": 10
   },
   "gamezilla": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:02.432Z",
+   "lastOkAt": "2026-12-22T01:38:13.996Z",
    "listed": 852,
-   "inStock": 705
+   "inStock": 703
   },
   "gaminggiant": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:03.623Z",
+   "lastOkAt": "2026-12-22T01:38:15.195Z",
    "listed": 306,
    "inStock": 284
   },
   "gamezenter": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:10.012Z",
-   "listed": 1775,
-   "inStock": 396
+   "lastOkAt": "2026-12-22T01:38:22.856Z",
+   "listed": 1755,
+   "inStock": 392
   },
   "gatorscardden": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:10.565Z",
+   "lastOkAt": "2026-12-22T01:38:23.408Z",
    "listed": 52,
    "inStock": 40
   },
   "bentonville": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:11.096Z",
+   "lastOkAt": "2026-12-22T01:38:23.866Z",
    "listed": 0,
    "inStock": 0
   },
   "fayetteville": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:11.684Z",
+   "lastOkAt": "2026-12-22T01:38:24.309Z",
    "listed": 0,
    "inStock": 0
   },
   "gigante": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:27.385Z",
+   "lastOkAt": "2026-12-22T01:38:38.117Z",
    "listed": 718,
    "inStock": 580
   },
   "gnomegames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:25.834Z",
+   "lastOkAt": "2026-12-22T01:38:37.783Z",
    "listed": 22,
    "inStock": 20
   },
   "goforgame": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:26.446Z",
+   "lastOkAt": "2026-12-22T01:38:38.247Z",
    "listed": 53,
    "inStock": 51
   },
   "store": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:25.239Z",
+   "lastOkAt": "2026-12-22T01:38:37.332Z",
    "listed": 1053,
-   "inStock": 552
+   "inStock": 548
   },
   "goldengategames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:28.028Z",
+   "lastOkAt": "2026-12-22T01:38:38.828Z",
    "listed": 63,
    "inStock": 52
   },
   "gongaii": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:31.524Z",
-   "listed": 604,
-   "inStock": 604
+   "lastOkAt": "2026-12-22T01:38:42.222Z",
+   "listed": 603,
+   "inStock": 603
   },
   "graygauntletgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:37.324Z",
+   "lastOkAt": "2026-12-22T01:38:48.746Z",
    "listed": 640,
    "inStock": 386
   },
   "greendoorcollectible": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:39.834Z",
+   "lastOkAt": "2026-12-22T01:38:50.422Z",
    "listed": 353,
    "inStock": 340
   },
   "hairyt": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:51.279Z",
+   "lastOkAt": "2026-12-22T01:39:01.855Z",
    "listed": 134,
    "inStock": 134
   },
   "gumnut": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:54.082Z",
-   "listed": 980,
-   "inStock": 712
+   "lastOkAt": "2026-12-22T01:39:04.083Z",
+   "listed": 978,
+   "inStock": 689
   },
   "heroesworld": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:37:59.978Z",
+   "lastOkAt": "2026-12-22T01:39:10.639Z",
    "listed": 1611,
-   "inStock": 440
+   "inStock": 439
   },
   "hobbishack": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:06.838Z",
-   "listed": 346,
-   "inStock": 307
+   "lastOkAt": "2026-12-22T01:39:16.757Z",
+   "listed": 355,
+   "inStock": 318
   },
   "hobbykitz": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:14.595Z",
+   "lastOkAt": "2026-12-22T01:39:24.692Z",
    "listed": 81,
    "inStock": 58
   },
   "holohaven": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:20.643Z",
+   "lastOkAt": "2026-12-22T01:39:30.513Z",
    "listed": 1355,
-   "inStock": 387
+   "inStock": 393
   },
   "huntsbookshop": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:31.097Z",
+   "lastOkAt": "2026-12-22T01:39:40.035Z",
    "listed": 550,
-   "inStock": 397
+   "inStock": 376
   },
   "hullpops": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:29.460Z",
-   "listed": 654,
-   "inStock": 648
+   "lastOkAt": "2026-12-22T01:39:38.610Z",
+   "listed": 653,
+   "inStock": 645
   },
   "impulsegames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:37.853Z",
+   "lastOkAt": "2026-12-22T01:39:46.253Z",
    "listed": 42,
    "inStock": 27
   },
   "inperspectiveart": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:38.827Z",
-   "listed": 133,
+   "lastOkAt": "2026-12-22T01:39:47.302Z",
+   "listed": 132,
    "inStock": 132
   },
   "ironhorsehobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:48.781Z",
+   "lastOkAt": "2026-12-22T01:39:57.400Z",
    "listed": 791,
    "inStock": 597
   },
   "irresistibleforce": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:50.422Z",
+   "lastOkAt": "2026-12-22T01:39:59.432Z",
    "listed": 426,
-   "inStock": 274
+   "inStock": 273
   },
   "jandjgamingfactory": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:50.894Z",
+   "lastOkAt": "2026-12-22T01:40:00.091Z",
    "listed": 351,
-   "inStock": 85
+   "inStock": 86
   },
   "j2games": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:51.089Z",
+   "lastOkAt": "2026-12-22T01:40:00.079Z",
    "listed": 126,
    "inStock": 18
   },
   "jacstores": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:55.119Z",
+   "lastOkAt": "2026-12-22T01:40:03.759Z",
    "listed": 851,
-   "inStock": 747
+   "inStock": 741
   },
   "jajascollectables": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:59.122Z",
+   "lastOkAt": "2026-12-22T01:40:08.392Z",
    "listed": 867,
    "inStock": 853
   },
   "jnstoys": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:01.891Z",
+   "lastOkAt": "2026-12-22T01:40:10.477Z",
    "listed": 81,
    "inStock": 70
   },
   "kingstablegames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:23.188Z",
+   "lastOkAt": "2026-12-22T01:40:32.100Z",
    "listed": 62,
    "inStock": 27
   },
   "krakendice": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:35.507Z",
+   "lastOkAt": "2026-12-22T01:40:44.014Z",
    "listed": 130,
-   "inStock": 84
+   "inStock": 87
   },
   "kryptonitekollectibl": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:36.240Z",
+   "lastOkAt": "2026-12-22T01:40:44.726Z",
    "listed": 199,
    "inStock": 199
   },
   "lthobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:38.886Z",
+   "lastOkAt": "2026-12-22T01:40:47.302Z",
    "listed": 461,
-   "inStock": 324
+   "inStock": 340
   },
   "leisuregames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:13.060Z",
+   "lastOkAt": "2026-12-22T01:41:19.754Z",
    "listed": 677,
-   "inStock": 637
+   "inStock": 636
   },
   "skafexpress": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:16.455Z",
-   "listed": 535,
-   "inStock": 529
+   "lastOkAt": "2026-12-22T01:41:23.072Z",
+   "listed": 533,
+   "inStock": 527
   },
   "livingrealms": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:28.165Z",
+   "lastOkAt": "2026-12-22T01:41:35.776Z",
    "listed": 146,
    "inStock": 113
   },
   "shopofmagic": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:44.125Z",
+   "lastOkAt": "2026-12-22T01:41:51.643Z",
    "listed": 3888,
-   "inStock": 1672
+   "inStock": 1669
   },
   "loadeddice": {
-   "ok": true,
+   "ok": false,
    "lastOkAt": "2026-12-20T22:40:42.533Z",
-   "listed": 2447,
-   "inStock": 1267
+   "listed": 0,
+   "inStock": 0,
+   "error": "page 1 of /collections/warhammer/products.json unreadable"
   },
   "lotuspetalgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:44.784Z",
+   "lastOkAt": "2026-12-22T01:41:40.023Z",
    "listed": 46,
    "inStock": 37
   },
   "mainephasehobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:40:57.657Z",
+   "lastOkAt": "2026-12-22T01:41:57.788Z",
    "listed": 85,
    "inStock": 85
   },
   "manaconfluence": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:00.208Z",
+   "lastOkAt": "2026-12-22T01:41:59.997Z",
    "listed": 332,
    "inStock": 219
   },
   "manathril": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:07.065Z",
+   "lastOkAt": "2026-12-22T01:42:06.417Z",
    "listed": 145,
-   "inStock": 133
+   "inStock": 132
   },
   "maziply": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:15.789Z",
+   "lastOkAt": "2026-12-22T01:42:14.706Z",
    "listed": 320,
    "inStock": 263
   },
   "mechagames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:17.844Z",
+   "lastOkAt": "2026-12-22T01:42:17.019Z",
    "listed": 502,
    "inStock": 296
   },
   "marionvillemodels": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:29.243Z",
-   "listed": 2564,
-   "inStock": 1326
+   "lastOkAt": "2026-12-22T01:42:28.569Z",
+   "listed": 2555,
+   "inStock": 1317
   },
   "millenniumgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:34.772Z",
-   "listed": 1373,
-   "inStock": 762
+   "lastOkAt": "2026-12-22T01:42:34.109Z",
+   "listed": 1376,
+   "inStock": 757
   },
   "motorcitygaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:42:16.525Z",
-   "listed": 190,
-   "inStock": 182
+   "lastOkAt": "2026-12-22T01:43:15.335Z",
+   "listed": 189,
+   "inStock": 181
   },
   "moxboardinghouse": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:42:20.663Z",
+   "lastOkAt": "2026-12-22T01:43:19.446Z",
    "listed": 791,
-   "inStock": 657
+   "inStock": 654
   },
   "moxvalleygames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:42:32.566Z",
-   "listed": 305,
-   "inStock": 298
+   "lastOkAt": "2026-12-22T01:43:30.225Z",
+   "listed": 299,
+   "inStock": 293
   },
   "mrmuffinstrains": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:08.803Z",
-   "listed": 2416,
-   "inStock": 2327
+   "lastOkAt": "2026-12-22T01:44:04.954Z",
+   "listed": 2414,
+   "inStock": 2326
   },
   "mythicos": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:18.622Z",
+   "lastOkAt": "2026-12-22T01:44:14.589Z",
    "listed": 631,
    "inStock": 263
   },
   "nerdvanacardsandgame": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:26.899Z",
+   "lastOkAt": "2026-12-22T01:44:24.102Z",
    "listed": 72,
    "inStock": 35
   },
   "nexuslgs": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:30.099Z",
+   "lastOkAt": "2026-12-22T01:44:28.783Z",
    "listed": 282,
    "inStock": 262
   },
   "nerdzoic": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:29.993Z",
+   "lastOkAt": "2026-12-22T01:44:26.988Z",
    "listed": 738,
    "inStock": 658
   },
   "nexustabletopgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:31.121Z",
+   "lastOkAt": "2026-12-22T01:44:28.153Z",
    "listed": 212,
    "inStock": 102
   },
   "northernwartable": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:30.752Z",
+   "lastOkAt": "2026-12-22T01:44:28.788Z",
    "listed": 52,
    "inStock": 37
   },
   "northumbriantinsoldi": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:38.269Z",
+   "lastOkAt": "2026-12-22T01:44:35.996Z",
    "listed": 1193,
-   "inStock": 644
+   "inStock": 643
   },
   "nutmeggames": {
-   "ok": true,
+   "ok": false,
    "lastOkAt": "2026-12-20T22:43:35.811Z",
-   "listed": 672,
-   "inStock": 483
+   "listed": 0,
+   "inStock": 0,
+   "error": "page 1 of /collections/warhammer/products.json unreadable"
   },
   "oeshop": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:38.742Z",
+   "lastOkAt": "2026-12-22T01:44:35.967Z",
    "listed": 199,
    "inStock": 54
   },
   "omegagames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:40.934Z",
+   "lastOkAt": "2026-12-22T01:44:38.753Z",
    "listed": 488,
    "inStock": 257
   },
   "onlinecoinsandcollec": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:43:42.184Z",
+   "lastOkAt": "2026-12-22T01:44:39.857Z",
    "listed": 300,
-   "inStock": 185
+   "inStock": 180
   },
   "phatcatzgaming": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:07.066Z",
-   "listed": 376,
-   "inStock": 376
+   "lastOkAt": "2026-12-22T01:45:03.348Z",
+   "listed": 373,
+   "inStock": 373
   },
   "playntradewpg": {
    "ok": false,
@@ -1998,109 +2000,109 @@
   },
   "planetcomicsdirect": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:24.206Z",
-   "listed": 1947,
-   "inStock": 1242
+   "lastOkAt": "2026-12-22T01:45:20.031Z",
+   "listed": 1948,
+   "inStock": 1235
   },
   "progressccg": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:32.461Z",
-   "listed": 484,
+   "lastOkAt": "2026-12-22T01:45:29.659Z",
+   "listed": 483,
    "inStock": 483
   },
   "portalsshop": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:33.526Z",
+   "lastOkAt": "2026-12-22T01:45:29.528Z",
    "listed": 1352,
    "inStock": 916
   },
   "prohobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:34.982Z",
+   "lastOkAt": "2026-12-22T01:45:32.122Z",
    "listed": 504,
    "inStock": 366
   },
   "pfcomics": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:38.892Z",
+   "lastOkAt": "2026-12-22T01:45:35.540Z",
    "listed": 687,
    "inStock": 687
   },
   "raincity": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:43.602Z",
-   "listed": 1040,
-   "inStock": 392
+   "lastOkAt": "2026-12-22T01:45:39.290Z",
+   "listed": 1042,
+   "inStock": 391
   },
   "reapergamestore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:43.578Z",
-   "listed": 617,
-   "inStock": 328
+   "lastOkAt": "2026-12-22T01:45:40.490Z",
+   "listed": 620,
+   "inStock": 334
   },
   "recessgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:51.048Z",
-   "listed": 1124,
-   "inStock": 975
+   "lastOkAt": "2026-12-22T01:45:47.171Z",
+   "listed": 1115,
+   "inStock": 967
   },
   "redraccoongames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:52.575Z",
+   "lastOkAt": "2026-12-22T01:45:48.582Z",
    "listed": 474,
-   "inStock": 465
+   "inStock": 464
   },
   "retrogamingofdenver": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:44:56.383Z",
+   "lastOkAt": "2026-12-22T01:45:52.811Z",
    "listed": 77,
    "inStock": 29
   },
   "retronorthgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:06.250Z",
+   "lastOkAt": "2026-12-22T01:46:02.419Z",
    "listed": 1335,
    "inStock": 653
   },
   "rollthedicecornwall": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:12.661Z",
+   "lastOkAt": "2026-12-22T01:46:08.000Z",
    "listed": 693,
    "inStock": 108
   },
   "sagaconcepts": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:22.517Z",
-   "listed": 971,
-   "inStock": 637
+   "lastOkAt": "2026-12-22T01:46:18.253Z",
+   "listed": 968,
+   "inStock": 627
   },
   "saltcitygames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:23.466Z",
+   "lastOkAt": "2026-12-22T01:46:18.779Z",
    "listed": 322,
    "inStock": 322
   },
   "shallweplaygames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:26.992Z",
+   "lastOkAt": "2026-12-22T01:46:21.992Z",
    "listed": 698,
-   "inStock": 421
+   "inStock": 418
   },
   "shufflenroll": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:28.794Z",
+   "lastOkAt": "2026-12-22T01:46:24.473Z",
    "listed": 506,
    "inStock": 240
   },
   "sidequestgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:30.026Z",
+   "lastOkAt": "2026-12-22T01:46:25.131Z",
    "listed": 357,
-   "inStock": 308
+   "inStock": 302
   },
   "sleevedupcollectible": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:30.750Z",
+   "lastOkAt": "2026-12-22T01:46:25.859Z",
    "listed": 326,
    "inStock": 302
   },
@@ -2113,322 +2115,322 @@
   },
   "spacecoast": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:31.374Z",
+   "lastOkAt": "2026-12-22T01:46:26.289Z",
    "listed": 0,
    "inStock": 0
   },
   "stateofcomics": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:33.472Z",
-   "listed": 221,
-   "inStock": 220
+   "lastOkAt": "2026-12-22T01:46:29.075Z",
+   "listed": 220,
+   "inStock": 219
   },
   "stevensongames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:34.436Z",
+   "lastOkAt": "2026-12-22T01:46:29.968Z",
    "listed": 217,
    "inStock": 192
   },
   "superanimestore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:37.977Z",
+   "lastOkAt": "2026-12-22T01:46:33.589Z",
    "listed": 696,
    "inStock": 389
   },
   "spraygunner": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:38.184Z",
+   "lastOkAt": "2026-12-22T01:46:32.759Z",
    "listed": 866,
    "inStock": 525
   },
   "swordsandspoons": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:39.220Z",
+   "lastOkAt": "2026-12-22T01:46:34.577Z",
    "listed": 131,
    "inStock": 62
   },
   "tcwarroom": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:52.127Z",
+   "lastOkAt": "2026-12-22T01:46:46.507Z",
    "listed": 1320,
    "inStock": 581
   },
   "cardcooptcg": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:52.524Z",
+   "lastOkAt": "2026-12-22T01:46:47.139Z",
    "listed": 89,
    "inStock": 89
   },
   "arcanumsanctorum": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:51.899Z",
+   "lastOkAt": "2026-12-22T01:46:46.635Z",
    "listed": 506,
    "inStock": 248
   },
   "dragonstrove": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:56.884Z",
+   "lastOkAt": "2026-12-22T01:46:51.055Z",
    "listed": 117,
    "inStock": 32
   },
   "thedragonsbeard": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:00.726Z",
+   "lastOkAt": "2026-12-22T01:46:54.999Z",
    "listed": 829,
-   "inStock": 431
+   "inStock": 428
   },
   "thegameroom": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:05.207Z",
+   "lastOkAt": "2026-12-22T01:46:58.957Z",
    "listed": 907,
    "inStock": 632
   },
   "thegamersden": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:12.142Z",
+   "lastOkAt": "2026-12-22T01:47:05.193Z",
    "listed": 1051,
-   "inStock": 887
+   "inStock": 884
   },
   "thegamerslodge": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:14.385Z",
+   "lastOkAt": "2026-12-22T01:47:07.502Z",
    "listed": 578,
    "inStock": 326
   },
   "theguardtower": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:22.698Z",
+   "lastOkAt": "2026-12-22T01:47:15.742Z",
    "listed": 1336,
-   "inStock": 795
+   "inStock": 790
   },
   "themightyhobby": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:31.847Z",
+   "lastOkAt": "2026-12-22T01:47:25.141Z",
    "listed": 87,
-   "inStock": 62
+   "inStock": 61
   },
   "theportalcomicsandga": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:35.479Z",
+   "lastOkAt": "2026-12-22T01:47:27.987Z",
    "listed": 852,
    "inStock": 403
   },
   "theswordandboardtoro": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:45.044Z",
+   "lastOkAt": "2026-12-22T01:47:38.372Z",
    "listed": 2270,
-   "inStock": 953
+   "inStock": 948
   },
   "tistaminis": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:45.162Z",
+   "lastOkAt": "2026-12-22T01:47:36.871Z",
    "listed": 96,
-   "inStock": 79
+   "inStock": 80
   },
   "totalescapegames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:46:57.984Z",
+   "lastOkAt": "2026-12-22T01:47:50.467Z",
    "listed": 869,
-   "inStock": 610
+   "inStock": 604
   },
   "toysoldiergames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:07.541Z",
+   "lastOkAt": "2026-12-22T01:47:58.708Z",
    "listed": 2662,
-   "inStock": 1568
+   "inStock": 1567
   },
   "unpluggedgamestore": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:20.438Z",
+   "lastOkAt": "2026-12-22T01:48:11.848Z",
    "listed": 375,
-   "inStock": 337
+   "inStock": 336
   },
   "undiscoveredrealm": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:21.052Z",
+   "lastOkAt": "2026-12-22T01:48:12.039Z",
    "listed": 791,
    "inStock": 175
   },
   "untappedmarket": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:21.369Z",
+   "lastOkAt": "2026-12-22T01:48:12.556Z",
    "listed": 100,
    "inStock": 74
   },
   "uppercrust": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:22.575Z",
+   "lastOkAt": "2026-12-22T01:48:13.592Z",
    "listed": 231,
    "inStock": 91
   },
   "upnorthgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:25.525Z",
+   "lastOkAt": "2026-12-22T01:48:16.427Z",
    "listed": 820,
    "inStock": 351
   },
   "upscalehobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:26.406Z",
+   "lastOkAt": "2026-12-22T01:48:17.242Z",
    "listed": 556,
    "inStock": 483
   },
   "wargamesusa": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:46.085Z",
+   "lastOkAt": "2026-12-22T01:48:36.927Z",
    "listed": 634,
-   "inStock": 440
+   "inStock": 429
   },
   "warsen": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:06.053Z",
+   "lastOkAt": "2026-12-22T01:48:55.640Z",
    "listed": 643,
    "inStock": 516
   },
   "waypointgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:06.520Z",
+   "lastOkAt": "2026-12-22T01:48:56.038Z",
    "listed": 54,
    "inStock": 54
   },
   "wolfdentcg": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:12.007Z",
-   "listed": 763,
-   "inStock": 673
+   "lastOkAt": "2026-12-22T01:49:01.605Z",
+   "listed": 785,
+   "inStock": 694
   },
   "wargameportal": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:06.484Z",
+   "lastOkAt": "2026-12-22T01:48:56.110Z",
    "listed": 2119,
-   "inStock": 1915
+   "inStock": 1917
   },
   "zeroedingames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:16.312Z",
+   "lastOkAt": "2026-12-22T01:49:05.452Z",
    "listed": 148,
    "inStock": 112
   },
   "zulusgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:18.569Z",
+   "lastOkAt": "2026-12-22T01:49:07.562Z",
    "listed": 396,
    "inStock": 39
   },
   "afistfulofdice": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:29:12.209Z",
-   "listed": 1414,
-   "inStock": 677
+   "lastOkAt": "2026-12-22T01:30:39.773Z",
+   "listed": 1418,
+   "inStock": 730
   },
   "battlereadygames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:32:26.302Z",
-   "listed": 1107,
-   "inStock": 975
+   "lastOkAt": "2026-12-22T01:33:45.564Z",
+   "listed": 1108,
+   "inStock": 974
   },
   "castlecomics": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:33:56.708Z",
-   "listed": 4220,
-   "inStock": 4048
+   "lastOkAt": "2026-12-22T01:35:14.288Z",
+   "listed": 4200,
+   "inStock": 4025
   },
   "doublestarhobby": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:34:52.974Z",
+   "lastOkAt": "2026-12-22T01:36:08.258Z",
    "listed": 1849,
-   "inStock": 1381
+   "inStock": 1379
   },
   "fenrisworkshop": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:35:37.586Z",
+   "lastOkAt": "2026-12-22T01:36:52.609Z",
    "listed": 3641,
-   "inStock": 2460
+   "inStock": 2449
   },
   "gamecorner": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:36:07.698Z",
+   "lastOkAt": "2026-12-22T01:37:21.275Z",
    "listed": 99,
    "inStock": 51
   },
   "hobbycity": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:08.499Z",
-   "listed": 289,
-   "inStock": 289
+   "lastOkAt": "2026-12-22T01:39:18.559Z",
+   "listed": 287,
+   "inStock": 287
   },
   "hobbytechtoys": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:27.970Z",
+   "lastOkAt": "2026-12-22T01:39:37.067Z",
    "listed": 2657,
-   "inStock": 1869
+   "inStock": 1845
   },
   "imperialhobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:38:37.406Z",
+   "lastOkAt": "2026-12-22T01:39:45.847Z",
    "listed": 817,
    "inStock": 750
   },
   "jrtoycanada": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:06.461Z",
-   "listed": 481,
-   "inStock": 369
+   "lastOkAt": "2026-12-22T01:40:16.491Z",
+   "listed": 465,
+   "inStock": 355
   },
   "kapitihobbies": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:22.629Z",
+   "lastOkAt": "2026-12-22T01:40:31.578Z",
    "listed": 3392,
    "inStock": 3274
   },
   "kingdomtitans": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:39:56.168Z",
+   "lastOkAt": "2026-12-22T01:41:04.959Z",
    "listed": 4011,
-   "inStock": 2417
+   "inStock": 2409
   },
   "mapleairbrush": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:10.126Z",
+   "lastOkAt": "2026-12-22T01:42:09.996Z",
    "listed": 266,
-   "inStock": 212
+   "inStock": 211
   },
   "mindgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:41:56.045Z",
+   "lastOkAt": "2026-12-22T01:42:56.107Z",
    "listed": 113,
    "inStock": 53
   },
   "tabletoprenaissance": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:45:48.735Z",
+   "lastOkAt": "2026-12-22T01:46:43.217Z",
    "listed": 974,
    "inStock": 750
   },
   "warandpeacegames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:43.984Z",
+   "lastOkAt": "2026-12-22T01:48:34.806Z",
    "listed": 443,
    "inStock": 416
   },
   "wargamershub": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:47:55.476Z",
+   "lastOkAt": "2026-12-22T01:48:45.843Z",
    "listed": 2471,
-   "inStock": 1317
+   "inStock": 1482
   },
   "wargamesemporium": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:00.350Z",
+   "lastOkAt": "2026-12-22T01:48:50.382Z",
    "listed": 1083,
-   "inStock": 411
+   "inStock": 409
   },
   "westcoastgames": {
    "ok": true,
-   "lastOkAt": "2026-12-20T22:48:07.425Z",
+   "lastOkAt": "2026-12-22T01:48:57.036Z",
    "listed": 41,
    "inStock": 41
   }
  },
- "products": 6647
+ "products": 6645
 }
