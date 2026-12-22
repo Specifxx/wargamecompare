@@ -1786,3 +1786,18 @@ price, the shop and the day; on the lists they were "Every combat patrols & spea
 
 The owner asked for one urgent release of everything merged on 22 December ("When all pending tasks are done do an urgent deploys of all
 these changes"), rather than waiting for the next scheduled build. This entry is that release; no code changes with it.
+
+## 2026-12-22: The home and sale pages open with a price
+
+- We counted which pages ChatGPT opens for its users on every site (Vercel's own request counts, 24 hours to 07:00 UTC). The home pages
+  lead, about 570 times in the day (40 here, 28 more of /us for its index), and ours named the games and counted the products, never a
+  price.
+- `/` and every country's home page (`homeAnswer`, `lib/list-answer.ts`): "Cheapest Warhammer 40,000: Armageddon in UK stores on 22 December
+  2026: £166.00 at The Gamers Lodge (RRP £185.00)." The kit people want most (`rankSummaries`) whose cheapest price a second shop stands
+  behind (`backedUp`: the next shop asks at most a fifth more). That day the US line would otherwise have said US$163 for a box every other
+  shop sold from US$213, and the UK one £40 for a kit sold from £66: true or not, no price to open a site with. `/` carries every country's
+  line, as it does every country's products, and CSS shows the visitor's.
+- Boxing Day, January sales and Lunar New Year pages name the two deals people want most in the same way, not the widest gaps. What the
+  day is moved under the list. They said "every" product 10% under RRP; they show the 100 biggest savings, and say so now.
+- The lines take the place of longer ones and stay off phones in the hero, as before. Titles, headings, descriptions and links are
+  unchanged (Google's freeze to 25 December). `tests/list-answer.test.ts`.
