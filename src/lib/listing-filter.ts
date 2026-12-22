@@ -14,6 +14,9 @@ const MERCH = /\bhoodie\b|\bt-?shirt\b|\bmug\b|\bposter\b|\bdesk\s*mat\b|\bplaym
 // Not a printed book or a boxed product: audiobooks, audio dramas, e-books and other digital editions (stores list them
 // beside the novel, at a different price; visitor feedback 2026-10-31).
 const DIGITAL = /\baudio\s?-?\s?(?:book|drama|cd|edition)s?\b|\baudiobooks?\b|\baudible\b|\bmp3\b|\(cd\)|\[cd\]|\be-?books?\b|\bkindle\b|\bepub\b|\bdigital (?:edition|download|copy|code)\b|\bdownload code\b/i;
+// Sprays, and some battleforces, that a shop hands over its counter and never posts: "(PICKUP ONLY)", "NO POST ITEM". The title only: a web
+// address keeps the words of an earlier title.
+const COUNTER_ONLY = /\b(?:pick[- ]?up|collection)(?: and purchase)? only\b|\bin[- ]?store(?: purchase)? only\b|\bno post item\b/i;
 const STORE_BUNDLE = /\bbundle\b|\bcombo\b|\bdeal\b|\boffer\b|\bmega pack\b|\bcollection of\b|\bx\s?\d+\s*(?:boxes|kits)\b|\b\d+\s*x\s*boxes\b/i;
 
 export interface RawListing {
@@ -37,6 +40,11 @@ export function isGamesWorkshop(l: RawListing): boolean {
   // name and whose titles are just the kit's name ("Goliath Gang").
   if (l.gwCollection) return true;
   return l.hasCode && SYSTEMS.some((s) => s.re.test(`${l.title} ${l.productType}`));
+}
+
+/** The shop sells this one over its counter only. The import keeps the row and writes it as sold out: no visitor can order it. */
+export function isCounterOnly(title: string): boolean {
+  return COUNTER_ONLY.test(title);
 }
 
 /** Why a listing is refused, or null when it is a comparable new product. */
