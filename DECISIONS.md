@@ -1731,6 +1731,12 @@ most-stocked in-stock box of each kind in that region (`lib/guide-photos.ts`, `c
 wins over "the share image is text only" for guides only; the site's own share image is unchanged. `tests/guide-photos.test.ts`.
 
 
+## 2026-12-22: Crawl audit: pages Google can read whole, and reach
+
+Bill: "I want fully optimised for crawling", and visitors first. From a crawl of the network's sites as phone and desktop Google.
+
+- **/is-this-a-good-price has a way in.** It was in the sitemap with no followed link; every region's deals page now links it.
+
 ## 2026-12-22: The phone buy bar waits until the price table has scrolled away (owner: "make it better")
 
 After "I want all the intrusive stuff removed", the owner took our recommendation for the buy bar stuck to the bottom of phone
