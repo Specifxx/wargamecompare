@@ -51,7 +51,7 @@ export function headerNavItems(region: Region, today = new Date().toISOString().
  * to go somewhere else is in it at every width, so nothing below it has to repeat it. From xl it spans the shell (the sidebar's
  * column and the page's). No cookie, header or session is read: one CDN copy per URL.
  *
- * - Below lg: the logo mark (the word from sm), the search box filling the row, the flag-only country button and the menu button
+ * - Below lg: the logo mark (the word from md: at 640px it left the search 35px), the search box filling the row, the flag-only country button and the menu button
  *   (components/MobileMenu.tsx: every game, product type, army and section, then the countries).
  * - lg and up: logo, the sections (NavLink marks the current one), eBay's labelled search link (xl, region pages), search, country.
  * - No region (the landing page, About, the legal pages, a 404): the same header, for the visitor's country (owner, 2026-10-28: the
@@ -65,9 +65,9 @@ export function Header({ region }: { region: Region | null }) {
   const groups = navGroups(built, liveHubs(region));
   return (
     <header className="sticky top-0 z-40 h-[var(--hdr)] border-b border-line bg-surface/90 backdrop-blur-md">
-      <div className="page flex h-full items-center gap-2 sm:gap-3 xl:max-w-shell 2xl:gap-4">
+      <div className="page flex h-full items-center gap-2 max-[379px]:gap-1 max-[379px]:px-2 sm:gap-3 xl:max-w-shell 2xl:gap-4">
         <Link href={home} className="flex h-11 shrink-0 items-center rounded-lg" aria-label={`WargameCompare${region ? ` ${REGIONS[region].name}` : ""} home`}>
-          <Logo wordmark="hidden sm:inline" />
+          <Logo wordmark="hidden md:inline" />
         </Link>
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {region ? <HeaderNavItems items={items} /> : <SoftHeaderNavItems items={items} />}

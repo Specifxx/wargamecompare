@@ -467,6 +467,13 @@ body {
     font-size: 16px;
   }
 }
+/* Below lg the header row is crowded: while the search is typed in, the other items step aside so the whole field is readable (as
+   DexCompare and TCG Prices). Until 23 Dec 2026 a phone's field kept 60px for the words: "space marines combat" read "ombat". */
+@media (max-width: 1023.98px) {
+  .page:has(.hdr-search input:focus) > :not(.hdr-search) {
+    display: none;
+  }
+}
 @media (min-width: 1024px) {
   .hdr-search form[role="search"] {
     min-height: 2.5rem;
@@ -1092,6 +1099,10 @@ html[data-adfree] [data-dock] {
 :is(header,main) :is(input[type=search],form[role=search] input[type=text]):focus-visible {
   outline: 2px solid var(--ce-highlight) !important;
   outline-offset: 2px !important;
+}
+/* The search box draws its ring round the whole pill (components/SearchBox.tsx), so the field inside it has none of its own. */
+form[role="search"].rounded-full input[type="search"]:focus-visible {
+  outline: none !important;
 }
 :is(.pc-link,.hc-card,.btn-primary):focus-visible {
   outline: 2px solid var(--ce-highlight);
