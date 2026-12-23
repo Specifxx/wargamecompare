@@ -27,8 +27,8 @@ export const OFFER_PHASE_LABEL: Record<OfferPhase, string> = {
   christmas: "Christmas",
   greenMonday: "Green Monday",
   lastOrders: "Last orders for Christmas",
-  boxingDay: "Boxing Day",
-  afterChristmas: "After Christmas",
+  boxingDay: "Boxing Day sales",
+  afterChristmas: "Boxing Week",
   newYear: "New Year",
   lunarNewYear: "Lunar New Year",
   valentines: "Valentine's Day",
@@ -44,7 +44,7 @@ export const OFFER_PHASE_SHORT: Record<OfferPhase, string> = {
   greenMonday: "Green Monday",
   lastOrders: "Last orders",
   boxingDay: "Boxing Day",
-  afterChristmas: "After Xmas",
+  afterChristmas: "Boxing Week",
   newYear: "New Year",
   lunarNewYear: "Lunar New Year",
   valentines: "Valentine's",
@@ -74,7 +74,9 @@ function nthWeekday(year: number, month: number, weekday: number, n: number): nu
  * - Black Friday (the day after US Thanksgiving, the fourth Thursday of November) through the weekend, then Cyber Monday;
  *   in a year TCGplayer runs its own sale, BF_MODE has the slot first and this is only the fallback.
  * - Christmas from 1 December; Green Monday (the second Monday of December); last orders from 14 December (standard US
- *   delivery gets slow after mid-December); Boxing Day on the 26th, after Christmas to the 31st; the new year 1 to 7 January.
+ *   delivery gets slow after mid-December); Boxing Day sales from the 24th to the 26th (owner, 2026-12-23: "leverage as much
+ *   Boxing Day promotions as possible"; Amazon AU and many AU/UK shops open their Boxing Day sale on Christmas Eve), Boxing
+ *   Week the 27th to the 31st; the new year (January sales) 1 to 7 January.
  * - Lunar New Year's day and the two after it (LUNAR_NEW_YEAR), Valentine's Day 9 to 14 February, Singles Day on 11 November.
  * - Everyday deals the rest of the year.
  * A sale whose dates its organiser announces each year (Prime Day, Click Frenzy, EOFY, a partner's own sale) is never
@@ -96,7 +98,7 @@ export function offerPhase(now: number): OfferPhase {
     return "everyday";
   }
   if (m === 12) {
-    if (d === 26) return "boxingDay";
+    if (d >= 24 && d <= 26) return "boxingDay";
     if (d > 26) return "afterChristmas";
     if (d === nthWeekday(y, 12, 1, 2)) return "greenMonday";
     if (d >= 14) return "lastOrders";
