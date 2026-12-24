@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wargame",
- "generatedAt": "2026-12-23T00:38:24.000Z",
+ "generatedAt": "2026-12-24T00:18:23.615Z",
  "links": {
   "UK": {
    "deals": "https://wargamecompare.com/uk/deals"
@@ -66,6 +66,20 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "UK",
+   "title": "Datasheet Cards: Drukhari",
+   "url": "https://wargamecompare.com/uk/p/datasheet-cards-drukhari",
+   "cents": 1089,
+   "currency": "GBP",
+   "store": "Zatu Games",
+   "image": "https://cdn.shopify.com/s/files/1/0663/4301/0534/files/DatasheetCardsDrukhariENG.jpg?v=1758947780&width=200",
+   "refCents": 2150,
+   "refLabel": "RRP",
+   "savingPct": 49
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "UK",
    "title": "Dawnbringers: Book Iii – The Long Hunt",
    "url": "https://wargamecompare.com/uk/p/dawnbringers-book-iii-the-long-hunt",
    "cents": 1369,
@@ -87,20 +101,6 @@
    "store": "Zatu Games",
    "image": "https://cdn.shopify.com/s/files/1/0663/4301/0534/files/AgeofDarknessDicesetopen.jpg?v=1754107185&width=200",
    "refCents": 2850,
-   "refLabel": "RRP",
-   "savingPct": 49
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "UK",
-   "title": "Codex: Thousand Sons",
-   "url": "https://wargamecompare.com/uk/p/codex-thousand-sons",
-   "cents": 2000,
-   "currency": "GBP",
-   "store": "Lvl Up Gaming",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/60030102033_EngTSCodex01.jpg?v=1747501363&width=200",
-   "refCents": 3950,
    "refLabel": "RRP",
    "savingPct": 49
   },
@@ -360,20 +360,6 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "US",
-   "title": "Blood Bowl: Chaos Dwarf Cards",
-   "url": "https://wargamecompare.com/us/p/blood-bowl-chaos-dwarf-cards",
-   "cents": 1759,
-   "currency": "USD",
-   "store": "Wargame Portal",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/2024_09_60050911001_BBChaosDwarfTeamCards04.jpg?v=1727535321&width=200",
-   "refCents": 3500,
-   "refLabel": "RRP",
-   "savingPct": 50
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "US",
    "title": "Orruk Warclans: Marshcrawla Sloggoth",
    "url": "https://wargamecompare.com/us/p/orruk-warclans-marshcrawla-sloggoth",
    "cents": 3000,
@@ -437,6 +423,20 @@
    "store": "The Guardtower",
    "image": "https://cdn.shopify.com/s/files/1/0663/4301/0534/files/https___trade.games-workshop.com_assets_2021_10_60040199144_ENGOctariusRisingTideBookLead.jpg?v=1728552046&width=200",
    "refCents": 5248,
+   "refLabel": "median store price",
+   "savingPct": 48
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
+   "title": "Codex: Aeldari",
+   "url": "https://wargamecompare.com/us/p/codex-aeldari",
+   "cents": 2995,
+   "currency": "USD",
+   "store": "Lazarus Games",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/2025_01_60030104013_AeldariHBStdEdCodex1.jpg?v=1737821487&width=200",
+   "refCents": 5799,
    "refLabel": "median store price",
    "savingPct": 48
   }
