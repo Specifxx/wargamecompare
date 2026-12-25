@@ -12,8 +12,8 @@ export const PLAN_SITE = {
   plansHref: "/premium",
   toolHref: (id: string, _region?: string) => `/premium/${id}`,
   dataUrl: (market: string) => `/api/gold/${market}`,
-  /** Product pages live under their market (/us/p/<id>). */
-  itemHref: (href: string, region?: string) => `/${(region ?? "us").toLowerCase()}${href}`,
+  /** Product pages live under their market (/us/p/<id>); the watch list is one page for every market. */
+  itemHref: (href: string, region?: string) => (href === "/watches" ? href : `/${(region ?? "us").toLowerCase()}${href}`),
   kinds: ["sealed"] as const,
   silver: [
     { name: "Price Alerts", line: "200 products watched, an email when one drops", icon: "bell", href: "/watches" },

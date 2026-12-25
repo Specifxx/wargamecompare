@@ -10,6 +10,13 @@ import type { GoldOffer as Offer } from "../src/lib/gold-source";
 
 const read = (p: string) => readFileSync(p, "utf8");
 
+test("the watch list has one address for every market; product pages have one each", () => {
+  // Live 25 Dec: the Premium menu's three watch links went to /us/watches, a 404.
+  assert.equal(PLAN_SITE.itemHref("/watches", "US"), "/watches");
+  assert.equal(PLAN_SITE.itemHref("/p/1", "UK"), "/uk/p/1");
+  for (const f of PLAN_SITE.silver) assert.equal(f.href, "/watches");
+});
+
 test("the page shows what the shared service bills", () => {
   assert.deepEqual([SILVER_NOW, SILVER_NEXT, GOLD_PRICE, DIAMOND_PRICE].map((p) => [usd(p.month), usd(p.year)]), [["$4.99", "$39.99"], ["$5.99", "$49.99"], ["$9.99", "$79.99"], ["$79.99", "$799.99"]]);
   for (const p of [SILVER_NOW, SILVER_NEXT, GOLD_PRICE, DIAMOND_PRICE]) assert.ok(Math.abs(perMonth(p) * 12 - p.year) < 0.13, "a yearly price never reads cheaper than it is");
