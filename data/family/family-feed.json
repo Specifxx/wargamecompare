@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wargame",
- "generatedAt": "2026-12-24T00:18:23.615Z",
+ "generatedAt": "2026-12-25T00:03:28.818Z",
  "links": {
   "UK": {
    "deals": "https://wargamecompare.com/uk/deals"
@@ -220,6 +220,20 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "NZ",
+   "title": "Dry: Hexos Palesun",
+   "url": "https://wargamecompare.com/nz/p/dry-hexos-palesun",
+   "cents": 348,
+   "currency": "NZD",
+   "store": "Hobby City",
+   "image": "https://cdn.shopify.com/s/files/1/0635/4812/9501/products/585.png?v=1723821039&width=200",
+   "refCents": 562,
+   "refLabel": "median store price",
+   "savingPct": 38
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "NZ",
    "title": "Codex: Emperor's Children",
    "url": "https://wargamecompare.com/nz/p/codex-emperors-children",
    "cents": 7299,
@@ -248,29 +262,15 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "NZ",
-   "title": "Getting Started With Age Of Sigmar",
-   "url": "https://wargamecompare.com/nz/p/getting-started-with-age-of-sigmar",
-   "cents": 2499,
+   "title": "Citadel Large Scenery Brush",
+   "url": "https://wargamecompare.com/nz/p/citadel-large-scenery-brush",
+   "cents": 1952,
    "currency": "NZD",
-   "store": "PlayX",
-   "image": "https://cdn.shopify.com/s/files/1/0922/0905/3975/files/81H1lTV7sSL._AC_SY300_SX300_QL70_FMwebp.webp?v=1775796034&width=200",
-   "refCents": 3500,
+   "store": "Hobby City",
+   "image": "https://cdn.shopify.com/s/files/1/0635/4812/9501/products/1977.jpg?v=1723818441&width=200",
+   "refCents": 2750,
    "refLabel": "RRP",
    "savingPct": 29
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "NZ",
-   "title": "Necrons: Immortals",
-   "url": "https://wargamecompare.com/nz/p/necrons-immortals",
-   "cents": 6200,
-   "currency": "NZD",
-   "store": "Game Corner",
-   "image": "https://cdn.shopify.com/s/files/1/0740/1619/4849/files/C96A6E0F-F771-4CC1-9C70-23EE50BAC1EC.png?v=1735416423&width=200",
-   "refCents": 8600,
-   "refLabel": "RRP",
-   "savingPct": 28
   },
   {
    "kind": "deal",
@@ -360,6 +360,20 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "US",
+   "title": "Blood Bowl: Chaos Dwarf Cards",
+   "url": "https://wargamecompare.com/us/p/blood-bowl-chaos-dwarf-cards",
+   "cents": 1759,
+   "currency": "USD",
+   "store": "Wargame Portal",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/2024_09_60050911001_BBChaosDwarfTeamCards04.jpg?v=1727535321&width=200",
+   "refCents": 3500,
+   "refLabel": "RRP",
+   "savingPct": 50
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "US",
    "title": "Orruk Warclans: Marshcrawla Sloggoth",
    "url": "https://wargamecompare.com/us/p/orruk-warclans-marshcrawla-sloggoth",
    "cents": 3000,
@@ -423,20 +437,6 @@
    "store": "The Guardtower",
    "image": "https://cdn.shopify.com/s/files/1/0663/4301/0534/files/https___trade.games-workshop.com_assets_2021_10_60040199144_ENGOctariusRisingTideBookLead.jpg?v=1728552046&width=200",
    "refCents": 5248,
-   "refLabel": "median store price",
-   "savingPct": 48
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "US",
-   "title": "Codex: Aeldari",
-   "url": "https://wargamecompare.com/us/p/codex-aeldari",
-   "cents": 2995,
-   "currency": "USD",
-   "store": "Lazarus Games",
-   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/2025_01_60030104013_AeldariHBStdEdCodex1.jpg?v=1737821487&width=200",
-   "refCents": 5799,
    "refLabel": "median store price",
    "savingPct": 48
   }
