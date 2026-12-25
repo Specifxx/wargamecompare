@@ -1946,3 +1946,17 @@ same tiles as a price list (`html[data-wall]`, `WallView.tsx`, remembered as `wg
 is touched, and only then reads `/api/index/<region>` (the search page's file, held by the CDN). The deals, release and pre-order rows
 are the same tiles, with every fact and tagged shop button they had. Titles, h1, first lines, JSON-LD, URLs and links are unchanged. The
 look is the `wall:start … wall:end` block of `globals.css`; motion moves things and never hides them, and is off for reduced motion.
+
+## 2026-12-25: /premium is a member's dashboard (owner)
+
+Owner: "for users who are already premium ... Can we design the premium dashboard a bit better? And like when they click premium, they
+immediately enter the dashboard, and then within the dashboard, they have the option to like change the plan as well."
+
+- **A member's /premium is their home** (`components/plans/MemberHome.tsx`, the same file on every site): their plan and its next date, four
+  counts and a board from today's Gold file, their own watches, and every tool their plan opens. A visitor and a free member still see the plans.
+- **Premium goes straight there.** In the header the word is a link for a member (hovering still opens the list of tools); the phone menu
+  opens with "Premium dashboard".
+- **"Change plan" opens the plans in place.** Up to Gold, over to yearly, down from Gold to Silver, and keeping a plan that is set to end all
+  happen on the subscription the member already has, behind a second press that says what happens to the money. Never a second checkout.
+  RiftCompare's `/api/sister-premium/plan` does the step and says which steps are open; a step it does not offer is not shown.
+- A Silver member sees the free top rows of the Gold tools, labelled so. Only shops' own prices and shop counts, as in the tools.
