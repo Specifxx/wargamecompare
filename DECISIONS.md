@@ -1895,3 +1895,18 @@ A phone's search kept 60px for the words typed into it: "space marines combat" r
 - **The site's name beside the logo shows from 768px**; under that the search has its room. Under 380px the row's gaps are halved.
 - A new item in the header is measured at 344, 360, 640, 768 and 900px, with and without the shortlist: nothing may lie over its neighbour or
   pass the right edge. Pinned by `tests/header-search.test.ts`.
+
+## 2026-12-25: Bronze, Silver, Gold and Diamond, and a Premium drop-down (owner)
+
+Bill, 25 Dec 2026: "It should be bronze. Bronze is free tier. Bronze, silver, gold, and then diamond ... diamond is the LGS functionality, and it
+should be quite a lot more expensive", "silver should start at our lowest price currently", "a drop-down menu of premium ... for all of our websites".
+
+- **Plans.** Silver is what Premium was (US$4.99 a month or 39.99 a year, 5.99 / 49.99 for new subscribers from 1 January 2027); Gold US$9.99 / 79.99;
+  Diamond, for stores, US$79.99 / 799.99. The shared account bills them; a member keeps what they pay for. Passes give Silver.
+- **/premium** is the shared plan page (`components/plans/`, the same files on every site; `lib/plan-config.ts` is this site's own words).
+- **Eleven tools** at `/premium/<tool>` (noindex): nine for Gold, two for Diamond. Everyone sees the first five rows.
+- **Data: independent stores' own prices only.** eBay's and Amazon's terms do not allow a paid tool built on their data, so their rows never reach
+  these files (`tests/gold.test.ts`). `scripts/gold.ts` folds each price update into `data/gold/store-history.json` and writes
+  `data/gold/gold-<MARKET>.json`; `lib/gold-source.ts` is where this site's products and stores come from. Seeded from data/history.json (prices from 28 October) and the offers files in git (store counts from 2 December).
+  The ops check "Premium tool files" is red when they are over four days old.
+- **The header and the phone menu** carry the Premium drop-down with every tool. The cheapest price and every price row stay free.

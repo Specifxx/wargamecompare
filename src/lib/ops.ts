@@ -63,6 +63,14 @@ export function checkCodes(now: Date): Check {
     : { name: "Store partner codes", status: "ok", detail: "No code needs a re-check this week." };
 }
 
+/** The Gold and Diamond tools' files (lib/gold-file.ts, 2026-12-25): people pay for them, so files that stopped being written are red. */
+export function checkGold(us: { through: string; rows: unknown[] } | null, now: Date): Check {
+  const name = "Premium tool files";
+  if (!us) return { name, status: "fail", detail: "No US file: the Premium tool files step of refresh-prices.yml is failing." };
+  const days = (now.getTime() - Date.parse(us.through)) / DAY / 3_600_000;
+  return { name, status: days > 4 ? "fail" : days > 2.5 ? "warn" : "ok", detail: `${us.rows.length} US rows, ${us.through}.` };
+}
+
 /** The Compare Empire family feed (DECISIONS.md "Sites that grow each other"), written by the daily data job. Never a fail:
  *  the sister sites only show less. Missing before the first run after it shipped. */
 export function checkFamilyFeed(generatedAt: string | null, now: Date): Check {

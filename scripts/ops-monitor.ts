@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { readAsinStatus } from "@/lib/amazon-asins";
 import { AMAZON_STORES } from "@/lib/amazon-creators";
-import { checkAmazon, checkCodes, checkEbay, checkFamilyFeed, checkImport, checkLive, type Check } from "@/lib/ops";
+import { checkAmazon, checkCodes, checkEbay, checkFamilyFeed, checkGold, checkImport, checkLive, type Check } from "@/lib/ops";
 import { SITE_URL } from "@/lib/site";
 import { STORES } from "@/lib/stores";
 import type { EbayFile, Meta } from "@/lib/types";
@@ -36,6 +36,7 @@ async function main() {
   } else checks.push(checkLive(null, null));
   checks.push(checkAmazon(Object.fromEntries(AMAZON_STORES.map((s) => [s, readAsinStatus(s)])), now));
   checks.push(checkCodes(now));
+  checks.push(checkGold(read<{ through: string; rows: unknown[] }>("gold/gold-US.json"), now));
   checks.push(checkFamilyFeed(read<{ generatedAt?: string }>("family/family-feed.json")?.generatedAt ?? null, now));
 
   const icon = { ok: "✅", warn: "⚠️", fail: "❌", unknown: "❔" };

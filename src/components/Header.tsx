@@ -14,6 +14,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { SearchBox } from "./SearchBox";
 import { CartHeaderLink } from "@/components/cart/CartHeaderLink";
 import { AccountHeaderLink } from "@/components/premium/AccountHeaderLink";
+import { PremiumMenu } from "@/components/plans/PremiumMenu";
 
 /**
  * The desktop nav (lg and up), in order: Games, Armies and Products (each a dropdown of real links, lib/nav.ts: the way a Games
@@ -80,15 +81,17 @@ export function Header({ region }: { region: Region | null }) {
           }
         </nav>
         {/* The box widens while it has focus (DexCompare mobile review, BUG-03, 2026-12-02), so the typed text stays visible. */}
-        <div className="hdr-search min-w-0 flex-1 transition-all xl:ml-auto xl:w-40 xl:flex-none xl:focus-within:w-80 2xl:w-64 2xl:focus-within:w-96">{region ? <SearchBox region={region} size="sm" /> : <SoftSearchBox />}</div>
+        <div className="hdr-search min-w-0 flex-1 transition-all xl:ml-auto xl:w-32 min-[1340px]:w-40 xl:flex-none xl:focus-within:w-80 2xl:w-64 2xl:focus-within:w-96">{region ? <SearchBox region={region} size="sm" /> : <SoftSearchBox />}</div>
         {/* Below sm the theme switch moves into the menu (MenuAccount), giving its place to Sign in. */}
         <ThemeToggle className="hidden sm:inline-flex" />
+        {/* Premium (owner, 2026-12-25: a drop-down with every feature, on every site), from xl. Below it the same list is in the menu. */}
+        <PremiumMenu className="hidden xl:block" region={region ?? undefined} />
         {region ? <RegionSwitcher region={region} compact /> : <SoftRegionSwitcher />}
         {/* The cart list (components/cart, owner 2026-11-06): every width, with its count. */}
         <CartHeaderLink />
         {/* "Sign in" at every width (owner, 2026-11-19: very visible for new visitors). The row was full, so the sections row starts at
-            xl (the menu button keeps them below it), the word mark and the eBay link above wait for 2xl, and Premium is on /account, in
-            the menu and in the footer. */}
+            xl (the menu button keeps them below it), the word mark and the eBay link above wait for 2xl, and below xl Premium is
+            on /account, in the menu and in the footer. */}
         <AccountHeaderLink />
         <MobileMenu region={region} groups={groups} built={built} className="xl:hidden" />
       </div>

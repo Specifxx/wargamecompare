@@ -1,6 +1,7 @@
 "use client";
 
 import { MenuAccount } from "@/components/premium/MenuAccount";
+import { PremiumMenuList } from "@/components/plans/PremiumMenu";
 import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -109,6 +110,7 @@ export function MenuSheet({ region, groups, pathname, onClose: close, soft = fal
       <MenuAccount onNavigate={close} />
 
       <nav aria-label="Sections" className="mt-1">
+        <PremiumMenuList onNavigate={close} />
         {groups.map((g) => (
           <section key={g.title} className="border-b border-line py-3">
             <h2 className="eyebrow mb-1.5 px-2">{g.title}</h2>
