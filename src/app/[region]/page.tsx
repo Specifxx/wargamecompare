@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { ChristmasBanner } from "@/components/ChristmasBanner";
 import { Flag } from "@/components/Flag";
-import { CategoryTiles, HeroCards } from "@/components/HomeVisuals";
-import { Icon } from "@/components/Icon";
+import { CategoryTiles } from "@/components/HomeVisuals";
+import { Hero, HeroHand, WaysIn } from "@/components/home/Hero";
+import { HomePeek } from "@/components/plans/HomePeek";
 import { ProductGrid } from "@/components/ProductCard";
 import { RegionChips } from "@/components/RegionChips";
 import { SearchBox } from "@/components/SearchBox";
@@ -43,7 +44,7 @@ export default function RegionHome({ params }: { params: { region: string } }) {
   const floor = homeFloor(all);
   // Most likely to earn first (owner, 2026-11-18; lib/home-rank.ts): demand × value, the saving order breaking ties.
   const dealt = rankSummaries(dearer(deals(all, mediansFor(r.region)).map((d) => d.s), floor));
-  const hero = heroPicks(dearer(all, floor), dealt, 2);
+  const hero = heroPicks(dearer(all, floor), dealt, 5);
   const inHero = new Set(hero.map((s) => s.product.id));
   const top = dealt.filter((s) => !inHero.has(s.product.id)).slice(0, 12);
   const tiles = categoryTiles(all, r.region);
@@ -65,72 +66,49 @@ export default function RegionHome({ params }: { params: { region: string } }) {
   fresh.sort((a, b) => freshOrder.indexOf(a.product.id) - freshOrder.indexOf(b.product.id));
 
   return (
-    <div>
-      {/* The engine's hero band (Dex and MTG Compare): the words and the search on the left, two featured products on the right (owner, 2026-11-08). The
-          H1, the lead and every link are the same as before the port; only the composition changed. */}
-      <section className="hero-band relative overflow-hidden border-b border-line">
-        <div className="page relative grid gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(340px,480px)] lg:gap-10 lg:items-center">
-          <div className="hero-copy min-w-0">
-            <div className="eyebrow">
-              <Flag code={r.region} /> {r.name} · prices in {r.currency}
-            </div>
-            <h1 className="mt-3 max-w-3xl font-display text-[28px] font-bold leading-[1.1] tracking-tight sm:text-5xl">
-              Warhammer prices in <span className="text-brand">{r.inName}</span>, compared across {stores.length} independent stores
-            </h1>
-            <p data-answer="" className="mt-3 hidden max-w-2xl text-base leading-7 text-muted sm:block sm:text-lg">
-              {answer ?? `${all.length.toLocaleString("en")} products tracked, ${inStock.toLocaleString("en")} in stock somewhere today.`} {SITE_NAME} shows each store&rsquo;s
-              own price, in {r.currency}. {r.taxNote}
-            </p>
-            <div className="mt-6 max-w-2xl">
-              <SearchBox region={r.region} size="lg" />
-            </div>
-            <RegionChips region={r.region} className="hero-jump mt-4" />
-            <nav aria-label="Jump to" className="hero-jump mt-4 flex gap-2">
-              <Link href={`/${r.region}/compare-warhammer-prices`} prefetch={false} className="chip min-h-10 font-semibold">
-                <Icon name="tag" size={16} /> Compare Warhammer prices
-              </Link>
-              <Link href={`/${r.region}/deals`} prefetch={false} className="chip min-h-10 font-semibold">
-                <Icon name="tag" size={16} /> Deals
-              </Link>
-              <Link href={`/${r.region}/pre-orders`} prefetch={false} className="chip min-h-10 font-semibold">
-                <Icon name="calendar" size={16} /> This Saturday&rsquo;s pre-orders
-              </Link>
-              <Link href={`/${r.region}/type/combat-patrols`} prefetch={false} className="chip min-h-10">
-                Combat Patrols
-              </Link>
-              <Link href={`/${r.region}/type/starter-sets`} prefetch={false} className="chip min-h-10">
-                Starter sets
-              </Link>
-              <Link href={`/${r.region}/type/paints`} prefetch={false} className="chip min-h-10">
-                Paints
-              </Link>
-              <Link href={`/${r.region}/stores`} prefetch={false} className="chip min-h-10">
-                Stores
-              </Link>
-            </nav>
-            <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-open motion-safe:animate-pulse" aria-hidden="true" />
-              <span>
-                <b className="tabular font-semibold text-ink">{stores.length.toLocaleString("en")}</b> stores
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                <b className="tabular font-semibold text-ink">{inStock.toLocaleString("en")}</b> in stock
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>checked daily</span>
-            </p>
-          </div>
-          {hero.length > 0 && (
-            <aside aria-labelledby="top-savings">
-              <p id="top-savings" className="hero-copy eyebrow mb-3">
-                Top savings today
-              </p>
-              <HeroCards items={hero} region={r.region} />
-            </aside>
-          )}
+    <div className="home-flow">
+      {/* One full screen (owner, 2026-12-25; components/home/Hero.tsx). The H1, the answer and every link are the ones the page always had. */}
+      <Hero
+        hand={<HeroHand items={hero} region={r.region} />}
+        ways={
+          <WaysIn
+            label="Jump to"
+            links={[
+              { href: `/${r.region}/compare-warhammer-prices`, label: "Compare Warhammer prices", icon: "search" },
+              { href: `/${r.region}/deals`, label: "Deals", icon: "tag" },
+              { href: `/${r.region}/pre-orders`, label: "This Saturday\u2019s pre-orders", icon: "calendar" },
+              { href: `/${r.region}/type/combat-patrols`, label: "Combat Patrols", icon: "box" },
+              { href: `/${r.region}/type/starter-sets`, label: "Starter sets", icon: "star" },
+              { href: `/${r.region}/type/paints`, label: "Paints", icon: "brush" },
+            ]}
+          />
+        }
+      >
+        <div className="hero-pill">
+          <Flag code={r.region} /> {r.name} · prices in {r.currency}
         </div>
-      </section>
+        <h1 className="hero-h1 hero-h1-long">
+          Warhammer prices in <span className="show-ink">{r.inName}</span>, compared across {stores.length} independent stores
+        </h1>
+        <p data-answer="" className="hero-sub hidden sm:block">
+          {answer ?? `${all.length.toLocaleString("en")} products tracked, ${inStock.toLocaleString("en")} in stock somewhere today.`} {SITE_NAME} shows each store&rsquo;s own
+          price, in {r.currency}. {r.taxNote}
+        </p>
+        <div className="hero-search">
+          <SearchBox region={r.region} size="lg" />
+        </div>
+        <RegionChips region={r.region} className="hero-markets max-sm:hidden" />
+        <p className="hero-meta">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-open motion-safe:animate-pulse" aria-hidden="true" />
+          <Link href={`/${r.region}/stores`} prefetch={false} className="hover:underline">
+            <b className="tabular font-semibold text-ink">{stores.length.toLocaleString("en")}</b> stores
+          </Link>
+          <span>
+            <b className="tabular font-semibold text-ink">{inStock.toLocaleString("en")}</b> in stock
+          </span>
+          <span>checked daily</span>
+        </p>
+      </Hero>
 
       <div className="page">
         {/* Christmas only (1 November to Boxing Day; hidden by CSS otherwise). */}
@@ -146,6 +124,11 @@ export default function RegionHome({ params }: { params: { region: string } }) {
             <ProductGrid items={top} region={r.region} eager={4} />
           </Section>
         )}
+
+        {/* The look inside Premium (owner, 2026-12-25), after the first products. */}
+        <div className="mt-14">
+          <HomePeek />
+        </div>
 
         {fresh.length > 0 && (
           <Section title={rel.preorders.length ? "New releases and pre-orders" : "Just arrived"} kicker="What the stores have just listed, cheapest first" href={`/${r.region}/new-releases`} linkLabel="All new releases">

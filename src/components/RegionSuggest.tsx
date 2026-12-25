@@ -2,21 +2,22 @@
 
 import Link from "@/components/Link";
 import { useEffect } from "react";
-import { Icon } from "./Icon";
+import { WaysIn } from "./home/Hero";
+import { Icon, type IconName } from "./Icon";
 import { useSoftRegion } from "./SoftRegion";
 import { RegionChips } from "./RegionChips";
 
-const SHORTCUTS: [string, string][] = [
-  ["/deals", "Today's deals"],
-  ["/type/combat-patrols", "Combat Patrols"],
-  ["/game/kill-team", "Kill Team"],
-  ["/type/paints", "Paints"],
-  ["/game/age-of-sigmar", "Age of Sigmar"],
-  ["/type/books", "Codexes"],
+const SHORTCUTS: { path: string; label: string; icon: IconName }[] = [
+  { path: "/deals", label: "Today's deals", icon: "tag" },
+  { path: "/type/combat-patrols", label: "Combat Patrols", icon: "box" },
+  { path: "/game/kill-team", label: "Kill Team", icon: "star" },
+  { path: "/type/paints", label: "Paints", icon: "brush" },
+  { path: "/game/age-of-sigmar", label: "Age of Sigmar", icon: "shield" },
+  { path: "/type/books", label: "Codexes", icon: "book" },
 ];
 
 /**
- * The landing hero's search, country row and shortcuts, in the visitor's country (owner, 2026-10-28: no "Continue to <region>"
+ * The landing hero's search and country row, and its shortcuts (RegionWays), in the visitor's country (owner, 2026-10-28: no "Continue to <region>"
  * step before any navigation; the most-used pages straight from the first screen). The country comes from the browser (SoftRegion);
  * nothing redirects. The search is a plain GET form, so it works without script; the links move to the picked country in place.
  */
@@ -26,13 +27,13 @@ export function RegionSuggest() {
     document.getElementById("landing-search")?.setAttribute("action", `/${region}/search`);
   }, [region]);
   return (
-    <div className="mt-6">
+    <div className="hero-search">
       <form
         id="landing-search"
         action={`/${region}/search`}
         method="get"
         role="search"
-        className="flex max-w-xl items-center gap-2 rounded-full border border-line bg-surface p-1.5 pl-4 shadow-card focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/15"
+        className="flex items-center gap-2 rounded-full border border-line bg-surface p-1.5 pl-4 shadow-card focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/15"
       >
         <Icon name="search" size={18} className="text-faint" />
         <label htmlFor="landing-q" className="sr-only">
@@ -43,16 +44,13 @@ export function RegionSuggest() {
           Search
         </button>
       </form>
-      <RegionChips className="hero-jump mt-5" />
-      <ul className="hero-jump mt-4 flex gap-2" aria-label="Popular pages">
-        {SHORTCUTS.map(([path, label], i) => (
-          <li key={path}>
-            <Link href={`/${region}${path}`} className={i === 0 ? "btn-primary min-h-11 px-4" : "chip min-h-11"}>
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <RegionChips className="hero-markets max-sm:hidden" />
     </div>
   );
+}
+
+/** The landing hero's ways in, in the visitor's country. */
+export function RegionWays() {
+  const region = useSoftRegion();
+  return <WaysIn label="Popular pages" links={SHORTCUTS.map(({ path, ...l }) => ({ ...l, href: `/${region}${path}` }))} />;
 }
