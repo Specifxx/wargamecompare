@@ -3,8 +3,13 @@ import { meta, type Summary } from "@/lib/data";
 import { productIndexable, detailIndexed } from "@/lib/index-tiers";
 import { listAnswer, mostStocked, stockedKits } from "@/lib/list-answer";
 import { formatPrice, type RegionInfo } from "@/lib/regions";
+import { FACTIONS, SYSTEMS, TYPES } from "@/lib/catalog";
+import { ebaySearchUrl } from "@/lib/affiliate";
+import { fanOf } from "@/lib/list-fan";
+import { ListLinks, type ListLink } from "./list/ListLinks";
 import { PageHead } from "./PageHead";
 import { ProductGrid } from "./ProductCard";
+import { Search } from "./Search";
 import { Empty, Section } from "./Section";
 
 const SHOWN = 96;
@@ -18,6 +23,8 @@ export function HubPage({
   items,
   searchHref,
   chips,
+  chipsTitle = "Narrow it down",
+  fixed,
   more,
   path,
 }: {
@@ -30,9 +37,12 @@ export function HubPage({
   intro: string;
   items: Summary[];
   searchHref: string;
-  chips?: { href: string; label: string; n: number }[];
+  chips?: ListLink[];
+  chipsTitle?: string;
+  /** What this hub is a list of, for its filter bar. */
+  fixed: { system?: string; faction?: string; type?: string };
   /** Labelled rows of related hubs (this army's game, this game's kinds of kit): where to go next from here. Not in the BreadcrumbList. */
-  more?: { title: string; chips: { href: string; label: string; n?: number }[] }[];
+  more?: { title: string; chips: ListLink[]; here?: ListLink; after?: boolean }[];
 }) {
   const inStock = items.filter((s) => s.inStock > 0);
   // A bounded second shelf for deeper comparisons, without another image grid.
@@ -50,6 +60,7 @@ export function HubPage({
           { path, label: title },
         ]}
         title={title}
+        fan={fanOf(inStock.slice(0, 40).map((s) => s.product))}
         lead={
           <>
             {answer && <p data-answer="" className="mb-2 text-ink">{answer}</p>}
@@ -57,34 +68,21 @@ export function HubPage({
           </>
         }
       >
-        {/* The page's ways onward, as a compact toolbar: one sideways row each on a phone, wrapped from lg (globals.css .chip-row). */}
-        {chips && chips.length > 0 && (
-          <nav aria-label="Narrow it down" className="chip-row mt-5">
-            <div className="scroller gap-2">
-              {chips.map((c) => (
-                <Link key={c.href} href={c.href} className="chip min-h-10">
-                  {c.label} <span className="tabular text-faint">{c.n}</span>
-                </Link>
-              ))}
-            </div>
-          </nav>
-        )}
-        {more?.map(
-          (row) =>
-            row.chips.length > 0 && (
-              <nav key={row.title} aria-label={row.title} className="chip-row">
-                <p>{row.title}</p>
-                <div className="scroller gap-2">
-                  {row.chips.map((c) => (
-                    <Link key={c.href} href={c.href} className="chip min-h-10">
-                      {c.label} {c.n != null && <span className="tabular text-faint">{c.n}</span>}
-                    </Link>
-                  ))}
-                </div>
-              </nav>
-            ),
-        )}
+        {/* The page's ways onward: kinds of kit as drawn pills, armies and games as one quiet row each. Plain links in the HTML. */}
+        {chips && chips.length > 0 && <ListLinks title={chipsTitle} links={chips} />}
+        {more?.map((row) => !row.after && row.chips.length > 0 && <ListLinks key={row.title} title={row.title} links={row.chips} here={row.here} />)}
       </PageHead>
+      <Search
+        region={r.region}
+        fixed={fixed}
+        total={`${items.length.toLocaleString("en")} ${items.length === 1 ? "product" : "products"}`}
+        systems={SYSTEMS.map((x) => [x.slug, x.name])}
+        factions={fixed.system && !["warhammer-40k", "age-of-sigmar", "kill-team"].includes(fixed.system) ? [] : FACTIONS.filter((f) => !fixed.system || items.some((s) => s.product.faction === f.slug)).map((f) => [f.slug, f.name])}
+        types={TYPES.filter((t) => items.some((s) => s.product.type === t.slug)).map((t) => [t.slug, t.name])}
+        ebayBase={ebaySearchUrl("QUERY", r.region, "browse-empty")}
+        ebayBrowse={ebaySearchUrl("QUERY", r.region, "browse-ebay")}
+        suggest={[{ href: `/${r.region}/deals`, label: "Today’s deals" }, { href: `/${r.region}/new-releases`, label: "New releases" }, { href: `/${r.region}/search`, label: "Search every kit" }]}
+      >
       <Section title={`In stock (${inStock.length.toLocaleString("en")})`} href={inStock.length > SHOWN ? searchHref : undefined} linkLabel={`See all ${inStock.length.toLocaleString("en")} in stock`}>
         {inStock.length ? (
           <ProductGrid items={inStock.slice(0, SHOWN)} region={r.region} eager={4} />
@@ -95,7 +93,7 @@ export function HubPage({
         )}
       </Section>
       {moreKits.length > 0 && (
-        <details className="mt-4 rounded-xl border border-line px-4">
+        <details className="mt-8 rounded-xl border border-line px-4">
           <summary className="cursor-pointer py-3 font-semibold">More in-stock comparisons ({moreKits.length})</summary>
           <ul className="grid gap-x-6 pb-2 sm:grid-cols-2">
             {moreKits.map(({ product, best, inStock: count }) => (
@@ -118,6 +116,9 @@ export function HubPage({
           <ProductGrid items={sold.slice(0, 24)} region={r.region} />
         </Section>
       )}
+      </Search>
+      {/* Where to go next, once this list is read: other games, other armies. */}
+      {more?.map((row) => row.after && row.chips.length > 0 && <ListLinks key={row.title} title={row.title} links={row.chips} />)}
     </div>
   );
 }

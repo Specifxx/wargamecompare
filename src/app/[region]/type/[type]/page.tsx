@@ -40,10 +40,11 @@ export default function TypePage({ params }: { params: { region: string; type: s
       about={`Warhammer ${t.name.toLowerCase()}`}
       intro={`${items.length.toLocaleString("en")} compared in ${r.inName}, the most widely stocked first. Prices are the stores' own, in ${r.currency}.`}
       items={items}
+      fixed={{ type: t.slug }}
       searchHref={`/${r.region}/search?type=${t.slug}`}
       more={[
         { title: "By game", chips: SYSTEMS.map((g) => ({ href: `/${r.region}/search?system=${g.slug}&type=${t.slug}`, label: g.name, n: items.filter((x) => x.product.system === g.slug).length })).filter((c) => c.n > 0) },
-        { title: "Other kinds of product", chips: TYPES.filter((o) => o.slug !== t.slug && o.slug !== "miniatures").map((o) => ({ href: `/${r.region}/type/${o.slug}`, label: o.name })) },
+        { title: "Other kinds of product", here: { href: `/${r.region}/type/${t.slug}`, label: t.name, n: items.length }, chips: TYPES.filter((o) => o.slug !== t.slug && o.slug !== "miniatures").map((o) => ({ href: `/${r.region}/type/${o.slug}`, label: o.name })) },
       ]}
     />
   );

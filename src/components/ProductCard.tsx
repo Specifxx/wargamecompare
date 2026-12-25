@@ -3,13 +3,12 @@ import { TYPE_BY_SLUG } from "@/lib/catalog";
 import type { Summary } from "@/lib/data";
 import { thumb } from "@/lib/images";
 import { formatPrice, type Region } from "@/lib/regions";
-import { StockPill } from "./StockPill";
 
 // The grid and the rail live in their own files; re-exported here so existing `import { ProductGrid } from "./ProductCard"` lines keep
 // working.
 export { ProductGrid } from "./ProductGrid";
 
-// The type pill sits over the photo, so it says the type the way hobbyists do. A label not here is short already.
+// The tile says the type the way hobbyists do. A label not here is short already.
 const SHORT_TYPE: Record<string, string> = {
   "starter-sets": "Starter set",
   "combat-patrols": "Combat Patrol",
@@ -36,9 +35,9 @@ export function cardStockLabel(s: Summary): [string, string] {
 }
 
 /**
- * A product tile (the engine's card, from Dex and MTG Compare): the store's photo on its plate with the type pill over it, the name,
- * the saving under RRP, the stock pill, then "From <best in-stock price>", and a "Compare N prices →" cue. A plain click opens the
- * quick view (QuickView.tsx); the link itself stays for crawlers, new tabs and modified clicks.
+ * A product tile: the store's photo on its lit plate (the saving under RRP over it), the name, the kind of kit and its box code,
+ * "From <best in-stock price>", then how many stores have it. No box around it. A plain click opens the quick view (QuickView.tsx);
+ * the link itself stays for crawlers, new tabs and modified clicks.
  */
 export function ProductCard({ s, region, priority = false }: { s: Summary; region: Region; priority?: boolean }) {
   const p = s.product;
@@ -47,69 +46,48 @@ export function ProductCard({ s, region, priority = false }: { s: Summary; regio
   const [stock, unit] = cardStockLabel(s);
   const type = shortTypeLabel(p.type);
   return (
-    <div className="flex flex-col">
-      <Link
-        href={`/${region}/p/${p.id}`}
-        prefetch={false}
-        data-qv={p.id}
-        data-qv-region={region}
-        data-qv-name={p.name}
-        data-qv-img={img ?? undefined}
-        className="group card pc-link"
-      >
-        {/* The photo on its plate (globals.css .plate): white in light mode, where multiply melts a photo's own white into it; a
-            light plate in dark mode, so a store's white-backed photo is never a glaring square on a dark card. */}
-        <div className="plate pc-plate">
-          {img ? (
-            <img
-              src={img}
-              alt={p.name}
-              width={400}
-              height={400}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : "auto"}
-              decoding="async"
-              className="pc-img"
-            />
+    <Link
+      href={`/${region}/p/${p.id}`}
+      prefetch={false}
+      data-qv={p.id}
+      data-qv-region={region}
+      data-qv-name={p.name}
+      data-qv-img={img ?? undefined}
+      data-k={p.type}
+      className="kit"
+    >
+      {/* The photo on its plate (globals.css .kit-i): white in both themes, where multiply melts a photo's own white into it. */}
+      <div className="kit-i">
+        {img ? (
+          <img src={img} alt={p.name} width={400} height={400} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" className="kit-im" />
+        ) : (
+          <div className="kit-ph">{type}</div>
+        )}
+        {s.off != null && s.off >= 0.05 && (
+          <span className="kit-off">{Math.round(s.off * 100)}% under RRP</span>
+        )}
+      </div>
+      <div className="kit-b">
+        <h3 className="kit-n">{p.name}</h3>
+        <p className="kit-h">
+          <span title={TYPE_BY_SLUG.get(p.type)?.name ?? type}>{type}</span>
+          {p.code && <> · {p.code}</>}
+        </p>
+        <p className="kit-r">
+          {open ? (
+            <>
+              <small>From</small> <b>{formatPrice(s.best!, region)}</b>
+              {s.off != null && s.off >= 0.05 && s.rrp != null && <s>{formatPrice(s.rrp, region)}</s>}
+            </>
           ) : (
-            <div className="pc-noimg">{type}</div>
+            "No price while sold out"
           )}
-          <span title={TYPE_BY_SLUG.get(p.type)?.name ?? type} className="pc-type">
-            {type}
-          </span>
-        </div>
-        <div className="card-body pc-body">
-          <div className="min-h-[2.5rem]">
-            <h3 className="pc-name">{p.name}</h3>
-            {p.code && <p className="mt-0.5 text-xs text-faint">{p.code}</p>}
-          </div>
-          {s.off != null && s.off >= 0.05 && (
-            <p className="text-[11px] font-semibold leading-4 text-open">
-              {Math.round(s.off * 100)}% under RRP{s.rrp != null && <span className="font-medium text-muted"> ({formatPrice(s.rrp, region)})</span>}
-            </p>
-          )}
-          <div className="mt-auto">
-            <div className="pc-stock" title={`${stock}${unit}`}>
-              <StockPill state={open ? "open" : "soldout"} size="sm">
-                {stock}
-                {unit && <span className="stock-unit">{unit}</span>}
-              </StockPill>
-            </div>
-            {open ? (
-              <p className="mt-1.5 flex items-baseline gap-1.5">
-                <span className="text-xs font-medium text-muted">From</span>
-                <span className="pc-price">{formatPrice(s.best!, region)}</span>
-              </p>
-            ) : (
-              <p className="mt-1.5 text-xs font-medium text-faint">No price while sold out</p>
-            )}
-          </div>
-          {/* What the click opens: always there on a phone (the cue that a card opens a comparison), on hover or focus on a desktop. */}
-          <p aria-hidden="true" className="pc-cue">
-            {s.stores > 1 ? `Compare ${s.stores} prices` : "See the price"}&nbsp;→
-          </p>
-        </div>
-      </Link>
-    </div>
+        </p>
+        <p className={open ? "kit-s" : "kit-s kit-gone"} title={`${stock}${unit}`}>
+          {stock}
+          {unit}
+        </p>
+      </div>
+    </Link>
   );
 }

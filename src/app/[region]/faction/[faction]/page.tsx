@@ -43,10 +43,12 @@ export default function FactionPage({ params }: { params: { region: string; fact
       intro={`${f.name} (${sys?.name ?? ""}) at the stores we compare in ${r.inName}: units, Combat Patrols and army sets, books and dice, matched by box code.`}
       items={items}
       searchHref={`/${r.region}/search?faction=${f.slug}`}
+      fixed={{ faction: f.slug }}
       chips={chips}
+      chipsTitle="By kind of kit"
       more={[
         { title: "Game", chips: sys ? [{ href: `/${r.region}/game/${sys.slug}`, label: sys.name }] : [] },
-        { title: `More ${sys?.short ?? ""} armies`, chips: FACTIONS.filter((o) => o.system === f.system && o.slug !== f.slug).map((o) => ({ href: `/${r.region}/faction/${o.slug}`, label: o.name, n: summariesFor(r.region).filter((x) => x.product.faction === o.slug).length })).filter((c) => c.n > 0) },
+        { title: `More ${sys?.short ?? ""} armies`, after: true, chips: FACTIONS.filter((o) => o.system === f.system && o.slug !== f.slug).map((o) => ({ href: `/${r.region}/faction/${o.slug}`, label: o.name, n: summariesFor(r.region).filter((x) => x.product.faction === o.slug).length })).filter((c) => c.n > 0) },
       ]}
     />
   );

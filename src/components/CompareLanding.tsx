@@ -3,6 +3,8 @@
 // a compare-by-system row, and a printed FAQ with FAQPage JSON-LD. One region per
 // page, as on the /game/[system] hubs.
 import Link from "@/components/Link";
+import { fanOf } from "@/lib/list-fan";
+import { LinkRow } from "./list/ListLinks";
 import { PageHead } from "./PageHead";
 import { ProductGrid } from "./ProductCard";
 import { Empty, Section } from "./Section";
@@ -29,6 +31,7 @@ export function CompareLanding({ page }: { page: ComparePageData }) {
           { path, label: title },
         ]}
         title={title}
+        fan={fanOf(popular.map((s) => s.product))}
         lead={
           <>
             {answer && <p data-answer="" className="mb-2 text-ink">{answer}</p>}
@@ -39,15 +42,7 @@ export function CompareLanding({ page }: { page: ComparePageData }) {
           </>
         }
       >
-        <nav aria-label="Compare by game" className="chip-row mt-5">
-          <div className="scroller gap-2">
-            {systems.map((s) => (
-              <Link key={s.href} href={s.href} className="chip min-h-10">
-                Compare {s.label} prices <span className="tabular text-faint">{s.n.toLocaleString("en")}</span>
-              </Link>
-            ))}
-          </div>
-        </nav>
+        <LinkRow title="Compare by game" label="By game" links={systems.map((s) => ({ href: s.href, label: `Compare ${s.label} prices`, n: s.n }))} />
       </PageHead>
       {popular.length > 0 && (
         <Section title="Popular now" kicker="Most-viewed and most-stocked, most likely to sell first">
