@@ -1921,3 +1921,12 @@ scroll animations ... whilst keeping our ads there as well". Same design as the 
 - `globals.css`, `show:start ... show:end`: the hero's light, a soft light at the top of every page, and the scroll motion. CSS only,
   transforms only, never opacity 0; reduced motion turns it off. Delete the block to undo it.
 - `HomePeek` (the Premium thread's component) sits after the first products. Ads, pop-up rules, URLs, titles and JSON-LD are unchanged.
+
+## 2026-12-25: The sitemap offers fewer, better pages with true dates (owner: "completely redesign the way we get SEO"; "make sure we redesign the other sites too")
+
+- **Pages for shops, partners and lawyers are not offered** (contact, creators, widgets, embed, advertise, list your store, legal), nor the Black
+  Friday and Cyber Monday pages outside 1 October to 7 December. They stay live, linked and allowed. One list: `lib/sitemap-rules.ts`,
+  `tests/sitemap-rules.test.ts`.
+- **A date is the day something changed.** Every address said "changed today", which teaches Google to ignore the date. A product carries the
+  day its cheapest price in that market last moved (`lastMoved`), a hub its newest product's, guides and shop pages none.
+- No product page was taken out: the site is on trial until March and Google has only just begun to read it again.
