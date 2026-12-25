@@ -12,7 +12,7 @@ import type { EbayFile, Meta, Offer, OffersFile, Product, RrpFile } from "./type
 import { firstImportDay, releases } from "./releases";
 import { focusCatalog } from "./focus";
 import { detailIndexed, sitemapProducts } from "./index-tiers";
-import { emptyHistory, seriesFor, type HistoryFile, type HistoryPoint } from "./price-history";
+import { dayIso, emptyHistory, seriesFor, type HistoryFile, type HistoryPoint } from "./price-history";
 import { emptySeen, type PreorderSeenFile } from "./preorder-week";
 
 const DIR = path.join(process.cwd(), "data");
@@ -101,6 +101,13 @@ let history: HistoryFile | null = null;
 export function historyFor(id: string, region: Region): HistoryPoint[] {
   history ??= load<HistoryFile>("history.json", emptyHistory());
   return seriesFor(history, REGIONS[region].market, id);
+}
+
+/** The day a product's cheapest price in a market last moved: its page's date in the sitemap. Undefined with no history. */
+export function lastMoved(id: string, region: Region): string | undefined {
+  history ??= load<HistoryFile>("history.json", emptyHistory());
+  const last = history.m[REGIONS[region].market]?.[id]?.at(-1);
+  return last && dayIso(last[0]);
 }
 
 export interface Summary {
