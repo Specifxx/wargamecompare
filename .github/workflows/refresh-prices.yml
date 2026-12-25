@@ -67,6 +67,11 @@ jobs:
       # uses it to show this Saturday's batch.
       - name: Pre-order days
         run: npx tsx scripts/record-preorders.ts
+      # The Gold and Diamond tools' files (lib/gold-file.ts, 2026-12-25), from the store prices just written. Never fatal: a run that
+      # fails keeps yesterday's files, and the tools say which day they are from.
+      - name: Premium tool files
+        continue-on-error: true
+        run: npx tsx scripts/gold.ts
       # eBay stays WEEKLY on a schedule: the keyset ("API4") is TCG Prices' on every other day, which keeps 2,800 calls for this run on
       # a Pacific Monday and Tuesday (tcgcompare lib/import/ebay-budget.ts, owner 2026-12-09). scripts/ebay.ts decides by the same rule
       # (lib/import/ebay-week.ts), because GitHub starts a run hours late. A manual run with "ebay" ticked always searches.

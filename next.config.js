@@ -14,7 +14,7 @@ const securityHeaders = [
 // not ISR"): every data page is force-dynamic, and this header keeps its response at the CDN. The data changes only with
 // a release, and a release empties the CDN. Safe because no page reads a cookie, a header or the session.
 const CDN_CACHE = "public, s-maxage=86400, stale-while-revalidate=86400";
-const CDN_PAGES = ["/", "/:region(uk|au|nz|ca|us)", "/:region(uk|au|nz|ca|us)/:path*", "/sitemap.xml", "/sitemaps/:path*", "/robots.txt", "/llms.txt", "/about", "/privacy", "/terms", "/affiliate-disclosure", "/contact", "/creators", "/forum", "/forum/:path*", "/embed", "/embed/:path*", "/price-report", "/is-this-a-good-price", "/how-we-pick-stores", "/our-sites", "/premium", "/premium/return", "/account", "/account/verify", "/watches"];
+const CDN_PAGES = ["/premium/:tool", "/", "/:region(uk|au|nz|ca|us)", "/:region(uk|au|nz|ca|us)/:path*", "/sitemap.xml", "/sitemaps/:path*", "/robots.txt", "/llms.txt", "/about", "/privacy", "/terms", "/affiliate-disclosure", "/contact", "/creators", "/forum", "/forum/:path*", "/embed", "/embed/:path*", "/price-report", "/is-this-a-good-price", "/how-we-pick-stores", "/our-sites", "/premium", "/premium/return", "/account", "/account/verify", "/watches"];
 
 module.exports = {
   reactStrictMode: true,
@@ -23,7 +23,7 @@ module.exports = {
   images: { unoptimized: true },
   // The public data files ride with every server function, which reads them instead of a database. The per-store cache
   // (data/cache) is the importer's alone and is NOT bundled.
-  experimental: { outputFileTracingIncludes: { "/**": ["./data/*.json", "./data/focus/*.json", "./data/family/family-cluster.json", "./data/amazon-live/*.json"] } },
+  experimental: { outputFileTracingIncludes: { "/**": ["./data/*.json", "./data/gold/gold-*.json", "./data/focus/*.json", "./data/family/family-cluster.json", "./data/amazon-live/*.json"] } },
   // The shared account and alert service, on THIS site's own address (owner, 2026-11-19: sign-in never sends a visitor to another
   // site). Vercel proxies these three paths to the service; the browser's address bar never leaves this site. Only these paths.
   async redirects() {
