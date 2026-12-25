@@ -1910,3 +1910,14 @@ should be quite a lot more expensive", "silver should start at our lowest price 
   `data/gold/gold-<MARKET>.json`; `lib/gold-source.ts` is where this site's products and stores come from. Seeded from data/history.json (prices from 28 October) and the offers files in git (store counts from 2 December).
   The ops check "Premium tool files" is red when they are over four days old.
 - **The header and the phone menu** carry the Premium drop-down with every tool. The cheapest price and every price row stay free.
+
+## 2026-12-25: The full-screen hero, scroll motion, and a look inside Premium on the home pages
+
+Owner, 25 Dec: "I like the old hero was better, where it's just one massive screen, and it filled up the entire screen. And I want more
+scroll animations ... whilst keeping our ads there as well". Same design as the card sites (RiftCompare's DECISIONS.md, same day).
+
+- `components/home/Hero.tsx`: the same H1, answer line, search and countries, centred on a tabletop of hexes lit from the horizon; five of
+  today's best-saving kits in a hand the scroll opens (`HeroHand`, replaces the two `HeroCards`); six ways in as one bar.
+- `globals.css`, `show:start ... show:end`: the hero's light, a soft light at the top of every page, and the scroll motion. CSS only,
+  transforms only, never opacity 0; reduced motion turns it off. Delete the block to undo it.
+- `HomePeek` (the Premium thread's component) sits after the first products. Ads, pop-up rules, URLs, titles and JSON-LD are unchanged.

@@ -3,9 +3,11 @@ import Link from "@/components/Link";
 import { ChristmasBanner } from "@/components/ChristmasBanner";
 import { CreatorsTeaser } from "@/components/creators/CreatorsTeaser";
 import { Flag } from "@/components/Flag";
-import { CategoryTiles, HeroCards } from "@/components/HomeVisuals";
+import { Hero, HeroHand } from "@/components/home/Hero";
+import { HomePeek } from "@/components/plans/HomePeek";
+import { CategoryTiles } from "@/components/HomeVisuals";
 import { ProductGrid } from "@/components/ProductCard";
-import { RegionSuggest } from "@/components/RegionSuggest";
+import { RegionSuggest, RegionWays } from "@/components/RegionSuggest";
 import { Section } from "@/components/Section";
 import { mediansFor, meta, offersFor, summariesFor } from "@/lib/data";
 import { deals } from "@/lib/deals";
@@ -56,7 +58,7 @@ export default function Landing() {
     const all = summariesFor(r.region);
     // Most likely to earn first (owner, 2026-11-18; lib/home-rank.ts): demand × value, the saving order breaking ties.
     const top = rankSummaries(deals(all, mediansFor(r.region)).map((d) => d.s));
-    const hero = heroPicks(all, top, 2);
+    const hero = heroPicks(all, top, 5);
     const shown = new Set(hero.map((s) => s.product.id));
     const savings = top.filter((s) => !shown.has(s.product.id) && productIndexable(s)).slice(0, 12);
     const wanted = rankSummaries(dearer(all.filter((s) => s.inStock > 0), homeFloor(all)));
@@ -64,46 +66,34 @@ export default function Landing() {
     return { r, hero, savings, answer, tiles: categoryTiles(all, r.region) };
   });
   return (
-    <div>
-      {/* The engine's hero band: the words and the country search on the left, two featured products in the visitor's country on the right (owner, 2026-11-08). */}
-      <section className="hero-band relative overflow-hidden border-b border-line">
-        <div className="page relative grid gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(340px,480px)] lg:gap-10 lg:items-center">
-          <div className="hero-copy min-w-0">
-            <div className="eyebrow">Stop paying full price for plastic</div>
-            <h1 className="mt-3 max-w-3xl font-display text-[28px] font-bold leading-[1.1] tracking-tight sm:text-5xl">
-              Compare Warhammer prices across the <span className="text-brand">discount stores</span>
-            </h1>
-            {/* A price first (lib/list-answer.ts): an assistant's index keeps about 200 characters from the heading on. */}
-            <div className="mt-3 hidden max-w-2xl text-base leading-7 text-muted sm:block sm:text-lg">
-              {blocks.map(({ r, answer }) =>
-                answer ? (
-                  <p key={r.region} data-answer="" className={`hr hr-${r.region}`}>
-                    {answer}
-                  </p>
-                ) : null,
-              )}
-              <p>{SITE_NAME} matches every kit by its box code across independent stores, cheapest in stock first. Free, and no account needed.</p>
-            </div>
-            <div className="mt-6 max-w-2xl">
-              <RegionSuggest />
-            </div>
+    <div className="home-flow">
+      {/* One full screen (owner, 2026-12-25; components/home/Hero.tsx): the words, the search and the country, then the visitor's own
+          country's best savings in a hand (every region's are in the HTML, CSS shows one). */}
+      <Hero
+        hand={blocks.map(({ r, hero }) => (
+          <div key={r.region} className={`hr hr-${r.region}`}>
+            <HeroHand items={hero} region={r.region} eager={false} />
           </div>
-          {/* Phone hero, 2026-11-19 (owner: "way too much going on in the mobile version of the home page"): the words and the
-              search; the two featured products show from sm up, and the savings row follows straight after. */}
-          <aside aria-label="Top savings today" className="hidden sm:block">
-            {blocks.map(({ r, hero }) =>
-              hero.length ? (
-                <div key={r.region} className={`hr hr-${r.region}`}>
-                  <p className="hero-copy eyebrow mb-3 flex items-center gap-1.5">
-                    <Flag code={r.region} /> Top savings in {r.inName} today
-                  </p>
-                  <HeroCards items={hero} region={r.region} />
-                </div>
-              ) : null,
-            )}
-          </aside>
+        ))}
+        ways={<RegionWays />}
+      >
+        <div className="hero-pill">Stop paying full price for plastic</div>
+        <h1 className="hero-h1 hero-h1-long">
+          Compare Warhammer prices across the <span className="show-ink">discount stores</span>
+        </h1>
+        {/* A price first (lib/list-answer.ts): an assistant's index keeps about 200 characters from the heading on. */}
+        <div className="hero-sub hidden sm:block">
+          {blocks.map(({ r, answer }) =>
+            answer ? (
+              <p key={r.region} data-answer="" className={`hr hr-${r.region}`}>
+                {answer}
+              </p>
+            ) : null,
+          )}
+          <p>{SITE_NAME} matches every kit by its box code across independent stores, cheapest in stock first. Free, and no account needed.</p>
         </div>
-      </section>
+        <RegionSuggest />
+      </Hero>
 
       <div className="page">
         {/* Christmas only (1 November to Boxing Day; hidden by CSS otherwise). */}
@@ -125,6 +115,11 @@ export default function Landing() {
             </div>
           ) : null,
         )}
+
+        {/* The look inside Premium (owner, 2026-12-25), after the first products. */}
+        <div className="mt-14">
+          <HomePeek />
+        </div>
 
         {/* Guides high on the page, on phones too (owner, 2026-12-20: "blogs and guides are our biggest lever to get visitors"):
             right after the savings row (products first), each with real box photos (lib/guide-photos.ts). A sideways row on a
