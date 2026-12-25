@@ -1931,6 +1931,22 @@ scroll animations ... whilst keeping our ads there as well". Same design as the 
   day its cheapest price in that market last moved (`lastMoved`), a hub its newest product's, guides and shop pages none.
 - No product page was taken out: the site is on trial until March and Google has only just begun to read it again.
 
+## The sign-in page: a Google button that is there from the start (2026-12-25)
+
+Owner: "continue with Google always takes a couple milliseconds longer to load … it needs to be the same size". Google's script draws its button inside an iframe, late and at most 400px wide. So our own "Continue with Google" link, the same size as Discord's, is in the page from the start and works by itself (the redirect sign-in); once Google's in-page button has loaded it is laid over the link at the same size (`GoogleLayer.tsx`), and nothing moves. `tests/signin-page.test.ts`.
+
+## 2026-12-25: The product lists get the home page's look (owner)
+
+Bill: "now we've got to focus on our other pages, like our database page … I think it can be designed so it's much nicer. Same as for like
+all the other sites." Game, army, kind-of-kit, deals, release, pre-order and search pages: a head with three of the list's own boxes fanned
+beside it; kinds of kit as pills with a small drawing of ours (`list/TypeArt.tsx`, never Games Workshop's art), armies as one quiet row,
+other games and armies after the list; one bar with the search, "In stock only", "10% under RRP" and three price caps, the rest in a Filters
+sheet; a tile is the store's photo on a lit plate tinted by kind of kit, then words, with no box around it (`kit-*` in `globals.css`); the
+same tiles as a price list (`html[data-wall]`, `WallView.tsx`, remembered as `wgc_wall`). A hub shows the server's own grid until a filter
+is touched, and only then reads `/api/index/<region>` (the search page's file, held by the CDN). The deals, release and pre-order rows
+are the same tiles, with every fact and tagged shop button they had. Titles, h1, first lines, JSON-LD, URLs and links are unchanged. The
+look is the `wall:start … wall:end` block of `globals.css`; motion moves things and never hides them, and is off for reduced motion.
+
 ## 2026-12-25: /premium is a member's dashboard (owner)
 
 Owner: "for users who are already premium ... Can we design the premium dashboard a bit better? And like when they click premium, they

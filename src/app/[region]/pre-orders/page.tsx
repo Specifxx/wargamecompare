@@ -13,6 +13,8 @@ import { formatPrice, REGION_LIST, type Region } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
 import { dealForHost } from "@/lib/store-partner-deals";
 import { STORE_BY_KEY } from "@/lib/stores";
+import { KitTile } from "@/components/list/KitTile";
+import { fanOf } from "@/lib/list-fan";
 
 // THIS SATURDAY'S PRE-ORDERS (owner, 2026-12-19; lib/preorder-week.ts, DECISIONS.md): Games Workshop's weekly pre-order batch with
 // the cheapest shop per kit, then everything else still on pre-order. Every price is a store's own, in the region's currency; a
@@ -38,31 +40,23 @@ function Row({ it, region }: { it: WeekRow; region: Region }) {
   const href = best ? storeUrl(best.u, dealForHost(new URL(best.u).hostname)?.ref, { checkout: best.in }) : null;
   const pre = it.preorder!;
   return (
-    <div className="lr">
-      <Link href={`/${region}/p/${it.product.id}`} prefetch={false} className="group flex min-w-0 flex-1 items-center gap-3">
-        <div className="plate h-14 w-14 shrink-0">{it.product.image && <img src={thumb(it.product.image, 120) ?? undefined} alt={it.product.name} width={56} height={56} loading="lazy" className="h-full w-full object-contain p-1 mix-blend-multiply" />}</div>
-        <div className="min-w-0 flex-1">
-          <p className="lr-name group-hover:text-brand">{it.product.name}</p>
-          <p className="lr-sub">
-            {pre.releaseDate ? `Out ${longDate(pre.releaseDate)} · ` : ""}
-            {it.stores} {it.stores === 1 ? "shop" : "shops"} · compare all
-          </p>
-        </div>
-      </Link>
-      <div className="shrink-0 text-right">
-        {best && href && store ? (
-          <>
-            <p className="tabular font-display text-lg font-bold leading-6">{formatPrice(best.p, region)}</p>
-            {saving >= 1 && rrp ? <p className="tabular text-xs font-bold text-open">−{saving}% on RRP {formatPrice(rrp, region)}</p> : null}
-            <OutboundLink href={href} rel={storeRel(href)} retailer={store.name} placement="preorders-best" className="btn-soft mt-1 inline-flex min-h-9 items-center px-3 text-sm">
-              {store.name}
-            </OutboundLink>
-          </>
-        ) : (
-          <p className="text-sm text-muted">No price yet</p>
-        )}
-      </div>
-    </div>
+    <KitTile
+      href={`/${region}/p/${it.product.id}`}
+      img={thumb(it.product.image, 300)}
+      name={it.product.name}
+      type={it.product.type}
+      badge={best && saving >= 1 && rrp ? `−${saving}%` : undefined}
+      sub={`${pre.releaseDate ? `Out ${longDate(pre.releaseDate)} · ` : ""}${it.stores} ${it.stores === 1 ? "shop" : "shops"} · compare all`}
+      price={best && href && store ? formatPrice(best.p, region) : null}
+      note={best && saving >= 1 && rrp ? <small>RRP {formatPrice(rrp, region)}</small> : null}
+      foot={
+        best && href && store ? (
+          <OutboundLink href={href} rel={storeRel(href)} retailer={store.name} placement="preorders-best" className="btn-soft kit-foot">
+            {store.name}
+          </OutboundLink>
+        ) : null
+      }
+    />
   );
 }
 
@@ -81,6 +75,7 @@ export default function PreordersPage({ params }: { params: { region: string } }
     <div className="page py-6 sm:py-8">
       <PageHead
         crumbs={[{ path: `/${r.region}`, label: r.name }, { path: `/${r.region}/pre-orders`, label: "This Saturday's pre-orders" }]}
+        fan={fanOf([...batch, ...earlier].map((it) => it.product))}
         title={<>This Saturday&rsquo;s Warhammer pre-orders in {r.inName}</>}
         lead={
           <>
@@ -96,13 +91,13 @@ export default function PreordersPage({ params }: { params: { region: string } }
       <section className="mt-10">
         <h2 className="sec-title">Opened {dayMonth(saturday)}</h2>
         {batch.length ? (
-          <div className="card mt-4 divide-y divide-line overflow-hidden">
+          <div className="kit-wall mt-5">
             {batch.map((it) => (
               <Row key={it.product.id} it={it} region={r.region} />
             ))}
           </div>
         ) : (
-          <p className="card mt-4 px-5 py-6 text-muted">
+          <p className="deck-none mt-5">
             No new pre-orders seen at shops in {r.inName} since {dayMonth(saturday)} yet. Shops list a new batch on Saturday or in the days after, and we check every day.
           </p>
         )}
@@ -112,13 +107,13 @@ export default function PreordersPage({ params }: { params: { region: string } }
         <h2 className="sec-title">Still on pre-order</h2>
         <p className="mt-1 text-sm text-muted">Earlier batches the shops are still taking pre-orders for, soonest release first.</p>
         {earlier.length ? (
-          <div className="card mt-4 divide-y divide-line overflow-hidden">
+          <div className="kit-wall mt-5">
             {earlier.slice(0, 80).map((it) => (
               <Row key={it.product.id} it={it} region={r.region} />
             ))}
           </div>
         ) : (
-          <p className="card mt-4 px-5 py-6 text-muted">Nothing else on pre-order in {r.inName} right now.</p>
+          <p className="deck-none mt-5">Nothing else on pre-order in {r.inName} right now.</p>
         )}
         <p className="mt-6 text-sm">
           <Link href={`/${r.region}/new-releases`} prefetch={false} className="link">

@@ -10,19 +10,42 @@ export function PageHead({
   ld = false,
   title,
   lead,
+  fan,
   children,
 }: {
   crumbs?: Crumb[];
   ld?: boolean;
   title: React.ReactNode;
   lead?: React.ReactNode;
+  /** Three of a list's own boxes (lib/list-fan.ts), fanned beside the words on a wide window. */
+  fan?: { img: string; name: string }[];
   children?: React.ReactNode;
 }) {
   return (
     <div className="ph">
       {crumbs && crumbs.length > 1 ? <Breadcrumbs items={crumbs} ld={ld} /> : null}
-      <h1 className="ph-title">{title}</h1>
-      {lead ? <div className="ph-lead">{lead}</div> : null}
+      {fan ? (
+        <div className="list-head">
+          <div className="list-words">
+            <h1 className="ph-title">{title}</h1>
+            {lead ? <div className="ph-lead">{lead}</div> : null}
+          </div>
+          {fan.length === 3 && (
+            <div className="list-fan" aria-hidden="true">
+              {fan.map((f) => (
+                <div key={f.img}>
+                  <img src={f.img} alt={f.name} loading="lazy" decoding="async" />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
+          <h1 className="ph-title">{title}</h1>
+          {lead ? <div className="ph-lead">{lead}</div> : null}
+        </>
+      )}
       {children}
     </div>
   );

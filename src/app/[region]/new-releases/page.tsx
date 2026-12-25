@@ -9,6 +9,8 @@ import { regionOr404 } from "@/lib/page";
 import { formatPrice, REGION_LIST } from "@/lib/regions";
 import type { ReleaseItem } from "@/lib/releases";
 import { ogFor, regionAlternates } from "@/lib/seo";
+import { KitTile } from "@/components/list/KitTile";
+import { fanOf } from "@/lib/list-fan";
 
 // New releases and pre-orders (lib/releases.ts): what stores are taking pre-orders for, with the release date their own titles
 // state, then what the import first saw in the last 45 days. Cached by the CDN like every region page (next.config.js).
@@ -25,24 +27,24 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
 
 function Rows({ items, region, kind }: { items: ReleaseItem[]; region: Parameters<typeof formatPrice>[1]; kind: "pre" | "new" }) {
   return (
-    <div className="card mt-4 divide-y divide-line overflow-hidden">
-      {items.map((it) => (
-        <Link key={it.product.id} href={`/${region}/p/${it.product.id}`} className="lr group">
-          <div className="plate h-14 w-14 shrink-0">{it.product.image && <img src={thumb(it.product.image, 120) ?? undefined} alt={it.product.name} width={56} height={56} loading="lazy" className="h-full w-full object-contain p-1 mix-blend-multiply" />}</div>
-          <div className="min-w-0 flex-1">
-            <p className="lr-name group-hover:text-brand">{it.product.name}</p>
-            <p className="lr-sub">
-              {kind === "pre"
+    <div className="deck-list mt-5">
+      <div className="kit-wall">
+        {items.map((it) => (
+          <KitTile
+            key={it.product.id}
+            href={`/${region}/p/${it.product.id}`}
+            img={thumb(it.product.image, 300)}
+            name={it.product.name}
+            type={it.product.type}
+            sub={
+              kind === "pre"
                 ? `${it.preorder!.releaseDate ? `Out ${longDate(it.preorder!.releaseDate)} · ` : ""}${it.preorder!.stores} ${it.preorder!.stores === 1 ? "store" : "stores"} taking pre-orders`
-                : `First seen ${longDate(it.product.firstSeen.slice(0, 10))} · ${it.stores} ${it.stores === 1 ? "store" : "stores"}`}
-            </p>
-          </div>
-          <div className="shrink-0 text-right">
-            <p className="text-xs text-muted">from</p>
-            <p className="tabular font-display text-lg font-bold leading-6">{formatPrice(kind === "pre" ? it.preorder!.cents : it.cents, region)}</p>
-          </div>
-        </Link>
-      ))}
+                : `First seen ${longDate(it.product.firstSeen.slice(0, 10))} · ${it.stores} ${it.stores === 1 ? "store" : "stores"}`
+            }
+            price={`from ${formatPrice(kind === "pre" ? it.preorder!.cents : it.cents, region)}`}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -58,6 +60,7 @@ export default function NewReleasesPage({ params }: { params: { region: string }
     <div className="page py-6 sm:py-8">
       <PageHead
         crumbs={[{ path: `/${r.region}`, label: r.name }, { path: `/${r.region}/new-releases`, label: "New releases" }]}
+        fan={fanOf([...preorders, ...arrivals].map((it) => it.product))}
         title={<>New Warhammer releases and pre-orders in {r.inName}</>}
         lead={
           <>
@@ -80,14 +83,14 @@ export default function NewReleasesPage({ params }: { params: { region: string }
         {preorders.length ? (
           <Rows items={preorders.slice(0, 120)} region={r.region} kind="pre" />
         ) : (
-          <p className="card mt-4 px-5 py-6 text-muted">No store in {r.inName} is taking pre-orders right now. New ones usually open on Saturday.</p>
+          <p className="deck-none mt-5">No store in {r.inName} is taking pre-orders right now. New ones usually open on Saturday.</p>
         )}
       </section>
 
       <section className="mt-14">
         <h2 className="sec-title">Just arrived</h2>
         <p className="mt-1 text-sm text-muted">Products the stores listed for the first time in the last 45 days, newest first.</p>
-        {arrivals.length ? <Rows items={arrivals.slice(0, 120)} region={r.region} kind="new" /> : <p className="card mt-4 px-5 py-6 text-muted">Nothing new in the last 45 days.</p>}
+        {arrivals.length ? <Rows items={arrivals.slice(0, 120)} region={r.region} kind="new" /> : <p className="deck-none mt-5">Nothing new in the last 45 days.</p>}
       </section>
       <FamilyCluster region={r.region} />
     </div>

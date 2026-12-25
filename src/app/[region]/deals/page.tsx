@@ -11,6 +11,9 @@ import { formatPrice, REGION_LIST } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
 import { STORE_BY_KEY } from "@/lib/stores";
 import { ShareButton } from "@/components/ShareButton";
+import { KitTile } from "@/components/list/KitTile";
+import { WallView } from "@/components/list/WallView";
+import { fanOf } from "@/lib/list-fan";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +36,7 @@ export default function DealsPage({ params }: { params: { region: string } }) {
     <div className="page py-6 sm:py-8">
       <PageHead
         crumbs={[{ path: `/${r.region}`, label: r.name }, { path: `/${r.region}/deals`, label: "Deals" }]}
+        fan={fanOf(list.map((d) => d.s.product))}
         title={<>Warhammer deals in {r.inName} today</>}
         lead={
           <>
@@ -45,23 +49,30 @@ export default function DealsPage({ params }: { params: { region: string } }) {
       />
       <ShareButton title={`Warhammer deals in ${r.inName} today`} path={`/${r.region}/deals`} medium="deals" text={`${list.length} Warhammer products under RRP or the median store price in ${r.inName} today`} className="mt-4" />
       <p className="mt-3 text-sm"><Link href="/is-this-a-good-price" className="font-bold text-brand hover:underline">Is this a good price? Check a kit against its stores</Link></p>
-      <div className="card mt-6 divide-y divide-line overflow-hidden">
-        {list.map((d) => (
-          <Link key={d.s.product.id} href={`/${r.region}/p/${d.s.product.id}`} className="lr group">
-            <div className="plate h-14 w-14 shrink-0">{d.s.product.image && <img src={thumb(d.s.product.image, 120) ?? undefined} alt={d.s.product.name} width={56} height={56} loading="lazy" className="h-full w-full object-contain p-1 mix-blend-multiply" />}</div>
-            <div className="min-w-0 flex-1">
-              <p className="lr-name group-hover:text-brand">{d.s.product.name}</p>
-              <p className="lr-sub">
-                at {STORE_BY_KEY.get(d.s.bestStore ?? "")?.name ?? d.s.bestStore} · {d.basis === "rrp" ? "RRP" : "median"} <span className="tabular">{formatPrice(d.ref, r.region)}</span>
-              </p>
-            </div>
-            <div className="shrink-0 text-right">
-              <p className="tabular font-display text-lg font-bold leading-6">{formatPrice(d.s.best!, r.region)}</p>
-              <p className="tabular text-xs font-bold text-open">−{Math.round(d.saving * 100)}%</p>
-            </div>
-          </Link>
-        ))}
-        {!list.length && <p className="p-4 text-muted">No deals today.</p>}
+      <div className="deck-status">
+        <p><b>{list.length}</b> {list.length === 1 ? "kit" : "kits"} at least 10% under</p>
+        <div><WallView /></div>
+      </div>
+      <div className="deck-list">
+        {list.length ? (
+          <div className="kit-wall">
+            {list.map((d) => (
+              <KitTile
+                key={d.s.product.id}
+                href={`/${r.region}/p/${d.s.product.id}`}
+                img={thumb(d.s.product.image, 300)}
+                name={d.s.product.name}
+                type={d.s.product.type}
+                badge={`−${Math.round(d.saving * 100)}%`}
+                sub={`at ${STORE_BY_KEY.get(d.s.bestStore ?? "")?.name ?? d.s.bestStore}`}
+                price={formatPrice(d.s.best!, r.region)}
+                note={<small>{d.basis === "rrp" ? "RRP" : "median"} {formatPrice(d.ref, r.region)}</small>}
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="deck-none">No deals today.</p>
+        )}
       </div>
       <FamilyCluster region={r.region} />
     </div>
