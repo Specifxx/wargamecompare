@@ -1,0 +1,17 @@
+{
+  "game": "Warhammer",
+  "poster": ["necrons-ctan-shard-of-the-void-dragon", "astra-militarum-leman-russ-battle-tank", "age-of-sigmar-introductory-set", "imperial-knights-knight-armigers", "space-marines-bladeguard-veterans"],
+  "lights": ["60 130 110", "255 190 90", "60 90 170"],
+  "items": [
+    {"id":"astra-militarum-leman-russ-battle-tank","name":"Leman Russ Battle Tank","slug":"astra-militarum-leman-russ-battle-tank","game":"40K","r":{"US":[51.99,"Gamelandia",73.5],"CA":[71.99,"Boutique Manacore",88.0],"UK":[33.0,"Elemental Cards",44.5],"AU":[78.4,"Aussie Hobbies",112.0],"NZ":[94.99,"PlayX",132.0]}},
+    {"id":"imperial-knights-knight-armigers","name":"Knight Armigers","slug":"imperial-knights-knight-armigers","game":"40K","r":{"US":[75.6,"The Guardtower",104.0],"CA":[84.99,"Card Dynasty",124.0],"UK":[44.0,"Elemental Cards",65.0],"AU":[120.0,"First Games",171.0],"NZ":[161.99,"PlayX",198.0]}},
+    {"id":"captain-titus-and-the-wardens-of-ultramar","name":"Captain Titus and the Wardens of Ultramar","slug":"captain-titus-and-the-wardens-of-ultramar","game":"40K","r":{"US":[64.99,"Gamelandia",97.5],"CA":[79.99,"Card Dynasty",117.0],"UK":[45.6,"Hunt's Bookshop",57.0],"AU":[123.8,"Plenty of Games",165.0],"NZ":[164.99,"Kapiti Hobbies",194.0]}},
+    {"id":"space-marines-bladeguard-veterans","name":"Bladeguard Veterans","slug":"space-marines-bladeguard-veterans","game":"40K","r":{"US":[45.0,"Envy Cards",62.0],"CA":[59.5,"Game 3",78.0],"UK":[29.0,"Elemental Cards",39.5],"AU":[71.89,"HR Games",109.0],"NZ":[96.99,"PlayX",121.0]}},
+    {"id":"necrons-ctan-shard-of-the-void-dragon","name":"C’tan Shard of the Void Dragon","slug":"necrons-ctan-shard-of-the-void-dragon","game":"40K","r":{"US":[110.0,"Envy Cards",135.0],"CA":[140.25,"401 Games",165.0],"UK":[62.0,"Lvl Up Gaming",82.5],"AU":[168.8,"Plenty of Games",225.0],"NZ":[220.5,"Nova Games",272.0]}},
+    {"id":"necrons-immortals","name":"Necron Immortals","slug":"necrons-immortals","game":"40K","r":{"US":[35.0,"Envy Cards",49.0],"CA":[39.99,"Card Dynasty",58.5],"UK":[21.0,"Elemental Cards",29.5],"AU":[49.0,"Aussie Hobbies",76.0],"NZ":[62.0,"Game Corner",86.0]}},
+    {"id":"age-of-sigmar-introductory-set","name":"Age of Sigmar Introductory Set","slug":"age-of-sigmar-introductory-set","game":"Age of Sigmar","r":{"US":[54.0,"JNS Toys",72.0],"CA":[67.99,"Retro North Games",87.0],"UK":[34.0,"Gigante Computers",42.5],"AU":[74.0,"First Games",99.0],"NZ":[87.0,"Game Corner",107.0]}},
+    {"id":"skaven-warpspark-weapon-battery","name":"Warpspark Weapon Battery","slug":"skaven-warpspark-weapon-battery","game":"Age of Sigmar","r":{"US":[35.0,"Envy Cards",55.0],"CA":[44.9,"Card Dynasty",66.0],"UK":[23.62,"OEShop",33.5],"AU":[60.2,"Aussie Hobbies",93.0],"NZ":[85.0,"Game Corner",108.0]}},
+    {"id":"slaves-to-darkness-chaos-warriors","name":"Chaos Warriors","slug":"slaves-to-darkness-chaos-warriors","game":"Age of Sigmar","r":{"US":[50.0,"The Guardtower",65.0],"CA":[54.99,"Card Dynasty",78.0],"UK":[31.0,"Elemental Cards",40.0],"AU":[73.5,"Aussie Hobbies",110.0],"NZ":[98.99,"PlayX",130.0]}},
+    {"id":"kill-team-sanctifiers","name":"Sanctifiers","slug":"kill-team-sanctifiers","game":"Kill Team","r":{"US":[48.74,"Gamelandia",72.0],"CA":[68.0,"GT Games",87.0],"UK":[31.88,"OEShop",42.5],"AU":[88.0,"First Games",122.5],"NZ":[105.0,"Game Corner",130.0]}}
+  ]
+}
