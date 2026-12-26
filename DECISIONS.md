@@ -2010,3 +2010,14 @@ page shows ten Games Workshop kits at their cheapest shop with stock in each of 
 - It is `noindex, follow`: `/<region>/boxing-day` keeps its place in search. One CDN copy (`CDN_PAGES`).
 - The link picture `public/bd26/link.jpg` is a drawn gaming table with the shops' own photos of the boxes. The site's logo and its own share
   image stay as they are, with none of Games Workshop's names in them.
+
+## 2026-12-26 · The phone header is one row, and Premium is one steady button
+
+Owner: "Premium is still super glitchy on mobile phones and also I don't want two rows for the header. Fix pls".
+
+- The header was already one row on a phone; only the button changes here.
+- What glitched: the button was a `<button>` until the account answered, then a wider link in its place, so it moved under the finger
+  and a tap in between was lost; and its panel was fixed inside a blurred header, which is the box such a child is placed in.
+- `PremiumMenu` is now ONE link for everyone, the same width before and after the account answers (this browser remembers the last
+  plan). For a visitor a tap opens the list; a member goes to the dashboard. A tap before the scripts arrive still leads there. The
+  list hangs from `<body>` and on a phone is a sheet under the header with its own scroll. `tests/premium-menu-phone.test.ts`.
