@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:43:53Z",
+  "site": "wargamecompare",
+  "kind": "suggest-store",
+  "page": "/list-your-store",
+  "product": null,
+  "store": "D6 Den",
+  "storeUrl": "d6den.co.uk",
+  "region": "UK",
+  "shown": null,
+  "actual": null,
+  "issue": "owner",
+  "note": "Store owner request. Platform: other.",
+  "resolution": "On hold, on the store recheck list: runs on PrestaShop, which we cannot read yet.",
+  "closedAt": "2026-12-26"
+}
