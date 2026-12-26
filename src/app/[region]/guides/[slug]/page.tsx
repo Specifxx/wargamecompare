@@ -404,7 +404,7 @@ export default function GuidePage({ params }: { params: { region: string; slug: 
       {/* The trail only: this page writes its own BreadcrumbList above. */}
       <PageHead crumbs={[{ path: `/${r.region}`, label: r.name }, { path: `/${r.region}/guides`, label: "Guides" }, { path: `/${r.region}/guides/${g.slug}`, label: h1 }]} title={h1} />
       {/* The guide's picture: real box photos from today's stores (lib/guide-photos.ts, owner 2026-12-18). */}
-      <GuideThumb slug={g.slug} region={r.region} title={h1} className="mb-8 max-w-3xl rounded-2xl border border-line" lazy={false} />
+      <GuideThumb slug={g.slug} region={r.region} title={h1} className="guide-photo mb-8 mt-5 max-w-3xl" lazy={false} />
       {g.slug === "warhammer-black-friday-2026" ? <BlackFriday r={r} all={all} /> : g.slug === "cheapest-way-to-start" ? <Start r={r} all={all} /> : g.slug === "discount-stores-vs-rrp" ? <Discounts r={r} all={all} /> : g.slug === "warhammer-gift-guide" ? <Gifts r={r} all={all} /> : <Trajectory r={r} all={all} />}
       {/* The other guides as a short list of cards (the guides index's card, title only), not one run-on line of links. */}
       <nav aria-label="Other guides" className="mt-14">

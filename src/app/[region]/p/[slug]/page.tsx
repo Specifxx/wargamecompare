@@ -155,9 +155,9 @@ export default function ProductPage({ params }: { params: { region: string; slug
         ]}
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+      <div className="pp-top grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
         <div>
-          <div className="plate relative mx-auto aspect-square w-full max-w-[13.5rem] sm:max-w-md">
+          <div className="plate pp-photo relative mx-auto aspect-square w-full max-w-[13.5rem] sm:max-w-md">
             {p.image ? (
               <img src={thumb(p.image, 800) ?? undefined} alt={p.name} width={800} height={800} className="absolute inset-0 h-full w-full object-contain p-4 mix-blend-multiply" fetchPriority="high" />
             ) : (
@@ -191,7 +191,7 @@ export default function ProductPage({ params }: { params: { region: string; slug
           </div>
 
           {/* The best-price card (the engine's BestPriceCard, server-rendered): the cheapest store you can buy from now and its button, eBay beside it as a labelled ad. */}
-          <section className="card mt-5 p-5 sm:p-6" aria-label="Best price">
+          <section className="card pp-clear mt-5 p-5 sm:p-6" aria-label="Best price">
             {best && bestHref ? (
               <>
                 <p className="eyebrow">
