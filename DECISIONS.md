@@ -1999,3 +1999,14 @@ Owner: "the premium button on mobile is still a bit glitchy". Tapped on every si
 
 The game, type and compare pages told Google "cheapest in-stock price first", but they run by how many stores stock a product. The
 description now says each product comes with its cheapest in-stock price. The order is unchanged. `tests/compare-pages.test.ts`.
+
+## 2026-12-26: One Boxing Day page for every country, `/boxing-day` (owner, 2026-12-26)
+
+Asked for a "very nice, very cool" Boxing Day page to share, whose link picture says Boxing Day, a different picture on every site. The
+page shows ten Games Workshop kits at their cheapest shop with stock in each of the five countries, beside the RRP two or more shops state.
+- Prices are `src/content/boxing-day.json`, checked on the shops' own pages on 26 December. From 27 December 06:00 UTC the page shows today's
+  best price from our own data instead, and leaves out a row that is more than 30% under or 50% over what was checked (`withLivePrices`).
+- Each currency is the shop's own. Nothing is converted, and paid rows are not on the page.
+- It is `noindex, follow`: `/<region>/boxing-day` keeps its place in search. One CDN copy (`CDN_PAGES`).
+- The link picture `public/bd26/link.jpg` is a drawn gaming table with the shops' own photos of the boxes. The site's logo and its own share
+  image stay as they are, with none of Games Workshop's names in them.
