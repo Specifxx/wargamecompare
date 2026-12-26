@@ -9,7 +9,6 @@ import { ProductGrid } from "@/components/ProductCard";
 import { RegionChips } from "@/components/RegionChips";
 import { SearchBox } from "@/components/SearchBox";
 import { Section } from "@/components/Section";
-import { SiteReviews } from "@/components/site-reviews/SiteReviews";
 import { FACTIONS, SYSTEMS } from "@/lib/catalog";
 import { mediansFor, meta, offersFor, releasesFor, summariesFor } from "@/lib/data";
 import { deals } from "@/lib/deals";
@@ -169,9 +168,6 @@ export default function RegionHome({ params }: { params: { region: string } }) {
             <ProductGrid items={popular} region={r.region} />
           </Section>
         )}
-        {/* The site's own star score and approved reviews (owner, 2026-11-03), loaded in the browser; nothing until there is a rating. */}
-        <SiteReviews className="mt-14" />
-
         <section className="prose-wg mt-14 max-w-3xl">
           <h2>How WargameCompare works</h2>
           <p>
