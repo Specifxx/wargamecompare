@@ -1,3 +1,4 @@
+import { KEEP_PAGE_SCRIPT } from "@/lib/keep-page";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { VercelPageViews } from "@/components/VercelPageViews";
@@ -54,6 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // The boot scripts below stamp data-theme, data-season, data-hr on this element before React hydrates; React must not report that.
     <html lang="en" className={`${display.variable} ${sans.variable}`} data-festive={CHRISTMAS_FESTIVE_LAYER ? "" : undefined} suppressHydrationWarning>
       <head>
+        {/* A script file that fails to load never blanks the page (lib/keep-page.ts): first, so it hears every failure. */}
+        <script dangerouslySetInnerHTML={{ __html: KEEP_PAGE_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT + SEASON_BOOT_SCRIPT + REGION_BOOT_SCRIPT + HOME_REGION_SCRIPT }} />
         {/* Premium keeps the ads (owner, 2026-12-01): ADFREE_BOOT_SCRIPT is a no-op and AdFreeSync clears any flag left by an older build. */}
         <script dangerouslySetInnerHTML={{ __html: ADFREE_BOOT_SCRIPT }} />
