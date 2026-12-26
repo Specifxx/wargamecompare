@@ -20,7 +20,7 @@ function load(params: { region: string; type: string }) {
 export function generateMetadata({ params }: { params: { region: string; type: string } }): Metadata {
   const { r, t, items } = load(params);
   const title = `Warhammer ${t.name.toLowerCase()}: prices in ${r.inName}`;
-  const description = `${items.length} ${t.name.toLowerCase()} compared across independent stores in ${r.inName}, cheapest in-stock price first.`;
+  const description = `${items.length} ${t.name.toLowerCase()} compared across independent stores in ${r.inName}, each with its cheapest in-stock price.`;
   return {
     title: { absolute: title },
     description,
