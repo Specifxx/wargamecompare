@@ -20,7 +20,7 @@ function load(params: { region: string; system: string }) {
 export function generateMetadata({ params }: { params: { region: string; system: string } }): Metadata {
   const { r, s, items } = load(params);
   const title = `${s.name} prices in ${r.inName}: compare stores`;
-  const description = `${items.length} ${s.name} products compared across independent stores in ${r.inName}, cheapest in-stock price first, with the saving on RRP.`;
+  const description = `${items.length} ${s.name} products compared across independent stores in ${r.inName}, each with its cheapest in-stock price and the saving on RRP.`;
   return {
     title: { absolute: title },
     description,

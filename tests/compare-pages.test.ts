@@ -17,6 +17,7 @@ test("every compare page's title fits 60 characters and its description fits 160
     for (const r of REGION_LIST) {
       const { title, description } = compareMetadata(p.slug, r.region);
       assert.ok(title.length <= 60, `${p.slug} ${r.region}: ${title} (${title.length})`);
+      assert.doesNotMatch(description, /price first/, "the lists run by how many stores stock a product");
       assert.ok(description.length <= 160, `${p.slug} ${r.region}: ${description} (${description.length})`);
       assert.match(title, /^Compare /, p.slug);
     }

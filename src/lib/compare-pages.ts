@@ -115,6 +115,6 @@ export function compareMetadata(slug: string, region: Region): { title: string; 
   const page = loadComparePage(slug, region);
   return {
     title: page.title,
-    description: `${page.total.toLocaleString("en")} ${page.def.name} products compared across independent stores in ${page.r.inName}, cheapest in-stock price first, with the saving on RRP.`,
+    description: `${page.total.toLocaleString("en")} ${page.def.name} products compared across independent stores in ${page.r.inName}, each with its cheapest in-stock price and the saving on RRP.`,
   };
 }
