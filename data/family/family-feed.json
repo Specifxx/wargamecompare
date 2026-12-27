@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wargame",
- "generatedAt": "2026-12-26T23:18:59.782Z",
+ "generatedAt": "2026-12-27T23:25:25.967Z",
  "links": {
   "UK": {
    "deals": "https://wargamecompare.com/uk/deals"
@@ -164,6 +164,20 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "AU",
+   "title": "Ossiarch Bonereapers: Mortek Guard",
+   "url": "https://wargamecompare.com/au/p/ossiarch-bonereapers-mortek-guard",
+   "cents": 4900,
+   "currency": "AUD",
+   "store": "Vault Games",
+   "image": "https://cdn.shopify.com/s/files/1/0931/5267/4090/files/rn-image_picker_lib_temp_1bda5cb4-06ff-471e-94d5-7f519a180db6.jpg?v=1780257344&width=200",
+   "refCents": 9200,
+   "refLabel": "median store price",
+   "savingPct": 47
+  },
+  {
+   "kind": "deal",
+   "cluster": "hobby",
+   "region": "AU",
    "title": "Chaos Space Marines: Raptors",
    "url": "https://wargamecompare.com/au/p/chaos-space-marines-raptors",
    "cents": 5846,
@@ -173,20 +187,6 @@
    "refCents": 11000,
    "refLabel": "RRP",
    "savingPct": 47
-  },
-  {
-   "kind": "deal",
-   "cluster": "hobby",
-   "region": "AU",
-   "title": "Ossiarch Bonereapers: Mortek Guard",
-   "url": "https://wargamecompare.com/au/p/ossiarch-bonereapers-mortek-guard",
-   "cents": 4900,
-   "currency": "AUD",
-   "store": "Vault Games",
-   "image": "https://cdn.shopify.com/s/files/1/0931/5267/4090/files/rn-image_picker_lib_temp_1bda5cb4-06ff-471e-94d5-7f519a180db6.jpg?v=1780257344&width=200",
-   "refCents": 9100,
-   "refLabel": "median store price",
-   "savingPct": 46
   },
   {
    "kind": "deal",
