@@ -20,8 +20,8 @@ import { useSoftRegion } from "./SoftRegion";
 
 const TILE = "group flex h-full flex-col rounded-lg border border-line bg-surface p-2 transition-colors hover:border-ink/40";
 
-/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
-export const INLINE_ADS_ON = false;
+/** ON again since 2026-12-28 (owner: "For our non-TCG websites ... go much, much harder on all of the ads"); it was off from 3 to 28 Dec. */
+export const INLINE_ADS_ON = true;
 
 export function InlineAds(props: { tiles: AdTiles }) {
   if (!INLINE_ADS_ON) return null;
