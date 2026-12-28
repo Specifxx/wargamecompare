@@ -8,7 +8,6 @@ export const PLAN_SITE = {
   name: SITE_NAME,
   headline: "Know when to buy, and when to wait",
   subline: "Daily price tools, alerts and a watch list for miniatures and paints, built from the real prices of independent stores.",
-  independence: "We don't sell miniatures. Comparing prices stays free for everyone.",
   plansHref: "/premium",
   toolHref: (id: string, _region?: string) => `/premium/${id}`,
   dataUrl: (market: string) => `/api/gold/${market}`,
@@ -23,7 +22,7 @@ export const PLAN_SITE = {
   bullets: {
     bronze: ["Compare prices at every store", "Back-in-stock emails", "25 price alerts", "Top rows of every Premium tool"],
     silver: ["200 price alerts, one email each", "A watch list on every device", "One-tap back-in-stock emails", "No pop-up ads"],
-    gold: ["Everything in Silver", "Movers Board and Momentum Score", "Vanishing Stock and Price Gaps", "Floor Finder, Steady Climbers, Budget Risers", "Set Heat and Store Match-up", "CSV download of every list"],
+    gold: ["Everything in Silver", "Every price move, by day, week or month", "What is selling out, and what is at its lowest", "Stores priced well below the rest", "CSV download of every list"],
     diamond: ["Everything in Gold", "Your prices ranked against every rival", "Stock Gaps: what you should be selling", "Refreshed after every price import", "Verified mark on your store"],
   },
   compare: [
