@@ -46,6 +46,8 @@ export const PLACEMENTS = [
   "deals-popup-ebay", // the deals card: an eBay listing with its delivered price
   "takeover-ebay", // the takeover pop-up (components/SiteTakeover.tsx, owner 2026-12-18): sealed boxes with a live eBay listing
   "takeover-ebay-all", // the takeover pop-up: its "Shop all" eBay search
+  "top-ebay", // the slim row under the header (components/MoreAds.tsx, owner 2026-12-28)
+  "suggest-ebay", // the "Suggested for you" panel (components/MoreAds.tsx, owner 2026-12-28)
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];
 
