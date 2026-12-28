@@ -12,5 +12,8 @@ test("footer: no sister list, one internal link to /our-sites", () => {
   // 2026-11-08: one internal link to /our-sites, which lists every other family site once.
   assert.doesNotMatch(footer, /NETWORK_PAGE/);
   assert.match(footer, /href="\/our-sites"/);
-  assert.doesNotMatch(readFileSync(new URL("../src/app/(site)/our-sites/page.tsx", import.meta.url), "utf8"), /nofollow|sponsored/);
+  // One site per game (owner, 2026-12-28): links between our own sites are for people; Google does not count them.
+  const page = readFileSync(new URL("../src/app/(site)/our-sites/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /href=\{s\.url\} rel="noopener nofollow"/);
+  assert.doesNotMatch(page, /sponsored/);
 });
