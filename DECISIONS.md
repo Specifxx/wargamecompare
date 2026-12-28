@@ -2062,3 +2062,14 @@ place of, the gradients, medals and graphics of 25 Dec. The same change on every
 - **Dashboard:** a plain heading, and the tools as a list of names.
 - **The header's own Premium link** below the menu's width is plain text; its gold pill and star, and the bordered box around "Premium", are gone.
 - Plans, prices, what each plan includes, checkout, and every address are unchanged. `tests/premium-quiet.test.ts` keeps the look.
+
+## The quick view opens on eBay's listings (2026-12-28)
+
+Bill, 28 Dec: the listings "should be at the very, very top of the quick view … on the right side, and they should be above the price rows …
+and then you have all the price history, and then you have the price row". This reverses "No ad tiles above the quick view's prices"
+(2026-12-22) for the quick view only.
+
+- **Computer:** photo, name, the cheapest price with its store, and the stock line on the left. On the right eBay's live listings (this kit's
+  own first, then other kits of its game, up to eight), the price history as a 110px line, then the price rows. A phone stacks the same order.
+- With no listing the block is one slim tagged "Search eBay" line and claims no price. No history, no chart. No TCGplayer here.
+- Same stored listings, same tag (`quickview-ebay-more`), no eBay call. The server HTML of every page is unchanged.

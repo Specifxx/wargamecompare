@@ -96,11 +96,16 @@ test("the phone dock: narrow screens only, never on the first screen, never besi
   assert.doesNotMatch(d + s, /amazon/i, "no Amazon in the dock");
 });
 
-// Owner, 22 Dec 2026: no ad tiles between a shopper and the prices in the quick view.
-test("the quick view's eBay ad tiles are off, in the panel and in its API", () => {
-  assert.match(readFileSync(new URL("../src/lib/quick-ebay-ads.ts", import.meta.url), "utf8"), /QUICK_EBAY_ADS_ON: boolean = false/);
+// Owner, 28 Dec 2026: the eBay listings "should be at the very, very top of the quick view" (they were off from 22 Dec).
+test("the quick view: eBay listings first, then the price history, then the rows; this kit's own listing leads", () => {
+  const qv = src("components/QuickView.tsx");
+  const at = ["<QuickEbayAds", "<PriceHistory", "<PriceList"].map((x) => qv.indexOf(x));
+  assert.ok(at.every((n) => n > 0) && at[0] < at[1] && at[1] < at[2], at.join());
+  assert.match(src("app/api/quick/[region]/[slug]/route.ts"), /\[\.\.\.pickTiles\(region, own, 1, "quickview-ebay-more"\), \.\.\.more\]/);
+  assert.doesNotMatch(src("components/QuickEbayAds.tsx").replace(/^\/\/.*$/gm, ""), /amazon/i);
+  assert.match(readFileSync(new URL("../src/lib/quick-ebay-ads.ts", import.meta.url), "utf8"), /QUICK_EBAY_ADS_ON: boolean = true/);
   assert.match(readFileSync(new URL("../src/components/QuickEbayAds.tsx", import.meta.url), "utf8"), /if \(!QUICK_EBAY_ADS_ON/);
-  assert.match(readFileSync(new URL("../src/app/api/quick/[region]/[slug]/route.ts", import.meta.url), "utf8"), /QUICK_EBAY_ADS_ON && p\.system/);
+  assert.match(readFileSync(new URL("../src/app/api/quick/[region]/[slug]/route.ts", import.meta.url), "utf8"), /QUICK_EBAY_ADS_ON \? \{ \.\.\.body, ebayAds/);
 });
 
 // Owner, 2026-12-05: the ad strips stay, but their label is a small "Ad" tag, never the word "Sponsored".

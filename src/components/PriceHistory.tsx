@@ -11,7 +11,8 @@ function shortDay(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 }
 
-export function PriceHistory({ points, region }: { points: HistoryPoint[]; region: Region }) {
+/** `compact`: the quick view's small chart (owner, 2026-12-28), one heading line and a 110px line, above its price rows. */
+export function PriceHistory({ points, region, compact = false }: { points: HistoryPoint[]; region: Region; compact?: boolean }) {
   const stats = historyStats(points);
   if (!stats) return null;
   const lo = stats.low.cents!;
@@ -42,6 +43,28 @@ export function PriceHistory({ points, region }: { points: HistoryPoint[]; regio
   const change = stats.last.cents! - stats.first.cents!;
   const changeText =
     change === 0 ? "unchanged" : `${change < 0 ? "down" : "up"} ${formatPrice(Math.abs(change), region)} (${Math.round((Math.abs(change) / stats.first.cents!) * 100)}%)`;
+
+  if (compact)
+    return (
+      <section aria-label="Price history" className="mb-5">
+        <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+          <span className="font-bold">Price history</span>
+          <span className="tabular text-xs text-muted">
+            Lowest {formatPrice(lo, region)} · {shortDay(stats.low.day)}
+          </span>
+        </p>
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="mt-1.5 h-[110px] w-full text-brand" role="img" aria-label={`Cheapest in-stock store price from ${shortDay(points[0].day)} to ${shortDay(points[n - 1].day)}: lowest ${formatPrice(lo, region)}, highest ${formatPrice(hi, region)}.`}>
+          <line x1={PAD.l} x2={W - PAD.r} y1={y(lo)} y2={y(lo)} stroke="rgb(var(--line))" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+          {paths.map((p, i) => (
+            <path key={i} d={p} fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+        <p className="flex justify-between text-xs text-muted" aria-hidden="true">
+          <span>{shortDay(points[0].day)}</span>
+          <span>{shortDay(points[n - 1].day)}</span>
+        </p>
+      </section>
+    );
 
   return (
     <div className="card p-4 sm:p-5">

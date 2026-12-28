@@ -79,6 +79,7 @@ every rule you change.
   Owner, 2026-12-05: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. The ad strips are labelled "Ad", not "Sponsored".
 - Store partner codes (`src/lib/store-partner-deals.ts`) are a label beside a price, never a re-rank.
 - The ONE ad block of a page (`InlineAds.tsx`, owner 2026-11-13; the side rails and every eBay strip and box are gone): a native horizontal card of up to six live eBay tiles above the footer, browser-only with its height reserved, never in the server HTML, never counted as a store. The phone dock (`DockAds.tsx`) stays.
+- The quick view (owner, 2026-12-28: the listings "should be at the very, very top"): photo, name and cheapest price on the left; on the right eBay's live listings (`QuickEbayAds.tsx`, this kit's own first), then the small price history, then the price rows.
 
 ## Amazon's price on the Amazon row (owner, 2026-11-05)
 
