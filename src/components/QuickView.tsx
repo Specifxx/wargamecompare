@@ -1,15 +1,18 @@
 "use client";
 // The quick view (owner, 2026-10-30: "I really like the kaeyoung quick view pop ups", ported from K Young). A click on
 // any product tile (a[data-qv]) opens this panel at once with what the tile already knows (photo, name), then fills in
-// every store's price from /api/quick/<region>/<id>, CDN-cached for a day. The tile stays a real link: crawlers, new
+// every store's price from /api/quick/<region>/<id>, CDN-cached for a day. Order (owner, 2026-12-28): photo, name and cheapest price on
+// the left; eBay's live listings, the price history, then the price rows on the right; a phone stacks them in that order. The tile stays a real link: crawlers, new
 // tabs and modified clicks go to the product page, whose server HTML keeps every price. eBay first, Amazon second, as
 // on the page.
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/Link";
 import type { PriceListData } from "@/lib/price-rows";
 import { PriceList } from "./PriceList";
+import { PriceHistory } from "./PriceHistory";
+import type { HistoryPoint } from "@/lib/price-history";
 import { QuickEbayAds, type QuickEbayAdsData } from "./QuickEbayAds";
-import { isRegion, type Region } from "@/lib/regions";
+import { isRegion } from "@/lib/regions";
 import { ShareButton } from "./ShareButton";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
 
@@ -29,7 +32,9 @@ interface Data {
   /** the product page's path and the share message (lib/share-link.ts) */
   path?: string;
   share?: string;
-  /** The quick view's eBay ads (owner, 2026-11-18); absent in a response the CDN kept from before, or with fewer than three. */
+  /** the daily cheapest in-stock store price; absent in a response the CDN kept from before */
+  history?: HistoryPoint[];
+  /** The quick view's eBay listings; absent in a response the CDN kept from before. */
   ebayAds?: QuickEbayAdsData;
 }
 
@@ -151,46 +156,49 @@ export function QuickView() {
   const got = data && data !== "loading" ? data : null;
   const name = got?.name || head.name;
   const img = head.img || got?.img || null;
+  const region = regionOf(head.api);
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={name}>
       <button type="button" aria-label="Close" tabIndex={-1} className="qv-backdrop absolute inset-0 bg-black/55 backdrop-blur-[2px]" onClick={close} />
-      <div className="qv-panel relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-lift sm:rounded-2xl">
-        <div className="flex items-start gap-4 border-b border-line p-4 sm:p-5">
-          <div className="plate relative h-28 w-28 shrink-0 sm:h-32 sm:w-32">
-            {img ? <img src={img} alt="" className="absolute inset-0 h-full w-full object-contain p-2 mix-blend-multiply" /> : <div className="flex h-full items-center justify-center text-xs text-sold">No photo</div>}
+      <div className="qv-panel relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-lift sm:rounded-2xl">
+        <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center rounded-full bg-surface/90 text-muted hover:bg-raised hover:text-ink">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <div className="min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[280px_minmax(0,1fr)]">
+          <div className="flex items-start gap-4 border-b border-line p-4 pr-14 sm:p-5 sm:pr-14 lg:block lg:border-b-0 lg:border-r lg:pr-5">
+            <div className="plate relative h-24 w-24 shrink-0 lg:aspect-square lg:h-auto lg:w-full">
+              {img ? <img src={img} alt="" className="absolute inset-0 h-full w-full object-contain p-2 mix-blend-multiply" /> : <div className="flex h-full items-center justify-center text-xs text-sold">No photo</div>}
+            </div>
+            <div className="min-w-0 flex-1 lg:mt-4">
+              <h2 className="break-words font-display text-lg font-bold leading-snug tracking-tight lg:text-xl">{name || <span className="qv-shimmer inline-block h-5 w-48 rounded" />}</h2>
+              {got ? <CheapestLine rows={got.rows} /> : data === "loading" && <span className="qv-shimmer mt-1.5 block h-7 w-36 rounded" aria-hidden />}
+              {got && (
+                <p className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted">
+                  <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold ${got.inStock > 0 ? "bg-open-soft text-open" : "bg-sold-soft text-sold"}`}>
+                    <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+                    {got.inStock > 0 ? `In stock at ${got.inStock} of ${got.stores} ${got.stores === 1 ? "store" : "stores"}` : got.stores ? `Sold out at all ${got.stores} ${got.stores === 1 ? "store" : "stores"}` : "Not in stock"}
+                  </span>
+                </p>
+              )}
+            </div>
           </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="font-display text-xl font-bold leading-snug tracking-tight sm:text-2xl">{name || <span className="qv-shimmer inline-block h-5 w-48 rounded" />}</h2>
-            {got && (
-              <p className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted">
-                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold ${got.inStock > 0 ? "bg-open-soft text-open" : "bg-sold-soft text-sold"}`}>
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-                  {got.inStock > 0 ? `In stock at ${got.inStock} of ${got.stores} ${got.stores === 1 ? "store" : "stores"}` : got.stores ? `Sold out at all ${got.stores} ${got.stores === 1 ? "store" : "stores"}` : "Not in stock"}
-                </span>
-              </p>
+          <div className="min-w-0 p-4 sm:p-5">
+            {data === "loading" ? (
+              <Skeleton />
+            ) : data ? (
+              <>
+                {data.ebayAds && isRegion(region) && <QuickEbayAds data={data.ebayAds} region={region} />}
+                {data.history && isRegion(region) && <PriceHistory points={data.history} region={region} compact />}
+                <h3 className="mb-2 text-sm font-bold">Every store&rsquo;s price</h3>
+                <PriceList {...data.rows} compact />
+                {data.share && data.path && <ShareButton title={name} path={data.path} text={data.share} className="mt-4" />}
+              </>
+            ) : (
+              <p className="rounded-xl border border-line p-4 text-sm text-muted lg:mr-12">Prices did not load. The full page has every store&rsquo;s price.</p>
             )}
-            {got?.share && got.path && <ShareButton title={name} path={got.path} text={got.share} className="mt-2" />}
           </div>
-          <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="-mr-1 -mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
-        </div>
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5">
-          <h3 className="eyebrow mb-3">Every store&rsquo;s price</h3>
-          {data === "loading" ? (
-            <Skeleton />
-          ) : data ? (
-            <>
-              {/* The eBay ad strip leads the prices (2026-12-02: ads at the point of decision, above the rows; below the list it sat
-                  under every store row and was never seen). */}
-              {data.ebayAds && isRegion(regionOf(head.api)) && <QuickEbayAds data={data.ebayAds} region={regionOf(head.api) as Region} />}
-              <PriceList {...data.rows} compact />
-            </>
-          ) : (
-            <p className="rounded-xl border border-line p-4 text-sm text-muted">Prices did not load. The full page has every store&rsquo;s price.</p>
-          )}
         </div>
         <div className="border-t border-line p-4 sm:px-5">
           <Link href={head.href} onClick={hide} data-quickview-fullpage className="btn-primary flex min-h-12 w-full justify-center px-5 py-3 text-base">
@@ -202,9 +210,31 @@ export function QuickView() {
   );
 }
 
+/** The cheapest price beside the name: the row the table below calls the cheapest. Nothing when no row carries it. */
+function CheapestLine({ rows }: { rows: PriceListData }) {
+  const store = rows.stores.find((r) => r.cheapest);
+  const best = rows.ebay.cheapest ? { price: rows.ebay.price, name: rows.ebay.label } : store ? { price: store.price, name: store.name } : null;
+  if (!best?.price) return null;
+  return (
+    <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+      <span className="text-xs text-muted">Cheapest price</span>
+      <span className="tabular text-xl font-bold leading-7">{best.price}</span>
+      <span className="text-sm font-semibold">{best.name}</span>
+    </p>
+  );
+}
+
 function Skeleton() {
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-xl border border-line" aria-label="Loading prices" aria-busy="true">
+    <div aria-label="Loading prices" aria-busy="true">
+      {/* the listings and the chart keep their place */}
+      <div className="mb-5 flex gap-2 overflow-hidden pt-11">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="qv-shimmer h-56 min-w-[140px] flex-1 rounded-lg" />
+        ))}
+      </div>
+      <div className="qv-shimmer mb-5 h-36 rounded-lg" />
+      <div className="divide-y divide-line overflow-hidden rounded-xl border border-line">
       {[0, 1, 2, 3, 4].map((i) => (
         <div key={i} className="flex items-center gap-3 px-4 py-4">
           <div className="flex-1 space-y-1.5">
@@ -214,6 +244,7 @@ function Skeleton() {
           <div className="qv-shimmer h-10 w-24 rounded-full" />
         </div>
       ))}
+      </div>
     </div>
   );
 }
