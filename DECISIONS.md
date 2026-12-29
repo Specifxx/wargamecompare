@@ -2113,3 +2113,11 @@ dynamic visual way", and "some suggestions in the search bar for people to click
 - Here: the hero's search list sits in its form instead of being fixed to the screen: the hero's scroll motion had moved it over the box once the page was scrolled.
 - The "Suggested for you" card does not open itself over the story's prices, as over a buy button (`.ps-scene` in `SuggestPanel.tsx`, the same file on the six
   non-card sites); it opens right after, and its tab stays.
+
+## 2026-12-29 · The scroll story sits after the ads and the products (owner)
+
+"the scroll through demo should come after and all the ads and everything should still be the main focus on the homepage"
+
+- `HomeStory` moves from right under the hero to below the ads, the moving prices, the product rows and the guides, just above the page's closing
+  text and questions. This replaces the place given in the entry above. The story itself and the searches under the search box are unchanged.
+- Never put it above an ad, a price row or a product row again. `tests/home-story-place.test.ts`.
