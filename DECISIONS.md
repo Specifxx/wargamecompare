@@ -2113,3 +2113,11 @@ dynamic visual way", and "some suggestions in the search bar for people to click
 - Here: the hero's search list sits in its form instead of being fixed to the screen: the hero's scroll motion had moved it over the box once the page was scrolled.
 - The "Suggested for you" card does not open itself over the story's prices, as over a buy button (`.ps-scene` in `SuggestPanel.tsx`, the same file on the six
   non-card sites); it opens right after, and its tab stays.
+
+## 2026-12-29 · Amazon's API is shared out by buy clicks (owner)
+
+Bill: "We should give the API based on the ratio of buy clicks a site gets." Every site shares one Amazon allowance per country, and
+since about 8 December Amazon sizes it by what the API's links sell. The 28 days to 28 December set each site's share of about 3,300
+US calls and 1,000 calls in each other country (searches in one import plus price calls in one build). Here: US 150 searches and 60 price calls, 35 and 30 elsewhere (was 100/20 everywhere).
+The numbers are ceilings: an environment variable can only lower them, and prices, matching and links work as before. This replaces the
+splits of 2026-11-19 and later. To change it, take fresh buy-click totals for all sites and change every site together.
