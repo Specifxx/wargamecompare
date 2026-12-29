@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wargame",
- "generatedAt": "2026-12-27T23:25:25.967Z",
+ "generatedAt": "2026-12-29T03:18:34.594Z",
  "links": {
   "UK": {
    "deals": "https://wargamecompare.com/uk/deals"
@@ -402,13 +402,13 @@
    "kind": "deal",
    "cluster": "hobby",
    "region": "US",
-   "title": "Horus Heresy: Age of Darkness Rulebook",
-   "url": "https://wargamecompare.com/us/p/horus-heresy-age-of-darkness-rulebook",
-   "cents": 3495,
+   "title": "Kill Team: Killzones",
+   "url": "https://wargamecompare.com/us/p/kill-team-killzones",
+   "cents": 1999,
    "currency": "USD",
-   "store": "Lazarus Games",
-   "image": "https://cdn.shopify.com/s/files/1/0663/4301/0534/files/HorusHeresy-AgeofDarkness-Rulebook.jpg?v=1751859750&width=200",
-   "refCents": 6812,
+   "store": "Gamers N Geeks",
+   "image": "https://cdn.shopify.com/s/files/1/2009/7935/products/Screenshot_2021-02-28GamesWorkshopWebstore_4.png?v=1614492051&width=200",
+   "refCents": 3900,
    "refLabel": "median store price",
    "savingPct": 49
   },
