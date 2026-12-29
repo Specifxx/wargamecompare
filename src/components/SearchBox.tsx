@@ -104,15 +104,16 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
     setActive(-1);
   };
 
-  // Where the list hangs: under the box (and following it while the page scrolls); the phone sheet needs no measurement.
+  // Where the header's list hangs: under the box (and following it while the page scrolls). The phone sheet and the hero's own list, which
+  // sits in the form (the hero's motion would shift a fixed one), need no measurement.
   useEffect(() => {
-    if (!visible || sheet) return;
+    if (!visible || sheet || big) return;
     const place = () => {
       const r = formRef.current?.getBoundingClientRect();
       if (!r) return;
       const vw = document.documentElement.clientWidth;
-      const width = Math.min(vw - 16, big ? r.width : Math.max(r.width, 420));
-      const left = Math.max(8, Math.min(big ? r.left : r.right - width, vw - width - 8));
+      const width = Math.min(vw - 16, Math.max(r.width, 420));
+      const left = Math.max(8, Math.min(r.right - width, vw - width - 8));
       setPos({ top: r.bottom + 6, left, width });
     };
     place();
@@ -176,11 +177,13 @@ export function SearchBox({ region, size = "sm", autoFocus = false }: { region: 
       {sheet && <div aria-hidden="true" className="fixed inset-x-0 bottom-0 top-[var(--hdr)] z-40 bg-black/30" />}
       <div
         onMouseDown={(e) => e.preventDefault() /* keep focus in the box */}
-        style={sheet ? undefined : pos ? { top: pos.top, left: pos.left, width: pos.width } : { visibility: "hidden" }}
+        style={sheet || big ? undefined : pos ? { top: pos.top, left: pos.left, width: pos.width } : { visibility: "hidden" }}
         className={
           sheet
             ? "fixed inset-x-0 top-[var(--hdr)] z-50 max-h-[calc(100dvh-var(--hdr))] overflow-y-auto overscroll-contain border-b border-line bg-surface shadow-lift"
-            : "fixed z-50 overflow-y-auto overscroll-contain rounded-xl border border-line bg-surface shadow-lift"
+            : big
+              ? "absolute inset-x-0 top-full z-50 mt-1.5 overflow-hidden rounded-xl border border-line bg-surface text-left shadow-lift"
+              : "fixed z-50 overflow-y-auto overscroll-contain rounded-xl border border-line bg-surface shadow-lift"
         }
       >
         {!rows && (
