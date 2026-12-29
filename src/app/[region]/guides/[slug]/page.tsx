@@ -13,6 +13,7 @@ import { STORE_BY_KEY } from "@/lib/stores";
 import { detailIndexed } from "@/lib/index-tiers";
 import { guidePhotos } from "@/lib/guide-photos";
 import { GuideThumb } from "@/components/GuideThumb";
+import { Releases2027 } from "./Releases2027";
 
 export const dynamic = "force-dynamic";
 
@@ -184,7 +185,8 @@ function Trajectory({ r, all }: { r: RegionInfo; all: Summary[] }) {
         changed: the rise was announced on 30 August and took effect on 6 October, at about 4% on the products it touched, and GW&rsquo;s half-year report to November
         2025 later put the year&rsquo;s rises on miniatures and books at about 3.5% and named roughly US$8 million of new US tariff costs as the largest drag on its
         margin. Nothing has been announced for 2026 as we write this. Our read is that the rise has moved to autumn for good, because an October rise sits between the
-        summer launches and the Christmas quarter, and that the next one lands in the same window in 2026 or early 2027, at a similar size unless tariffs move again.
+        summer launches and the Christmas quarter, and that the next one lands in the same window in 2026 or early 2027, at a similar size unless tariffs move again. What Games Workshop has dated so far is in{" "}
+        <Link href={`/${r.region}/guides/warhammer-2027-releases`} className="art-link">Warhammer 2027 releases</Link>.
       </P>
       <H2>What the stores are doing in {r.inName} today</H2>
       {gap ? (
@@ -405,7 +407,7 @@ export default function GuidePage({ params }: { params: { region: string; slug: 
       <PageHead crumbs={[{ path: `/${r.region}`, label: r.name }, { path: `/${r.region}/guides`, label: "Guides" }, { path: `/${r.region}/guides/${g.slug}`, label: h1 }]} title={h1} />
       {/* The guide's picture: real box photos from today's stores (lib/guide-photos.ts, owner 2026-12-18). */}
       <GuideThumb slug={g.slug} region={r.region} title={h1} className="guide-photo mb-8 mt-5 max-w-3xl" lazy={false} />
-      {g.slug === "warhammer-black-friday-2026" ? <BlackFriday r={r} all={all} /> : g.slug === "cheapest-way-to-start" ? <Start r={r} all={all} /> : g.slug === "discount-stores-vs-rrp" ? <Discounts r={r} all={all} /> : g.slug === "warhammer-gift-guide" ? <Gifts r={r} all={all} /> : <Trajectory r={r} all={all} />}
+      {g.slug === "warhammer-2027-releases" ? <Releases2027 r={r} all={all} /> : g.slug === "warhammer-black-friday-2026" ? <BlackFriday r={r} all={all} /> : g.slug === "cheapest-way-to-start" ? <Start r={r} all={all} /> : g.slug === "discount-stores-vs-rrp" ? <Discounts r={r} all={all} /> : g.slug === "warhammer-gift-guide" ? <Gifts r={r} all={all} /> : <Trajectory r={r} all={all} />}
       {/* The other guides as a short list of cards (the guides index's card, title only), not one run-on line of links. */}
       <nav aria-label="Other guides" className="mt-14">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">Other guides</p>

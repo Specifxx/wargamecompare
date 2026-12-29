@@ -2,7 +2,7 @@
 // question no hub page answers: how to start for the least money, and how much the discount stores really save.
 import type { Summary } from "./data";
 
-export type GuideSlug = "cheapest-way-to-start" | "discount-stores-vs-rrp" | "warhammer-prices-where-they-are-heading" | "warhammer-gift-guide" | "warhammer-black-friday-2026";
+export type GuideSlug = "cheapest-way-to-start" | "discount-stores-vs-rrp" | "warhammer-prices-where-they-are-heading" | "warhammer-gift-guide" | "warhammer-black-friday-2026" | "warhammer-2027-releases";
 
 export interface GuideInfo {
   slug: GuideSlug;
@@ -17,6 +17,13 @@ export interface GuideInfo {
 }
 
 export const GUIDES: GuideInfo[] = [
+  {
+    slug: "warhammer-2027-releases",
+    published: "2026-12-29",
+    title: "Warhammer 2027 releases: confirmed dates and what to buy now {in}",
+    h1: "Warhammer 2027 releases: confirmed dates, and what to buy now in {in}",
+    description: "Every 2027 Warhammer release with a confirmed date, from Legions Imperialis to Codex: Blood Angels, and which boxes to buy or skip in {in}.",
+  },
   {
     slug: "warhammer-black-friday-2026",
     published: "2026-11-08",
@@ -119,4 +126,19 @@ export function storeSavings(all: Summary[], offers: (id: string) => { s: string
     .filter(([, xs]) => xs.length >= min)
     .map(([store, xs]) => ({ store, compared: xs.length, typical: median(xs)!, under: xs.filter((x) => x > 0.005).length / xs.length }))
     .sort((a, b) => b.typical - a.typical || b.compared - a.compared);
+}
+
+/** The cheapest in-stock store against Games Workshop's price, over the region and per game (games with `min`+ products), biggest saving first. */
+export function gapBySystem(all: Summary[], min = 20): { n: number; typical: number; deep: number; systems: { system: string; n: number; typical: number }[] } | null {
+  const by = new Map<string, number[]>();
+  const every: number[] = [];
+  for (const s of all) {
+    if (!s.rrp || s.best == null || s.stores < 2) continue;
+    const off = (s.rrp - s.best) / s.rrp;
+    every.push(off);
+    if (s.product.system) by.set(s.product.system, [...(by.get(s.product.system) ?? []), off]);
+  }
+  if (every.length < 50) return null;
+  const systems = [...by].filter(([, v]) => v.length >= min).map(([system, v]) => ({ system, n: v.length, typical: median(v)! })).sort((a, b) => b.typical - a.typical);
+  return { n: every.length, typical: median(every)!, deep: every.filter((x) => x >= 0.2).length / every.length, systems };
 }

@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Summary } from "../src/lib/data";
-import { cheapestOfType, fill, GUIDES, storeSavings } from "../src/lib/guides";
+import { cheapestOfType, fill, gapBySystem, GUIDES, storeSavings } from "../src/lib/guides";
 
 const sum = (id: string, type: string, best: number | null, stores: number, rrp: number | null = null, system = "warhammer-40k"): Summary =>
   ({ product: { id, name: id, system, faction: null, type, ean: null, codes: [], code: null, image: null, firstSeen: "2026-10-01" }, best, bestStore: "a", inStock: stores, stores, rrp, off: null }) as Summary;
@@ -41,4 +41,13 @@ test("every guide has a real first-published date, and the Article markup carrie
   const page = readFileSync(new URL("../src/app/[region]/guides/[slug]/page.tsx", import.meta.url), "utf8");
   assert.match(page, /datePublished: g\.published/);
   assert.match(page, /dateModified/);
+});
+
+test("gapBySystem: two or more stores with a list price, small games left out, biggest saving first", () => {
+  const many = (sys: string, best: number, n: number) => Array.from({ length: n }, (_, i) => sum(`${sys}${i}`, "miniatures", best, 2, 10000, sys));
+  const all = [...many("age-of-sigmar", 7500, 30), ...many("warhammer-40k", 9000, 25), ...many("warcry", 5000, 3), sum("one", "miniatures", 1, 1, 10000)];
+  const g = gapBySystem(all)!;
+  assert.equal(g.n, 58);
+  assert.deepEqual(g.systems.map((s) => [s.system, s.n, Math.round(s.typical * 100)]), [["age-of-sigmar", 30, 25], ["warhammer-40k", 25, 10]]);
+  assert.equal(gapBySystem(all.slice(0, 10)), null);
 });

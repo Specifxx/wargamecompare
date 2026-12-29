@@ -8,6 +8,7 @@ import type { Region } from "./regions";
 // (hotlinked, never copied) of the most-stocked in-stock box of each kind in that region today. They are its card on the home
 // page and the guides index, its header picture, its og:image and its JSON-LD image. Never a drawn cover or AI art.
 export const GUIDE_TYPES: Record<GuideSlug, string[]> = {
+  "warhammer-2027-releases": ["army-sets", "miniatures", "combat-patrols"],
   "warhammer-black-friday-2026": ["starter-sets", "combat-patrols", "paint-sets"],
   "cheapest-way-to-start": ["starter-sets", "combat-patrols", "paint-sets"],
   "discount-stores-vs-rrp": ["combat-patrols", "army-sets", "miniatures"],
