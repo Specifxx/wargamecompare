@@ -3,6 +3,8 @@ import Link from "@/components/Link";
 import { ChristmasBanner } from "@/components/ChristmasBanner";
 import { Flag } from "@/components/Flag";
 import { CategoryTiles } from "@/components/HomeVisuals";
+import { HomeStory, heroTries } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { Hero, HeroHand, WaysIn } from "@/components/home/Hero";
 import { HomePeek } from "@/components/plans/HomePeek";
 import { ProductGrid } from "@/components/ProductCard";
@@ -95,6 +97,7 @@ export default function RegionHome({ params }: { params: { region: string } }) {
         </p>
         <div className="hero-search">
           <SearchBox region={r.region} size="lg" />
+          <SearchTries words={heroTries()} />
         </div>
         <RegionChips region={r.region} className="hero-markets max-sm:hidden" />
         <p className="hero-meta">
@@ -110,6 +113,9 @@ export default function RegionHome({ params }: { params: { region: string } }) {
       </Hero>
 
       <div className="page">
+        <div className="mt-12">
+          <HomeStory region={r.region} wanted={wanted} />
+        </div>
         {/* Christmas only (1 November to Boxing Day; hidden by CSS otherwise). */}
         <div className="mt-8">
           <ChristmasBanner
