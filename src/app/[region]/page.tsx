@@ -113,9 +113,6 @@ export default function RegionHome({ params }: { params: { region: string } }) {
       </Hero>
 
       <div className="page">
-        <div className="mt-12">
-          <HomeStory region={r.region} wanted={wanted} />
-        </div>
         {/* Christmas only (1 November to Boxing Day; hidden by CSS otherwise). */}
         <div className="mt-8">
           <ChristmasBanner
@@ -174,6 +171,12 @@ export default function RegionHome({ params }: { params: { region: string } }) {
             <ProductGrid items={popular} region={r.region} />
           </Section>
         )}
+        {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+            main focus (owner, 2026-12-29). */}
+        <div className="mt-12">
+          <HomeStory region={r.region} wanted={wanted} />
+        </div>
+
         <section className="prose-wg mt-14 max-w-3xl">
           <h2>How WargameCompare works</h2>
           <p>
