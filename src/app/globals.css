@@ -1471,9 +1471,12 @@ html[data-wall="list"] .deck-list .kit-cell .kit-foot { flex: none; margin: 0; }
   .pp-top > :first-child > * { max-width: none; }
   .pp-top > :first-child > p { font-size: .6875rem; line-height: 1.3; }
   .pp-top h1 { font-size: 1.5rem; line-height: 1.15; }
-  .pp-top .pp-clear { clear: both; }
+  .pp-top::after { content: ""; display: block; clear: both; }
 }
 @media (max-width: 1023px) { .pp-top .pf-facts > * { min-height: 2rem; } }
+/* The item page's columns (owner, 2026-12-30): the gap sets the blocks apart, headings one size down. */
+[data-item-page] section { margin-top: 0; }
+[data-item-page] .sec-title { font-size: 1.25rem; line-height: 1.75rem; }
 /* stage:end */
 
 /* A row of pills wider than the screen ends in a "More" button that opens all of it (components/MoreRow.tsx, 2026-12-28). */

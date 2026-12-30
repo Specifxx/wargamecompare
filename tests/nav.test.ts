@@ -56,7 +56,7 @@ test("the cheapest row leads the list and the paid rows sit at the top of the sa
   assert.match(list, /★ Best price/);
   assert.doesNotMatch(list, />Cheapest</);
   for (const s of [page, list]) assert.doesNotMatch(s, /Shown first/); // owner, 2026-10-30: no wording about the order
-  assert.match(page, /placement="product-best-ebay"/);
+  assert.match(page, /<QuickEbayAds page data=\{ebayListings\(p, region, "item-ebay"\)\}/);
   assert.match(read("src/lib/price-rows.ts"), /cheapest: o\.in && i === 0 && !ebayWins && !amazonWins,/);
   assert.match(read("src/components/Search.tsx"), /placement="browse-ebay"/);
 });

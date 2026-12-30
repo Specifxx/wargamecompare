@@ -15,16 +15,12 @@ import { shopifyCartUrl } from "./checkout-link";
 import { awinUrl, clickref, isAwinLink } from "./awin";
 
 export const PLACEMENTS = [
-  "product-best", // product page: the best-price card's button
   "product-table", // product page: the store price table
   "product-ebay", // product page: the eBay row pinned first in the price list
-  "product-best-ebay", // product page: the eBay button beside the best price
+  "item-ebay", // product page: eBay's listings, first in the right column (owner, 2026-12-30)
   "product-amazon", // product page: the Amazon row
   "product-wayland", // product page: the Wayland Games row
   "product-sticky", // product page, phones: the buy bar
-  "product-best-alt", // product page: the nearest paid price under the best price (lib/price-rows.ts paidAlternativeFor)
-  "product-sticky-alt", // product page, phones: the same line in the buy bar
-  "product-soldout", // product page, sold out everywhere: the eBay / Amazon box
   "browse-empty", // browse with no results: eBay search
   "browse-ebay", // browse with a query: the eBay row above the results
   "deals", // deals page rows
