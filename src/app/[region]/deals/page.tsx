@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
@@ -74,6 +75,7 @@ export default function DealsPage({ params }: { params: { region: string } }) {
           <p className="deck-none">No deals today.</p>
         )}
       </div>
+      <PremiumLine at="deals" region={r.region} />
       <FamilyCluster region={r.region} />
     </div>
   );
