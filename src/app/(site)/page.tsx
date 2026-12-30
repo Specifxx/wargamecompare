@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { ChristmasBanner } from "@/components/ChristmasBanner";
@@ -105,6 +106,8 @@ export default function Landing() {
           />
         </div>
 
+        {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+        <DayBar place="home" className="pl-daily-home pl-daily-gap" />
         {/* Real prices and product links in the landing page's server HTML, every region's (crawl-audit-sites, 2026-10-30). */}
         {blocks.map(({ r, savings }) =>
           savings.length ? (
