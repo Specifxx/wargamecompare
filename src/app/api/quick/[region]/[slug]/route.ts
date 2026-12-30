@@ -1,8 +1,7 @@
-import { ebayFor, historyFor, offersFor, product, summariesFor, summaryOf } from "@/lib/data";
+import { historyFor, offersFor, product, summaryOf } from "@/lib/data";
 import { weekOfHistory } from "@/lib/price-history";
-import { pickTiles } from "@/lib/ebay-tiles";
-import { QUICK_EBAY_ADS_ON, QUICK_EBAY_MAX } from "@/lib/quick-ebay-ads";
-import { ebayLabel, ebaySearchUrl } from "@/lib/affiliate";
+import { ebayListings } from "@/lib/ebay-tiles";
+import { QUICK_EBAY_ADS_ON } from "@/lib/quick-ebay-ads";
 import { productShareText } from "@/lib/share-link";
 import { STORE_BY_KEY } from "@/lib/stores";
 import { priceRows } from "@/lib/price-rows";
@@ -24,14 +23,8 @@ export function GET(_req: Request, { params }: { params: { region: string; slug:
     // 7 days, whoever asks. A member's browser reads /api/history for the rest (lib/history-access.ts).
     history: weekOfHistory(historyFor(p.id, params.region)),
     share: productShareText(p.name, offersFor(p.id, params.region), (k) => STORE_BY_KEY.get(k)?.name ?? k, (c) => formatPrice(c, params.region as Region)) };
-  // The quick view's eBay listings (owner, 2026-12-28: "at the very, very top"): this kit's own live listing first, then other kits
-  // of its game, widest stocked first, photo and delivered price only. Read from the import's own eBay matches: no eBay call.
-  const region = params.region as Region;
-  const sameGame = summariesFor(region).filter((x) => x.product.id !== p.id && x.inStock > 0 && x.product.system === p.system).slice(0, 40);
-  const own = s && ebayFor(p.id, region) ? [s] : [];
-  const more = p.system ? pickTiles(region, sameGame, 40, "quickview-ebay-more") : [];
-  const tiles = [...pickTiles(region, own, 1, "quickview-ebay-more"), ...more].filter((t) => t.image && t.price != null).slice(0, QUICK_EBAY_MAX);
-  const full = QUICK_EBAY_ADS_ON ? { ...body, ebayAds: { label: ebayLabel(region), search: ebaySearchUrl(p.name, region, "quickview-ebay-more"), tiles } } : body;
+  // The quick view's eBay listings (owner, 2026-12-28: "at the very, very top"): lib/ebay-tiles.ts.
+  const full = QUICK_EBAY_ADS_ON ? { ...body, ebayAds: ebayListings(p, params.region, "quickview-ebay-more") } : body;
   return new Response(JSON.stringify(full), {
     headers: {
       "content-type": "application/json; charset=utf-8",

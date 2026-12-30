@@ -85,6 +85,8 @@ every rule you change.
   and typing, is eBay only and never for Premium members. This wins over any older "no pop-ups" or "no strip at the top" line here. `tests/more-ads.test.ts`.
 - The ad block above the footer (`InlineAds.tsx`, owner 2026-11-13; the side rails and every eBay strip and box are gone): a native horizontal card of up to six live eBay tiles above the footer, browser-only with its height reserved, never in the server HTML, never counted as a store. The phone dock (`DockAds.tsx`) stays.
 - The quick view (owner, 2026-12-28: the listings "should be at the very, very top"): photo, name and cheapest price on the left; on the right eBay's live listings (`QuickEbayAds.tsx`, this kit's own first), then the small price history, then the price rows.
+- Product pages the same (owner, 2026-12-30): left photo and name, the alert, facts; right eBay's live listings, price history, the price rows. No best-price box.
+  `tests/item-page-order.test.ts`.
 
 ## Amazon's price on the Amazon row (owner, 2026-11-05)
 
