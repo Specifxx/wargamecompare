@@ -17,20 +17,22 @@ export interface QuickEbayAdsData {
   tiles: Tile[];
 }
 
-export function QuickEbayAds({ data, region }: { data: QuickEbayAdsData; region: Region }) {
+/** `page`: the product page's copy (owner, 2026-12-30), its own heading and placement, `item-ebay`. */
+export function QuickEbayAds({ data, region, page = false }: { data: QuickEbayAdsData; region: Region; page?: boolean }) {
+  const placement = page ? "item-ebay" : "quickview-ebay-more";
   if (!QUICK_EBAY_ADS_ON || (!data.tiles.length && !data.search)) return null;
   const priceRegion: Region = region === "nz" ? "au" : region;
   const search = data.search && (
-    <OutboundLink href={data.search} rel={REL_PAID} retailer={data.label} placement="quickview-ebay-more" className="ml-auto inline-flex min-h-10 shrink-0 items-center text-sm font-semibold text-brand hover:underline">
+    <OutboundLink href={data.search} rel={REL_PAID} retailer={data.label} placement={placement} className="ml-auto inline-flex min-h-10 shrink-0 items-center text-sm font-semibold text-brand hover:underline">
       Search eBay
     </OutboundLink>
   );
   return (
-    <aside data-ad="quickview" aria-label={`Ad listings on ${data.label}`} className="mb-5">
-      <div className="flex min-h-10 items-center gap-2 text-sm lg:pr-12">
-        <span className="font-bold">{data.label}</span>
+    <aside data-ad={page ? "item" : "quickview"} aria-label={`Ad listings on ${data.label}`} className={page ? "px-3 pb-3 pt-2 sm:px-4" : "mb-5"}>
+      <div className={`flex min-h-10 items-center gap-2 text-sm ${page ? "" : "lg:pr-12"}`}>
+        {page ? <h2 className="font-display text-xl font-bold">Live listings on {data.label}</h2> : <span className="font-bold">{data.label}</span>}
         <span className="ad-pill">Ad</span>
-        <span className="truncate text-xs text-muted">{data.tiles.length ? "listings" : "new, Buy It Now"}</span>
+        <span className={page ? "hidden" : "truncate text-xs text-muted"}>{data.tiles.length ? "listings" : "new, Buy It Now"}</span>
         {search}
       </div>
       {data.tiles.length > 0 && (
@@ -38,7 +40,7 @@ export function QuickEbayAds({ data, region }: { data: QuickEbayAdsData; region:
           <ul role="list" className="scroller mt-1 items-stretch gap-2">
             {data.tiles.map((t) => (
               <li key={t.id} className="w-[140px] sm:w-[calc((100%-1.5rem)/4)] sm:min-w-[140px]">
-                <OutboundLink href={t.href} rel={REL_PAID} retailer={data.label} placement="quickview-ebay-more" className="group flex h-full flex-col rounded-lg border border-line bg-surface p-1.5 transition-colors hover:border-ink/40">
+                <OutboundLink href={t.href} rel={REL_PAID} retailer={data.label} placement={placement} className="group flex h-full flex-col rounded-lg border border-line bg-surface p-1.5 transition-colors hover:border-ink/40">
                   <span className="plate relative block aspect-square w-full">
                     {t.image && <img src={t.image} alt={`${t.name} on eBay`} width={160} height={160} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-1" />}
                   </span>

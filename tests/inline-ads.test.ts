@@ -101,7 +101,7 @@ test("the quick view: eBay listings first, then the price history, then the rows
   const qv = src("components/QuickView.tsx");
   const at = ["<QuickEbayAds", "<PriceHistory", "<PriceList"].map((x) => qv.indexOf(x));
   assert.ok(at.every((n) => n > 0) && at[0] < at[1] && at[1] < at[2], at.join());
-  assert.match(src("app/api/quick/[region]/[slug]/route.ts"), /\[\.\.\.pickTiles\(region, own, 1, "quickview-ebay-more"\), \.\.\.more\]/);
+  assert.match(src("lib/ebay-tiles.ts"), /\[\.\.\.pickTiles\(region, own, 1, placement\), \.\.\.pickTiles\(region, sameGame/);
   assert.doesNotMatch(src("components/QuickEbayAds.tsx").replace(/^\/\/.*$/gm, ""), /amazon/i);
   assert.match(readFileSync(new URL("../src/lib/quick-ebay-ads.ts", import.meta.url), "utf8"), /QUICK_EBAY_ADS_ON: boolean = true/);
   assert.match(readFileSync(new URL("../src/components/QuickEbayAds.tsx", import.meta.url), "utf8"), /if \(!QUICK_EBAY_ADS_ON/);
