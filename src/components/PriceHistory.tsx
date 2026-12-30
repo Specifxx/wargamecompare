@@ -1,7 +1,9 @@
+"use client";
 // The product page's price history (lib/price-history.ts): the cheapest in-stock store price per day, drawn as a step line
-// in plain server-rendered SVG (no client JS, no chart library). A day no store had it in stock breaks the line.
-import { historyStats, type HistoryPoint } from "@/lib/price-history";
+// in plain SVG (no chart library) under the 1D to All buttons (HistoryRanges.tsx). A day no store had it in stock breaks the line.
+import { historyStats, type HistoryPoint, type WeekOfHistory } from "@/lib/price-history";
 import { formatPrice, type Region } from "@/lib/regions";
+import { HistoryRanges } from "./HistoryRanges";
 
 const W = 640;
 const H = 170;
@@ -12,9 +14,24 @@ function shortDay(iso: string): string {
 }
 
 /** `compact`: the quick view's small chart (owner, 2026-12-28), one heading line and a 110px line, above its price rows. */
-export function PriceHistory({ points, region, compact = false }: { points: HistoryPoint[]; region: Region; compact?: boolean }) {
+export function PriceHistory({ history, id, region, compact = false }: { history: WeekOfHistory; id: string; region: Region; compact?: boolean }) {
+  const body = (
+    <HistoryRanges<{ history: HistoryPoint[] }> recorded={history.recorded} since={history.since} src={`/api/history/${region}/${id}`}>
+      {(days, full) => <Chart points={(full?.history ?? history.week).slice(days === Infinity ? 0 : -(days + 1))} region={region} compact={compact} />}
+    </HistoryRanges>
+  );
+  if (!compact) return <div className="card p-4 sm:p-5">{body}</div>;
+  return (
+    <section aria-label="Price history" className="mb-5">
+      <h3 className="mb-1 text-sm font-bold">Price history</h3>
+      {body}
+    </section>
+  );
+}
+
+function Chart({ points, region, compact }: { points: HistoryPoint[]; region: Region; compact: boolean }) {
   const stats = historyStats(points);
-  if (!stats) return null;
+  if (!stats) return <p className="py-4 text-sm text-muted">No store had it in stock on two of these days.</p>;
   const lo = stats.low.cents!;
   const hi = stats.high.cents!;
   const span = Math.max(hi - lo, Math.round(hi * 0.05), 1);
@@ -46,10 +63,10 @@ export function PriceHistory({ points, region, compact = false }: { points: Hist
 
   if (compact)
     return (
-      <section aria-label="Price history" className="mb-5">
-        <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-          <span className="font-bold">Price history</span>
-          <span className="tabular text-xs text-muted">
+      <>
+        <p className="tabular flex flex-wrap items-baseline justify-between gap-x-3 text-xs text-muted">
+          <span>{changeText === "unchanged" ? "No change" : `${change < 0 ? "▼" : "▲"} ${changeText}`} since {shortDay(stats.first.day)}</span>
+          <span>
             Lowest {formatPrice(lo, region)} · {shortDay(stats.low.day)}
           </span>
         </p>
@@ -63,11 +80,11 @@ export function PriceHistory({ points, region, compact = false }: { points: Hist
           <span>{shortDay(points[0].day)}</span>
           <span>{shortDay(points[n - 1].day)}</span>
         </p>
-      </section>
+      </>
     );
 
   return (
-    <div className="card p-4 sm:p-5">
+    <>
       <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <div>
           <dt className="text-xs text-faint">Latest</dt>
@@ -105,6 +122,6 @@ export function PriceHistory({ points, region, compact = false }: { points: Hist
       <p className="mt-2 text-xs text-faint">
         The cheapest in-stock price at the stores we compare, recorded at each daily price check (a day the check did not run keeps the day before&rsquo;s price). Gaps are days no store had it in stock. eBay and Amazon are not counted.
       </p>
-    </div>
+    </>
   );
 }

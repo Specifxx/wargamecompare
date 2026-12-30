@@ -9,12 +9,13 @@
 //
 // Pure (no data read): tests/price-history.test.ts checks it directly.
 import type { Market } from "./regions";
+import { FREE_WINDOW } from "./history-access";
 import type { Offer } from "./types";
 
 /** Day 0: the first import (2026-10-28). */
 export const EPOCH = "2026-10-28";
-/** The chart's window: about three months. */
-export const CHART_DAYS = 90;
+/** The longest series read: a year (a visitor's page carries 7 days of it, lib/history-access.ts). */
+export const CHART_DAYS = 366;
 
 export interface HistoryFile {
   v: 1;
@@ -114,4 +115,16 @@ export function historyStats(points: readonly HistoryPoint[]): HistoryStats | nu
     if (p.cents! > high.cents!) high = p;
   }
   return { low, high, first: priced[0], last: priced[priced.length - 1], priced: priced.length };
+}
+
+/** What a page or the quick view carries of a series: the last 7 days, and how many days the record holds (lib/history-access.ts). */
+export interface WeekOfHistory {
+  week: HistoryPoint[];
+  recorded: number;
+  since: string;
+}
+/** Null when fewer than two days carry a price (nothing to chart). */
+export function weekOfHistory(points: readonly HistoryPoint[]): WeekOfHistory | null {
+  if (!historyStats(points)) return null;
+  return { week: points.slice(-FREE_WINDOW), recorded: points.length, since: points[0].day };
 }
