@@ -4,13 +4,13 @@ import { WatchesView } from "@/components/premium/WatchesView";
 import { SITE_NAME } from "@/lib/site";
 
 // A member's own watches, drawn in their browser from RiftCompare's service. Private, so never indexed.
-export const metadata: Metadata = { title: "My watches", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "My price alerts", robots: { index: false, follow: false } };
 
 export default function WatchesPage() {
   return (
     <div className="page max-w-3xl py-12">
-      <Breadcrumbs items={[{ path: "/", label: SITE_NAME }, { path: "/watches", label: "My watches" }]} />
-      <h1 className="ph-title mt-6">My watches</h1>
+      <Breadcrumbs items={[{ path: "/", label: SITE_NAME }, { path: "/watches", label: "My price alerts" }]} />
+      <h1 className="ph-title mt-6">My price alerts</h1>
       <div className="mt-6">
         <WatchesView />
       </div>
