@@ -1,4 +1,5 @@
 import { ebayFor, historyFor, offersFor, product, summariesFor, summaryOf } from "@/lib/data";
+import { weekOfHistory } from "@/lib/price-history";
 import { pickTiles } from "@/lib/ebay-tiles";
 import { QUICK_EBAY_ADS_ON, QUICK_EBAY_MAX } from "@/lib/quick-ebay-ads";
 import { ebayLabel, ebaySearchUrl } from "@/lib/affiliate";
@@ -19,8 +20,9 @@ export function GET(_req: Request, { params }: { params: { region: string; slug:
   const s = summaryOf(p.id, params.region);
   const body = { id: p.id, stores: s?.stores ?? 0, inStock: s?.inStock ?? 0, rows: priceRows(p, params.region, "quickview"), name: p.name, img: thumb(p.image, 400) ?? null, path: `/${params.region}/p/${p.id}`,
     // The share message (lib/share-link.ts): the real gap between the region's cheapest and dearest in-stock store.
-    // The daily cheapest in-stock store price, for the small chart above the rows (owner, 2026-12-28).
-    history: historyFor(p.id, params.region),
+    // The daily cheapest in-stock store price, for the small chart above the rows (owner, 2026-12-28): the last
+    // 7 days, whoever asks. A member's browser reads /api/history for the rest (lib/history-access.ts).
+    history: weekOfHistory(historyFor(p.id, params.region)),
     share: productShareText(p.name, offersFor(p.id, params.region), (k) => STORE_BY_KEY.get(k)?.name ?? k, (c) => formatPrice(c, params.region as Region)) };
   // The quick view's eBay listings (owner, 2026-12-28: "at the very, very top"): this kit's own live listing first, then other kits
   // of its game, widest stocked first, photo and delivered price only. Read from the import's own eBay matches: no eBay call.
