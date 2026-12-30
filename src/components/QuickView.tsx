@@ -214,13 +214,12 @@ export function QuickView() {
 /** The cheapest price beside the name: the row the table below calls the cheapest. Nothing when no row carries it. */
 function CheapestLine({ rows }: { rows: PriceListData }) {
   const store = rows.stores.find((r) => r.cheapest);
-  const best = rows.ebay.cheapest ? { price: rows.ebay.price, name: rows.ebay.label } : store ? { price: store.price, name: store.name } : null;
+  const best = rows.ebay.cheapest ? { price: rows.ebay.price } : store ? { price: store.price } : null;
   if (!best?.price) return null;
   return (
     <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
-      <span className="text-xs text-muted">Cheapest price</span>
+      <span className="text-xs text-muted">From</span>
       <span className="tabular text-xl font-bold leading-7">{best.price}</span>
-      <span className="text-sm font-semibold">{best.name}</span>
     </p>
   );
 }

@@ -31,7 +31,7 @@ export default function DealsPage({ params }: { params: { region: string } }) {
   const answer = listAnswer(
     `Biggest Warhammer savings in ${r.inName}`,
     meta().updatedAt,
-    list.map((d) => ({ name: d.s.product.name, price: formatPrice(d.s.best!, r.region), shop: STORE_BY_KEY.get(d.s.bestStore ?? "")?.name ?? d.s.bestStore!, note: `${Math.round(d.saving * 100)}% under ${d.basis === "rrp" ? "the RRP" : "the median"} of ${formatPrice(d.ref, r.region)}` })),
+    list.map((d) => ({ name: d.s.product.name, price: formatPrice(d.s.best!, r.region), note: `${Math.round(d.saving * 100)}% under ${d.basis === "rrp" ? "the RRP" : "the median"} of ${formatPrice(d.ref, r.region)}` })),
   );
   return (
     <div className="page py-6 sm:py-8">

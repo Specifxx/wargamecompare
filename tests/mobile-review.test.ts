@@ -104,10 +104,10 @@ test("the search box expands on focus, the search filters hide behind a Filters 
   assert.match(readFileSync(new URL("../src/components/QuickEbayAds.tsx", import.meta.url), "utf8"), /w-\[140px\]/);
 });
 
-test("the phone buy bar follows the cheapest price, and a checkout link says Go to checkout", () => {
+test("the phone bar leads to the price table and names no store (owner, 2026-12-30)", () => {
   const page = readFileSync(new URL("../src/app/[region]/p/[slug]/page.tsx", import.meta.url), "utf8");
-  assert.match(page, /const paidHero =/);
-  assert.match(readFileSync(new URL("../src/components/StickyBuyBar.tsx", import.meta.url), "utf8"), /isCheckoutLink\(href\) \? "Go to checkout" : "View deal"/);
+  assert.match(page, /<StickyBuyBar price=\{formatPrice\(best\.p, region\)\} stores=\{inStock\} \/>/);
+  assert.match(readFileSync(new URL("../src/components/StickyBuyBar.tsx", import.meta.url), "utf8"), /<a href="#prices"[^>]*>\s*See all prices/);
 });
 
 test("Premium keeps the ads", () => {
