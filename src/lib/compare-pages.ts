@@ -13,7 +13,7 @@ import { homeFloor, dearer } from "./home";
 import { rankSummaries } from "./home-demand";
 import { hubIndexable } from "./index-tiers";
 import { formatPrice, REGIONS, type Region, type RegionInfo } from "./regions";
-import { STORE_BY_KEY, storesInMarket } from "./stores";
+import { storesInMarket } from "./stores";
 
 export interface ComparePageDef {
   /** URL slug under /<region>/ (no leading slash). */
@@ -80,7 +80,7 @@ export function loadComparePage(slug: string, region: Region): ComparePageData {
       ? ([
           [
             `What is the cheapest ${def.name} product in stock in ${r.inName}?`,
-            `${cheapest.product.name} from ${formatPrice(cheapest.best as number, region)} at ${STORE_BY_KEY.get(cheapest.bestStore as string)?.name ?? cheapest.bestStore}, the cheapest in-stock price at the latest price check.`,
+            `${cheapest.product.name} from ${formatPrice(cheapest.best as number, region)} at the latest price check. Its page lists every store's price.`,
           ],
         ] as [string, string][])
       : []),
