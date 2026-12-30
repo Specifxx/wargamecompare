@@ -49,10 +49,9 @@ test("the cheapest shop is the cheapest orderable listing, else the cheapest at 
   assert.equal(cheapestShop([]), null);
 });
 
-test("the page links the cheapest shop through the store link builder and is in the sitemap, nav and daily import", () => {
+test("the page sends nobody to one shop (owner, 2026-12-30) and is in the sitemap, nav and daily import", () => {
   const page = readFileSync("src/app/[region]/pre-orders/page.tsx", "utf8");
-  assert.match(page, /storeUrl\(best\.u/);
-  assert.match(page, /placement="preorders-best"/);
+  assert.doesNotMatch(page, /storeUrl|OutboundLink|STORE_BY_KEY/);
   assert.match(readFileSync("src/lib/sitemap.ts", "utf8"), /at\("\/pre-orders"\)/);
   assert.match(readFileSync("src/lib/nav.ts", "utf8"), /\/pre-orders`/);
 });

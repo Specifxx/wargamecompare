@@ -16,7 +16,6 @@ import {
   AMAZON_DISCLOSURE,
   amazonSearchUrl,
   EBAY_DISCLOSURE,
-  storeUrl,
 } from "@/lib/affiliate";
 import { FACTION_BY_SLUG, SYSTEM_BY_SLUG, TYPE_BY_SLUG } from "@/lib/catalog";
 import { culledType, historyFor, meta, offersFor, product, productAsksIndex, regionsListing, rrpFor, summariesFor, summaryOf } from "@/lib/data";
@@ -30,7 +29,6 @@ import { regionOr404 } from "@/lib/page";
 import { formatPrice, REGIONS, type Region } from "@/lib/regions";
 import { jsonLd, ogFor, regionAlternates } from "@/lib/seo";
 import { STORE_BY_KEY } from "@/lib/stores";
-import { dealForHost } from "@/lib/store-partner-deals";
 import { SITE_URL } from "@/lib/site";
 import { productShareText } from "@/lib/share-link";
 import { ShareButton } from "@/components/ShareButton";
@@ -94,18 +92,9 @@ export default function ProductPage({ params }: { params: { region: string; slug
   const storeName = (k: string) => STORE_BY_KEY.get(k)?.name ?? k;
   const photoStore = offers.find((o) => o.u && p.image)?.s;
   const rows = priceRows(p, region, "product");
-  const bestHref = best ? storeUrl(best.u, dealForHost(new URL(best.u).hostname)?.ref, { checkout: best.in }) : null;
-  // The cheapest-price header matches the table (DexCompare mobile review, 2026-12-02): when eBay or Amazon is genuinely
-  // cheapest, the phone bar shows that price too.
-  const paidHero =
-    rows.ebay.cheapest && rows.ebay.price
-      ? { name: "eBay", price: rows.ebay.price, href: rows.ebay.href, label: "Buy on eBay" }
-      : rows.amazon?.cheapest && rows.amazon.live
-        ? { name: "Amazon", price: rows.amazon.live.price, href: rows.amazon.href, label: "Buy on Amazon" }
-        : null;
   const inStock = offers.filter((o) => o.in).length;
   const line = best
-    ? kitAnswer(region, updated, { name: p.name, price: formatPrice(best.p, region), shop: storeName(best.s), note: rrp && rrp > best.p ? `RRP ${formatPrice(rrp, region)}` : null, inStock, stores: offers.length })
+    ? kitAnswer(region, updated, { name: p.name, price: formatPrice(best.p, region), note: rrp && rrp > best.p ? `RRP ${formatPrice(rrp, region)}` : null, inStock, stores: offers.length })
     : null;
   const history = weekOfHistory(historyFor(p.id, region));
   const ld =
@@ -249,9 +238,7 @@ export default function ProductPage({ params }: { params: { region: string; slug
         </Section>
       )}
 
-      {best && bestHref && (
-        <StickyBuyBar price={paidHero?.price ?? formatPrice(best.p, region)} store={paidHero?.name ?? storeName(best.s)} href={paidHero?.href ?? bestHref} />
-      )}
+      {best && <StickyBuyBar price={formatPrice(best.p, region)} stores={inStock} />}
 
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />}
     </div>

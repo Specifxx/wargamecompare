@@ -52,10 +52,9 @@ export default function Image({ params }: { params: { region: string; slug: stri
           <div style={{ display: "flex", flexDirection: "column", marginTop: 34 }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
               <span style={{ fontSize: 72, fontWeight: 800, color: GREEN }}>{formatPrice(gap.low.priceCents, region)}</span>
-              <span style={{ fontSize: 30, color: INK }}>{`at ${gap.low.storeName}`}</span>
             </div>
             <div style={{ display: "flex", fontSize: 32, color: MUTED, marginTop: 6 }}>
-              {`up to ${formatPrice(gap.high.priceCents, region)} elsewhere${rrp ? ` · RRP ${formatPrice(rrp, region)}` : ""}`}
+              {`up to ${formatPrice(gap.high.priceCents, region)} at other stores${rrp ? ` · RRP ${formatPrice(rrp, region)}` : ""}`}
             </div>
           </div>
         ) : cheapest != null ? (

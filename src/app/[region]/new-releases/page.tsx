@@ -21,7 +21,7 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
 export function generateMetadata({ params }: { params: { region: string } }): Metadata {
   const r = regionOr404(params.region);
   const title = `New Warhammer releases and pre-orders in ${r.inName}: prices compared`;
-  const description = `This week's Warhammer pre-orders and new releases in ${r.inName}: release dates, and which store is cheapest, from the stores we compare.`;
+  const description = `This week's Warhammer pre-orders and new releases in ${r.inName}: release dates, and the lowest price of each, from the stores we compare.`;
   return { title: { absolute: title }, description, alternates: regionAlternates(r.region, "/new-releases", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/new-releases`, title, description) };
 }
 
@@ -77,7 +77,7 @@ export default function NewReleasesPage({ params }: { params: { region: string }
         <h2 className="sec-title">On pre-order now</h2>
         <p className="mt-1 text-sm">
           <Link href={`/${r.region}/pre-orders`} prefetch={false} className="link">
-            This Saturday&rsquo;s batch, with the cheapest shop for each kit
+            This Saturday&rsquo;s batch, with the lowest price for each kit
           </Link>
         </p>
         {preorders.length ? (

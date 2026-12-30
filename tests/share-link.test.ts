@@ -13,7 +13,7 @@ test("every shared link carries utm_source=share", () => {
 test("the share message names the real gap between two in-stock stores, else no numbers", () => {
   const name = (k: string) => k.toUpperCase();
   const fmt = (c: number) => `£${c / 100}`;
-  assert.match(productShareText("Kit", [{ s: "a", p: 4000, in: true }, { s: "b", p: 5000, in: true }, { s: "c", p: 100, in: false }], name, fmt), /£40 at A, up to £50 elsewhere \(20% less\)/);
+  assert.match(productShareText("Kit", [{ s: "a", p: 4000, in: true }, { s: "b", p: 5000, in: true }, { s: "c", p: 100, in: false }], name, fmt), /£40 to £50 at 2 stores \(20% less\)/);
   assert.equal(priceGap([{ priceCents: 1, storeName: "A" }]), null);
   assert.doesNotMatch(productShareText("Kit", [{ s: "a", p: 4000, in: true }], name, fmt), /£/);
 });
