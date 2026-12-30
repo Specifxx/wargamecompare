@@ -36,7 +36,7 @@ import { productShareText } from "@/lib/share-link";
 import { ShareButton } from "@/components/ShareButton";
 import { Flag } from "@/components/Flag";
 import { PriceHistory } from "@/components/PriceHistory";
-import { historyStats } from "@/lib/price-history";
+import { weekOfHistory } from "@/lib/price-history";
 
 export const dynamic = "force-dynamic";
 
@@ -107,7 +107,7 @@ export default function ProductPage({ params }: { params: { region: string; slug
   const line = best
     ? kitAnswer(region, updated, { name: p.name, price: formatPrice(best.p, region), shop: storeName(best.s), note: rrp && rrp > best.p ? `RRP ${formatPrice(rrp, region)}` : null, inStock, stores: offers.length })
     : null;
-  const history = historyFor(p.id, region);
+  const history = weekOfHistory(historyFor(p.id, region));
   const ld =
     productIndexable(s) && offers.some((o) => o.in)
       ? {
@@ -207,9 +207,9 @@ export default function ProductPage({ params }: { params: { region: string; slug
             <QuickEbayAds page data={ebayListings(p, region, "item-ebay")} region={region} />
           </div>
           <div data-item="history" className="order-3 min-w-0 empty:hidden">
-            {historyStats(history) && (
+            {history && (
               <Section title={`${p.name} price history in ${r.inName}`}>
-                <PriceHistory points={history} region={region} />
+                <PriceHistory history={history} id={p.id} region={region} />
               </Section>
             )}
           </div>

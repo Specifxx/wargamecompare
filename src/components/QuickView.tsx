@@ -10,7 +10,7 @@ import Link from "@/components/Link";
 import type { PriceListData } from "@/lib/price-rows";
 import { PriceList } from "./PriceList";
 import { PriceHistory } from "./PriceHistory";
-import type { HistoryPoint } from "@/lib/price-history";
+import type { WeekOfHistory } from "@/lib/price-history";
 import { QuickEbayAds, type QuickEbayAdsData } from "./QuickEbayAds";
 import { isRegion } from "@/lib/regions";
 import { ShareButton } from "./ShareButton";
@@ -33,7 +33,8 @@ interface Data {
   path?: string;
   share?: string;
   /** the daily cheapest in-stock store price; absent in a response the CDN kept from before */
-  history?: HistoryPoint[];
+  id: string;
+  history?: WeekOfHistory | null;
   /** The quick view's eBay listings; absent in a response the CDN kept from before. */
   ebayAds?: QuickEbayAdsData;
 }
@@ -190,7 +191,7 @@ export function QuickView() {
             ) : data ? (
               <>
                 {data.ebayAds && isRegion(region) && <QuickEbayAds data={data.ebayAds} region={region} />}
-                {data.history && isRegion(region) && <PriceHistory points={data.history} region={region} compact />}
+                {data.history && isRegion(region) && <PriceHistory history={data.history} id={data.id} region={region} compact />}
                 <h3 className="mb-2 text-sm font-bold">Every store&rsquo;s price</h3>
                 <PriceList {...data.rows} compact />
                 {data.share && data.path && <ShareButton title={name} path={data.path} text={data.share} className="mt-4" />}
