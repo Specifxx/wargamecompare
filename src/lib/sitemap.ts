@@ -1,6 +1,6 @@
 import { FACTIONS, SYSTEMS, TYPES } from "@/lib/catalog";
 import { COMPARE_PAGES, compareItems } from "@/lib/compare-pages";
-import { demandProductIds, lastMoved, meta, summariesFor } from "@/lib/data";
+import { demandProductIds, lastMoved, meta, product, summariesFor } from "@/lib/data";
 import { GUIDES } from "@/lib/guides";
 import { detailIndexed, hubIndexable, sitemapProducts } from "@/lib/index-tiers";
 import { REGION_LIST, isRegion, type Region } from "@/lib/regions";
@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site";
 import { storesInMarket } from "@/lib/stores";
 import { withoutOffSeasonSales } from "@/lib/sale-seasons";
 import { offeredToGoogle } from "@/lib/sitemap-rules";
+import { pathInGoogleCore, productInGoogleCore } from "@/lib/google-core";
 
 // Only pages that pass their index tier (lib/index-tiers.ts): a new domain should spend Google's crawl on real comparisons.
 // One file per region plus one for the site pages, listed by the index at /sitemap.xml (SEO audit 2026-11-03: the single
@@ -26,6 +27,15 @@ export function sitemapParts(): string[] {
 export function sitemapPart(part: string): SitemapUrl[] | null {
   const today = new Date().toISOString().slice(0, 10);
   return everyPage(part)?.filter((e) => offeredToGoogle(new URL(e.url).pathname, today)) ?? null;
+}
+
+/** What Google reads of a part: the core (lib/google-core.ts). /sitemaps/<part>.xml serves this; IndexNow sends the others the full part. */
+export function googleSitemapPart(part: string): SitemapUrl[] | null {
+  return sitemapPart(part)?.filter((e) => {
+    const path = new URL(e.url).pathname;
+    const [region, section, id] = path.split("/").filter(Boolean);
+    return pathInGoogleCore(path) && (section !== "p" || productInGoogleCore(region, product(id)?.type));
+  }) ?? null;
 }
 
 function everyPage(part: string): SitemapUrl[] | null {

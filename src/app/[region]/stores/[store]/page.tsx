@@ -15,6 +15,7 @@ import { StoreBadgeBox } from "@/components/StoreBadgeBox";
 import { storeBadge } from "@/lib/embed";
 import { STORE_BY_KEY, storeHost } from "@/lib/stores";
 import { dealForHost } from "@/lib/store-partner-deals";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,7 @@ export function generateMetadata({ params }: { params: { region: string; store: 
   const { r, s } = load(params);
   const title = `${s.name} Warhammer prices compared`;
   const description = `Where ${s.name} is the cheapest Warhammer stockist in ${r.inName} today, compared with the other stores we track.`;
-  return { title: { absolute: title }, description, alternates: { canonical: `${SITE_URL}/${r.region}/stores/${s.key}` }, openGraph: ogFor(`/${r.region}/stores/${s.key}`, title, description) };
+  return { title: { absolute: title }, description, ...googleRobots(pathInGoogleCore(`/${r.region}/stores/${s.key}`)), alternates: { canonical: `${SITE_URL}/${r.region}/stores/${s.key}` }, openGraph: ogFor(`/${r.region}/stores/${s.key}`, title, description) };
 }
 
 export default function StorePage({ params }: { params: { region: string; store: string } }) {

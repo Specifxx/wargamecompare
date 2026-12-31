@@ -2239,3 +2239,13 @@ changing anything (2026-12-29) and then went straight to the last. That rule is 
 - Checked at 500 to 5,000 pixels a second, with thumb flicks on a slowed phone and with a wheel: every step shows up to about 1,500 a second and
   on repeated flicks. A single sweep of three or more screens a second can carry the stage off the screen before its last step.
   `tests/price-story.test.ts`.
+
+## 2026-12-31 · Google reads a short list; every other engine keeps every page (owner: "less is more")
+
+- Bill: "lets cut down on stuff to make our SEO better - less is more". We listed 2,423 addresses in five countries; Google showed 71 of them in 28 days.
+- `lib/google-core.ts` now decides what Google is asked to read: the US in full for hubs, guides, games, factions and the box kinds people look up by name
+  (Combat Patrols, starter sets, army sets), and every other country's home page. About 115 addresses.
+- The rest say noindex to Google by name only. They stay live, linked and in the full list IndexNow sends to Bing and the others (`sitemapPart`);
+  `/sitemaps/*` serves `googleSitemapPart`. Hreflang names only copies Google may read.
+- The rule reads the page's type and country, never stock or price, so a page does not flip in and out.
+- Off switch: `GOOGLE_CORE_ONLY = false`. Read on 10 and 24 January. `tests/google-core.test.ts`.

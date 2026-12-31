@@ -5,6 +5,7 @@ import { hubIndexable } from "@/lib/index-tiers";
 import { regionOr404 } from "@/lib/page";
 import { REGION_LIST } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
     title: { absolute: title },
     description,
     alternates: regionAlternates(r.region, `/${SLUG}`, regions),
-    robots: hubIndexable(compareItems(COMPARE_PAGE_BY_SLUG[SLUG], r.region)) ? undefined : { index: false, follow: true },
+    ...(hubIndexable(compareItems(COMPARE_PAGE_BY_SLUG[SLUG], r.region)) ? googleRobots(pathInGoogleCore(`/${r.region}/${SLUG}`)) : { robots: { index: false, follow: true } }),
     openGraph: ogFor(`/${r.region}/${SLUG}`, title, description),
   };
 }
