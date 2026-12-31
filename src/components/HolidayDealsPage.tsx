@@ -9,6 +9,7 @@ import { regionOr404 } from "@/lib/page";
 import { formatPrice, REGION_LIST } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
 import { STORE_BY_KEY } from "@/lib/stores";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 // The Black Friday and Cyber Monday pages (DECISIONS.md, "Black Friday page", 2026-11-02, and "Black Friday strip and Cyber
 // Monday page", 2026-11-07): today's deals at one URL each, kept every year.
@@ -24,7 +25,7 @@ export function holidayMetadata(event: HolidayEvent, region: string): Metadata {
   const description = event === "black-friday"
     ? `Black Friday and Cyber Monday ${year} Warhammer deals in ${r.inName}: kits, Combat Patrols and paints at least 10% under RRP or the median store price today, updated every day.`
     : `Cyber Monday ${year} Warhammer deals in ${r.inName}: kits, Combat Patrols and paints that online stores sell at least 10% under RRP or the median store price today, updated every day.`;
-  return { title: { absolute: title }, description, alternates: regionAlternates(r.region, `/${event}`, REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/${event}`, title, description) };
+  return { title: { absolute: title }, description, ...googleRobots(pathInGoogleCore(`/${r.region}/${event}`)), alternates: regionAlternates(r.region, `/${event}`, REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/${event}`, title, description) };
 }
 
 export function HolidayDealsPage({ event, region }: { event: HolidayEvent; region: string }) {

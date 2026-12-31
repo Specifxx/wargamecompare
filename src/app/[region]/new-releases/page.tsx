@@ -11,6 +11,7 @@ import type { ReleaseItem } from "@/lib/releases";
 import { ogFor, regionAlternates } from "@/lib/seo";
 import { KitTile } from "@/components/list/KitTile";
 import { fanOf } from "@/lib/list-fan";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 // New releases and pre-orders (lib/releases.ts): what stores are taking pre-orders for, with the release date their own titles
 // state, then what the import first saw in the last 45 days. Cached by the CDN like every region page (next.config.js).
@@ -22,7 +23,7 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const r = regionOr404(params.region);
   const title = `New Warhammer releases and pre-orders in ${r.inName}: prices compared`;
   const description = `This week's Warhammer pre-orders and new releases in ${r.inName}: release dates, and the lowest price of each, from the stores we compare.`;
-  return { title: { absolute: title }, description, alternates: regionAlternates(r.region, "/new-releases", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/new-releases`, title, description) };
+  return { title: { absolute: title }, description, ...googleRobots(pathInGoogleCore(`/${r.region}/new-releases`)), alternates: regionAlternates(r.region, "/new-releases", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/new-releases`, title, description) };
 }
 
 function Rows({ items, region, kind }: { items: ReleaseItem[]; region: Parameters<typeof formatPrice>[1]; kind: "pre" | "new" }) {

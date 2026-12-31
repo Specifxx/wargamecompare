@@ -11,6 +11,7 @@ import { formatPrice, REGION_LIST, type Region } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
 import { KitTile } from "@/components/list/KitTile";
 import { fanOf } from "@/lib/list-fan";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 // THIS SATURDAY'S PRE-ORDERS (owner, 2026-12-19; lib/preorder-week.ts, DECISIONS.md): Games Workshop's weekly pre-order batch with
 // the lowest price per kit (no one shop named: owner, 2026-12-30), then everything else still on pre-order. Every price is a store's own, in the region's currency; a
@@ -24,7 +25,7 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const r = regionOr404(params.region);
   const title = `This Saturday's Warhammer pre-orders in ${r.inName}: prices compared`;
   const description = `Games Workshop's new pre-orders this week in ${r.inName}, with every shop's price for each kit, from the stores we compare. Store prices in ${r.currency}, checked daily.`;
-  return { title: { absolute: title }, description, alternates: regionAlternates(r.region, "/pre-orders", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/pre-orders`, title, description) };
+  return { title: { absolute: title }, description, ...googleRobots(pathInGoogleCore(`/${r.region}/pre-orders`)), alternates: regionAlternates(r.region, "/pre-orders", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/pre-orders`, title, description) };
 }
 
 function Row({ it, region }: { it: WeekRow; region: Region }) {

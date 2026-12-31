@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { REGIONS, X_DEFAULT_REGION, type Region } from "./regions";
 import { GW_DISCLAIMER, SITE_NAME, SITE_URL } from "./site";
+import { pathInGoogleCore } from "./google-core";
 
 /** BreadcrumbList for a page's visible breadcrumb trail; the last item is the page itself (SEO audit, 2026-11-03). */
 export function breadcrumbLd(items: { name: string; path: string }[]) {
@@ -46,6 +47,8 @@ export function siteJsonLd() {
 
 /** Metadata alternates for a page that exists under several regions at `/<region><rest>`. */
 export function regionAlternates(region: Region, rest: string, regions: Region[]): Metadata["alternates"] {
+  // hreflang is Google's: only the copies it is asked to read, and none on a copy it is not (lib/google-core.ts).
+  regions = pathInGoogleCore(`/${region}${rest}`) ? regions.filter((r) => pathInGoogleCore(`/${r}${rest}`)) : [];
   const languages: Record<string, string> = {};
   for (const r of regions) languages[REGIONS[r].hreflang] = `${SITE_URL}/${r}${rest}`;
   const xd = regions.includes(X_DEFAULT_REGION) ? X_DEFAULT_REGION : regions[0];

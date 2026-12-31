@@ -15,6 +15,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { KitTile } from "@/components/list/KitTile";
 import { WallView } from "@/components/list/WallView";
 import { fanOf } from "@/lib/list-fan";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const r = regionOr404(params.region);
   const title = `Warhammer deals in ${r.inName} today: biggest savings on RRP`;
   const description = `Warhammer kits, Combat Patrols and paints at least 10% under RRP (or under the median store price) in ${r.inName} today, from the stores we compare.`;
-  return { title: { absolute: title }, description, alternates: regionAlternates(r.region, "/deals", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/deals`, title, description, `/${r.region}/deals/opengraph-image`) };
+  return { title: { absolute: title }, description, ...googleRobots(pathInGoogleCore(`/${r.region}/deals`)), alternates: regionAlternates(r.region, "/deals", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/deals`, title, description, `/${r.region}/deals/opengraph-image`) };
 }
 
 export default function DealsPage({ params }: { params: { region: string } }) {

@@ -108,6 +108,12 @@ day), shared with FigureCompare and no other site: 2,500 each, capped by `EBAY_D
 it on your own initiative, and never use a card site's keyset. The website holds no eBay credential. `/api/ebay/account-deletion` must stay
 deployed while the keyset exists.
 
+## Google reads a short list (owner, 2026-12-31: "less is more")
+
+`lib/google-core.ts` decides which pages Google is asked to read, for the page's robots tag (`googleRobots`), hreflang and `/sitemaps/*` alike. The rest
+say noindex to Google by name only and stay in the full list (IndexNow). A new page type gets a line there. The rule never reads stock or price.
+Off switch `GOOGLE_CORE_ONLY`. `tests/google-core.test.ts`.
+
 ## The site watches itself
 
 `ops-monitor.yml` runs `scripts/ops-monitor.ts` every six hours (weekly while idle, 19 Nov to 19 Dec 2026; checks in `src/lib/ops.ts`,

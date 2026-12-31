@@ -7,6 +7,7 @@ import { ogFor, regionAlternates } from "@/lib/seo";
 import { storeHost, storesInMarket } from "@/lib/stores";
 import { PageHead } from "@/components/PageHead";
 import { SuggestStore } from "@/components/ReportForms";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const n = storesInMarket(r.market).length;
   const title = `Where to buy Warhammer in ${r.inName}: ${n} discount stores compared`;
   const description = `The ${n} independent Warhammer stockists in ${r.inName} whose prices WargameCompare compares every day, with how much of each range they have in stock.`;
-  return { title: { absolute: title }, description, alternates: regionAlternates(r.region, "/stores", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/stores`, title, description) };
+  return { title: { absolute: title }, description, ...googleRobots(pathInGoogleCore(`/${r.region}/stores`)), alternates: regionAlternates(r.region, "/stores", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/stores`, title, description) };
 }
 
 export default function StoresPage({ params }: { params: { region: string } }) {

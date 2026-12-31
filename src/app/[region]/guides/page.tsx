@@ -6,6 +6,7 @@ import { regionOr404 } from "@/lib/page";
 import { GuideThumb } from "@/components/GuideThumb";
 import { REGION_LIST } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const r = regionOr404(params.region);
   const title = `Warhammer buying guides for ${r.inName}`;
   const description = `Buying guides written around today's Warhammer prices in ${r.inName}: how to start for less and how much each discount store saves.`;
-  return { title: { absolute: title }, description, alternates: regionAlternates(r.region, "/guides", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/guides`, title, description) };
+  return { title: { absolute: title }, description, ...googleRobots(pathInGoogleCore(`/${r.region}/guides`)), alternates: regionAlternates(r.region, "/guides", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/guides`, title, description) };
 }
 
 export default function GuidesIndex({ params }: { params: { region: string } }) {

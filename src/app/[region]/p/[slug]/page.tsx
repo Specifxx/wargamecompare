@@ -35,6 +35,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { Flag } from "@/components/Flag";
 import { PriceHistory } from "@/components/PriceHistory";
 import { weekOfHistory } from "@/lib/price-history";
+import { googleRobots, productInGoogleCore } from "@/lib/google-core";
 
 export const dynamic = "force-dynamic";
 
@@ -69,7 +70,7 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
     description,
     // hreflang only between indexable copies; a noindex page advertises none (SEO audit, 2026-11-07).
     alternates: indexable ? regionAlternates(r.region, `/p/${p.id}`, listed.filter((x) => productAsksIndex(p.id, x))) : { canonical: `${SITE_URL}/${r.region}/p/${p.id}` },
-    robots: indexable ? undefined : { index: false, follow: true },
+    ...(indexable ? googleRobots(productInGoogleCore(r.region, p.type)) : { robots: { index: false, follow: true } }),
     openGraph: { ...ogFor(`/${r.region}/p/${p.id}`, title, description), ...(p.image ? { images: [{ url: p.image }] } : {}) },
   };
 }
