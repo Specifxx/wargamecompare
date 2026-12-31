@@ -11,6 +11,7 @@ import { HOME_REGION_SCRIPT, REGION_BOOT_SCRIPT } from "@/lib/regions";
 import { QuickView } from "@/components/QuickView";
 import { RateCard } from "@/components/site-reviews/RateCard";
 import "./globals.css";
+import "./story.css";
 import "@/components/plans/plans.css";
 import "@/components/plans/member.css";
 // The cart list's styles (components/cart): imported here, never from a component, so node tests can load them.

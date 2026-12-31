@@ -2093,6 +2093,16 @@ and then you have all the price history, and then you have the price row". This 
 - With no listing the block is one slim tagged "Search eBay" line and claims no price. No history, no chart. No TCGplayer here.
 - Same stored listings, same tag (`quickview-ebay-more`), no eBay call. The server HTML of every page is unchanged.
 
+## Warhammer 2027 releases guide, and scroll-driven blocks in guides (2026-12-29)
+
+Bill, 29 Dec: new-year guides on every site, "make them really cool, dynamic, like have some scroll animations". `/<region>/guides/warhammer-2027-releases`
+gives only dates Games Workshop has confirmed, each with its source, and says which armies have none. The savings per game (`gapBySystem`) are
+computed from the region's prices each day.
+
+- The blocks (`src/lib/story.ts`, `src/app/story.css`) are plain HTML and CSS scroll timelines: no script, readable without motion, still for
+  reduced motion.
+- Update the page when Games Workshop dates Codex: Blood Angels or shows a new roadmap (it opened 2025 and 2026 with a January show).
+
 ## 2026-12-29 · The home page shows what the site does while you scroll, and the search box can be tried with a tap (owner)
 
 "when you scroll down, it visually like shows you like what our website does ... like the price rows and everything in a very, very like very cool
