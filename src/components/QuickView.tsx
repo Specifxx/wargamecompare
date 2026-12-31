@@ -10,7 +10,7 @@ import Link from "@/components/Link";
 import type { PriceListData } from "@/lib/price-rows";
 import { PriceList } from "./PriceList";
 import { PriceHistory } from "./PriceHistory";
-import type { HistoryPoint } from "@/lib/price-history";
+import type { WeekOfHistory } from "@/lib/price-history";
 import { QuickEbayAds, type QuickEbayAdsData } from "./QuickEbayAds";
 import { isRegion } from "@/lib/regions";
 import { ShareButton } from "./ShareButton";
@@ -33,7 +33,8 @@ interface Data {
   path?: string;
   share?: string;
   /** the daily cheapest in-stock store price; absent in a response the CDN kept from before */
-  history?: HistoryPoint[];
+  id: string;
+  history?: WeekOfHistory | null;
   /** The quick view's eBay listings; absent in a response the CDN kept from before. */
   ebayAds?: QuickEbayAdsData;
 }
@@ -190,7 +191,7 @@ export function QuickView() {
             ) : data ? (
               <>
                 {data.ebayAds && isRegion(region) && <QuickEbayAds data={data.ebayAds} region={region} />}
-                {data.history && isRegion(region) && <PriceHistory points={data.history} region={region} compact />}
+                {data.history && isRegion(region) && <PriceHistory history={data.history} id={data.id} region={region} compact />}
                 <h3 className="mb-2 text-sm font-bold">Every store&rsquo;s price</h3>
                 <PriceList {...data.rows} compact />
                 {data.share && data.path && <ShareButton title={name} path={data.path} text={data.share} className="mt-4" />}
@@ -213,13 +214,12 @@ export function QuickView() {
 /** The cheapest price beside the name: the row the table below calls the cheapest. Nothing when no row carries it. */
 function CheapestLine({ rows }: { rows: PriceListData }) {
   const store = rows.stores.find((r) => r.cheapest);
-  const best = rows.ebay.cheapest ? { price: rows.ebay.price, name: rows.ebay.label } : store ? { price: store.price, name: store.name } : null;
+  const best = rows.ebay.cheapest ? { price: rows.ebay.price } : store ? { price: store.price } : null;
   if (!best?.price) return null;
   return (
     <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
-      <span className="text-xs text-muted">Cheapest price</span>
+      <span className="text-xs text-muted">From</span>
       <span className="tabular text-xl font-bold leading-7">{best.price}</span>
-      <span className="text-sm font-semibold">{best.name}</span>
     </p>
   );
 }

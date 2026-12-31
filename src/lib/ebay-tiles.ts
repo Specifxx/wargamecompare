@@ -1,8 +1,9 @@
 // The eBay tiles of the ad block and the phone dock (components/InlineAds.tsx, DockAds.tsx): real products with their live eBay
 // listing (photo and delivered price), else a tagged search. Server-only (reads data/ebay.json through lib/data.ts).
-import { ebayAffiliateUrl, ebaySearchUrl, type Placement } from "@/lib/affiliate";
+import { ebayAffiliateUrl, ebayLabel, ebaySearchUrl, type Placement } from "@/lib/affiliate";
 import { SYSTEM_BY_SLUG } from "@/lib/catalog";
-import { ebayFor, type Summary } from "@/lib/data";
+import { ebayFor, summariesFor, summaryOf, type Summary } from "@/lib/data";
+import { QUICK_EBAY_MAX } from "@/lib/quick-ebay-ads";
 import type { Region } from "@/lib/regions";
 
 export interface Tile {
@@ -33,4 +34,14 @@ export function pickTiles(region: Region, items: Summary[], max: number, placeme
 
 function systemLabel(system: string | null): string {
   return (system && SYSTEM_BY_SLUG.get(system)?.name) || "Games Workshop";
+}
+
+/** The eBay block of the quick view and the product page: this kit's own live listing first, then other kits of its game, widest
+ *  stocked first, photo and delivered price only. Read from the import's own eBay matches: no eBay call. */
+export function ebayListings(p: Summary["product"], region: Region, placement: Placement): { label: string; search: string; tiles: Tile[] } {
+  const s = summaryOf(p.id, region);
+  const own = s && ebayFor(p.id, region) ? [s] : [];
+  const sameGame = p.system ? summariesFor(region).filter((x) => x.product.id !== p.id && x.inStock > 0 && x.product.system === p.system).slice(0, 40) : [];
+  const tiles = [...pickTiles(region, own, 1, placement), ...pickTiles(region, sameGame, 40, placement)].filter((t) => t.image && t.price != null).slice(0, QUICK_EBAY_MAX);
+  return { label: ebayLabel(region), search: ebaySearchUrl(p.name, region, placement), tiles };
 }

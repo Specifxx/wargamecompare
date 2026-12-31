@@ -10,6 +10,7 @@ import { regionOr404 } from "@/lib/page";
 import { formatPrice, REGION_LIST } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
 import { STORE_BY_KEY } from "@/lib/stores";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 // The seasonal sale pages, /<region>/boxing-day, /<region>/january-sales and /<region>/lunar-new-year (DECISIONS.md, "Seasonal
 // sale pages", 2026-11-02): one URL per region kept every year, with the Black Friday page's rows (in stock, 10%+ under RRP or the
@@ -23,7 +24,7 @@ export function saleMetadata(slug: SaleSlug, { params }: { params: { region: str
   const name = SALE_SEASONS[slug].name;
   const title = `Warhammer ${name} deals ${year} in ${r.inName}: store prices under RRP`;
   const description = `${name} ${year} Warhammer deals in ${r.inName}: kits, Combat Patrols and paints at least 10% under RRP or the median store price today, updated every day.`;
-  return { title: { absolute: title }, description, alternates: regionAlternates(r.region, `/${slug}`, REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/${slug}`, title, description), ...(saleIndexable(slug, new Date().toISOString().slice(0, 10)) ? {} : { robots: { index: false, follow: true } }) };
+  return { title: { absolute: title }, description, alternates: regionAlternates(r.region, `/${slug}`, REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/${slug}`, title, description), ...(saleIndexable(slug, new Date().toISOString().slice(0, 10)) ? googleRobots(pathInGoogleCore(`/${r.region}/${slug}`)) : { robots: { index: false, follow: true } }) };
 }
 
 export function SaleSeasonPage({ slug, params }: { slug: SaleSlug; params: { region: string } }) {

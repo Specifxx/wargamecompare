@@ -15,20 +15,16 @@ import { shopifyCartUrl } from "./checkout-link";
 import { awinUrl, clickref, isAwinLink } from "./awin";
 
 export const PLACEMENTS = [
-  "product-best", // product page: the best-price card's button
   "product-table", // product page: the store price table
   "product-ebay", // product page: the eBay row pinned first in the price list
-  "product-best-ebay", // product page: the eBay button beside the best price
+  "item-ebay", // product page: eBay's listings, first in the right column (owner, 2026-12-30)
   "product-amazon", // product page: the Amazon row
   "product-wayland", // product page: the Wayland Games row
-  "product-sticky", // product page, phones: the buy bar
-  "product-best-alt", // product page: the nearest paid price under the best price (lib/price-rows.ts paidAlternativeFor)
-  "product-sticky-alt", // product page, phones: the same line in the buy bar
-  "product-soldout", // product page, sold out everywhere: the eBay / Amazon box
+  "product-sticky", // product page, phones: the old buy bar (gone 2026-12-30; kept so its past clicks still read)
   "browse-empty", // browse with no results: eBay search
   "browse-ebay", // browse with a query: the eBay row above the results
   "deals", // deals page rows
-  "preorders-best", // /<region>/pre-orders (owner, 2026-12-19): the cheapest shop's button on each kit
+  "preorders-best", // /<region>/pre-orders (owner, 2026-12-19): the old one-shop button on each kit (gone 2026-12-30; kept so its past clicks still read)
   "header", // the eBay item in the header
   "store-page", // a store page's visit link
   "menu-ebay", // the sidebar and the phone menu: the eBay link

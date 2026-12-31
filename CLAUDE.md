@@ -85,6 +85,8 @@ every rule you change.
   and typing, is eBay only and never for Premium members. This wins over any older "no pop-ups" or "no strip at the top" line here. `tests/more-ads.test.ts`.
 - The ad block above the footer (`InlineAds.tsx`, owner 2026-11-13; the side rails and every eBay strip and box are gone): a native horizontal card of up to six live eBay tiles above the footer, browser-only with its height reserved, never in the server HTML, never counted as a store. The phone dock (`DockAds.tsx`) stays.
 - The quick view (owner, 2026-12-28: the listings "should be at the very, very top"): photo, name and cheapest price on the left; on the right eBay's live listings (`QuickEbayAds.tsx`, this kit's own first), then the small price history, then the price rows.
+- Product pages the same (owner, 2026-12-30): left photo and name, the alert, facts; right eBay's live listings, price history, the price rows. No best-price box.
+  `tests/item-page-order.test.ts`.
 
 ## Amazon's price on the Amazon row (owner, 2026-11-05)
 
@@ -106,6 +108,12 @@ day), shared with FigureCompare and no other site: 2,500 each, capped by `EBAY_D
 it on your own initiative, and never use a card site's keyset. The website holds no eBay credential. `/api/ebay/account-deletion` must stay
 deployed while the keyset exists.
 
+## Google reads a short list (owner, 2026-12-31: "less is more")
+
+`lib/google-core.ts` decides which pages Google is asked to read, for the page's robots tag (`googleRobots`), hreflang and `/sitemaps/*` alike. The rest
+say noindex to Google by name only and stay in the full list (IndexNow). A new page type gets a line there. The rule never reads stock or price.
+Off switch `GOOGLE_CORE_ONLY`. `tests/google-core.test.ts`.
+
 ## The site watches itself
 
 `ops-monitor.yml` runs `scripts/ops-monitor.ts` every six hours (weekly while idle, 19 Nov to 19 Dec 2026; checks in `src/lib/ops.ts`,
@@ -124,6 +132,19 @@ tests in `tests/ops.test.ts`). A new scheduled job, external API or limit gets a
   A site never lists, tiles, searches or links a site on the other side (`sameSide` in `lib/family-network.ts`, the same file in every
   repo). A page carries at most ONE link to another site of ours, in the footer, to `/our-sites` (brand names, one URL each).
   A contextual link from a guide to another game is allowed when it is natural; a block repeated on every page is not.
+
+## Price history is a Premium feature (owner, 2026-12-30)
+
+Everyone sees 1D and 7D, 7D first; 30D, 3M and All are locked and a press opens a quiet Premium line in place, never by itself
+(`lib/history-access.ts`, `components/HistoryRanges.tsx`). Never send more than the free week in a page or the quick view's data. A paid
+range draws the shops' own prices only, never eBay's or Amazon's. `tests/history-access.test.ts`.
+
+## No best-price spotlight (owner, 2026-12-30)
+
+"We should not have like an area ... spotlighting the best price, like buy from, like cheapest at this site ... It should be like a non-biased price row where
+you have all the price rows, and we still just have eBay and TCG Play at the very top." No box, sticky bar, button, tile, sentence, title or link picture
+names ONE store as the cheapest or the place to buy. Say "From $X · N stores" and link to the rows. Only the rows name stores, with their small tag; a list
+of deals on several products may name each row's store. `tests/no-price-spotlight.test.ts`.
 
 ## Checks
 

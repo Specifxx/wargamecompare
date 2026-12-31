@@ -14,7 +14,7 @@ test("the watch list has one address for every market; product pages have one ea
   // Live 25 Dec: the Premium menu's three watch links went to /us/watches, a 404.
   assert.equal(PLAN_SITE.itemHref("/watches", "US"), "/watches");
   assert.equal(PLAN_SITE.itemHref("/p/1", "UK"), "/uk/p/1");
-  for (const f of PLAN_SITE.silver) assert.equal(f.href, "/watches");
+  for (const f of PLAN_SITE.silver) assert.equal(f.href, f.name === "Full Price History" ? "" : "/watches"); // the history is on every product page
 });
 
 test("the page shows what the shared service bills", () => {

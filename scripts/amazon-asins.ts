@@ -7,7 +7,7 @@
  * are never searched. Products with the most in-stock stores go first. Found ASINs and misses go in
  * data/amazon/asins-<store>.json; a miss is retried after 30 days. Without credentials it does nothing; a refusal
  * (that store's account has no API access yet: 10 qualifying sales in 30 days) ends that store quietly.
- *   npx tsx scripts/amazon-asins.ts            AMAZON_SEARCH_BUDGET=100 (owner, 2026-11-19: the network's Amazon API allowance is shared, mostly ScentCompare's) calls a store by default
+ *   npx tsx scripts/amazon-asins.ts            SEARCH_BUDGET calls a store (owner, 2026-12-29: each site's share of the network's Amazon calls is its share of buy clicks); AMAZON_SEARCH_BUDGET can only lower it
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -17,6 +17,8 @@ import { AMAZON_DIR, asinFile, dueForSearch, readAsins, searchWords, statusFile,
 import { REGIONS } from "../src/lib/regions";
 import type { OffersFile, Product } from "../src/lib/types";
 
+/** searchItems calls a run (owner, 2026-12-29: each site's share of the network's Amazon calls is its share of buy clicks). */
+const SEARCH_BUDGET = { us: 150, other: 35 };
 const DATA = path.resolve(process.cwd(), process.env.WGC_DATA_DIR || "data");
 const RESOURCES = ["itemInfo.title", "itemInfo.externalIds"];
 
@@ -45,7 +47,8 @@ async function store(code: AmazonStore, products: Product[], offers: OffersFile)
     return null;
   });
   if (!api) return;
-  const budget = Math.min(100, Number(process.env.AMAZON_SEARCH_BUDGET || 100));
+  const cap = code === "us" ? SEARCH_BUDGET.us : SEARCH_BUDGET.other;
+  const budget = Math.min(cap, Number(process.env.AMAZON_SEARCH_BUDGET || cap));
   let found = 0, searched = 0, refused = "";
   for (const { p } of todo) {
     if (api.calls() >= budget) break;

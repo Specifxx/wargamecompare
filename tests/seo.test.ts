@@ -71,7 +71,7 @@ test("New Zealand product and guide pages are noindex and out of the sitemap; it
   const src = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
   assert.match(src("src/app/[region]/p/[slug]/page.tsx"), /const indexable = productAsksIndex\(p\.id, r\.region\)/);
   assert.match(src("src/lib/data.ts"), /if \(!detailIndexed\(region\)\) return false;/);
-  assert.match(src("src/app/[region]/guides/[slug]/page.tsx"), /robots: detailIndexed\(r\.region\) \? undefined : \{ index: false, follow: true \}/);
+  assert.match(src("src/app/[region]/guides/[slug]/page.tsx"), /\.\.\.\(detailIndexed\(r\.region\) \? googleRobots\(.*\) : \{ robots: \{ index: false, follow: true \} \}\)/);
 });
 
 test("a product page asks to be indexed only when its region's sitemap lists it (2026-11-19)", async () => {

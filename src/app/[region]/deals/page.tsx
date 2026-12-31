@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
@@ -14,6 +15,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { KitTile } from "@/components/list/KitTile";
 import { WallView } from "@/components/list/WallView";
 import { fanOf } from "@/lib/list-fan";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +23,7 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   const r = regionOr404(params.region);
   const title = `Warhammer deals in ${r.inName} today: biggest savings on RRP`;
   const description = `Warhammer kits, Combat Patrols and paints at least 10% under RRP (or under the median store price) in ${r.inName} today, from the stores we compare.`;
-  return { title: { absolute: title }, description, alternates: regionAlternates(r.region, "/deals", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/deals`, title, description, `/${r.region}/deals/opengraph-image`) };
+  return { title: { absolute: title }, description, ...googleRobots(pathInGoogleCore(`/${r.region}/deals`)), alternates: regionAlternates(r.region, "/deals", REGION_LIST.map((x) => x.region)), openGraph: ogFor(`/${r.region}/deals`, title, description, `/${r.region}/deals/opengraph-image`) };
 }
 
 export default function DealsPage({ params }: { params: { region: string } }) {
@@ -30,7 +32,7 @@ export default function DealsPage({ params }: { params: { region: string } }) {
   const answer = listAnswer(
     `Biggest Warhammer savings in ${r.inName}`,
     meta().updatedAt,
-    list.map((d) => ({ name: d.s.product.name, price: formatPrice(d.s.best!, r.region), shop: STORE_BY_KEY.get(d.s.bestStore ?? "")?.name ?? d.s.bestStore!, note: `${Math.round(d.saving * 100)}% under ${d.basis === "rrp" ? "the RRP" : "the median"} of ${formatPrice(d.ref, r.region)}` })),
+    list.map((d) => ({ name: d.s.product.name, price: formatPrice(d.s.best!, r.region), note: `${Math.round(d.saving * 100)}% under ${d.basis === "rrp" ? "the RRP" : "the median"} of ${formatPrice(d.ref, r.region)}` })),
   );
   return (
     <div className="page py-6 sm:py-8">
@@ -74,6 +76,7 @@ export default function DealsPage({ params }: { params: { region: string } }) {
           <p className="deck-none">No deals today.</p>
         )}
       </div>
+      <PremiumLine at="deals" region={r.region} />
       <FamilyCluster region={r.region} />
     </div>
   );

@@ -19,6 +19,7 @@ import "@/components/cart/cart.css";
 import "@/components/cart/cart-drawer.css";
 import "@/components/store-vote.css";
 import "@/components/site-reviews/site-reviews.css";
+import "@/components/plans/day-bar.css";
 import { BottomNav } from "@/components/BottomNav";
 import { AdFreeSync } from "@/components/premium/AdFreeSync";
 import { ADFREE_BOOT_SCRIPT } from "@/lib/premium-member";

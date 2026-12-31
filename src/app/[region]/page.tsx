@@ -3,6 +3,8 @@ import Link from "@/components/Link";
 import { ChristmasBanner } from "@/components/ChristmasBanner";
 import { Flag } from "@/components/Flag";
 import { CategoryTiles } from "@/components/HomeVisuals";
+import { HomeStory, heroTries } from "@/components/home/HomeStory";
+import { SearchTries } from "@/components/home/SearchTries";
 import { Hero, HeroHand, WaysIn } from "@/components/home/Hero";
 import { HomePeek } from "@/components/plans/HomePeek";
 import { ProductGrid } from "@/components/ProductCard";
@@ -95,6 +97,7 @@ export default function RegionHome({ params }: { params: { region: string } }) {
         </p>
         <div className="hero-search">
           <SearchBox region={r.region} size="lg" />
+          <SearchTries words={heroTries()} />
         </div>
         <RegionChips region={r.region} className="hero-markets max-sm:hidden" />
         <p className="hero-meta">
@@ -168,6 +171,12 @@ export default function RegionHome({ params }: { params: { region: string } }) {
             <ProductGrid items={popular} region={r.region} />
           </Section>
         )}
+        {/* What the site does, shown while the page scrolls: after the ads, the prices and the guides, which stay the page's
+            main focus (owner, 2026-12-29). */}
+        <div className="mt-12">
+          <HomeStory region={r.region} wanted={wanted} />
+        </div>
+
         <section className="prose-wg mt-14 max-w-3xl">
           <h2>How WargameCompare works</h2>
           <p>

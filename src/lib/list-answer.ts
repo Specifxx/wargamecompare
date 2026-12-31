@@ -1,21 +1,19 @@
-// The first line of a list page is the answer (owner, 2026-12-22, AEO; DECISIONS.md): two kits, each with its price and its shop, the
+// The first line of a list page is the answer (owner, 2026-12-22, AEO; DECISIONS.md): two kits, each with its price, the
 // country, the day the prices were read, and our name. Free ChatGPT answers from a page's title and about 200 characters from the
 // heading on, so what stands there is what it can quote. Only what the page itself shows: a shop's own price, in stock (or open for
-// pre-order), never eBay or Amazon. Pure: tests/list-answer.test.ts.
+// pre-order), never eBay or Amazon, and never which shop asks it (owner, 2026-12-30: no line singles out one shop; the rows compare them all). Pure: tests/list-answer.test.ts.
 import type { Summary } from "./data";
 import { cheapestShop } from "./preorder-week";
 import { formatPrice, type Region } from "./regions";
 import type { ReleaseItem } from "./releases";
 import { SITE_NAME } from "./site";
-import { STORE_BY_KEY } from "./stores";
 import type { Offer } from "./types";
 
 export interface AnswerKit {
   name: string;
   /** As the page prints it: "£84.00". */
   price: string;
-  shop: string;
-  /** Printed in brackets after the shop: "RRP £105.00", "out 9 January 2027". */
+  /** Printed in brackets after the price: "RRP £105.00", "out 9 January 2027". */
   note?: string | null;
 }
 
@@ -33,8 +31,7 @@ export function mostStocked(items: readonly Summary[]): Summary[] {
 /** Each kit's cheapest shop today, with the RRP when it is dearer. A kit nobody has in stock is left out. */
 export function stockedKits(items: readonly Summary[], region: Region): AnswerKit[] {
   return items.flatMap((s) => {
-    const shop = STORE_BY_KEY.get(s.bestStore ?? "")?.name;
-    return s.best != null && shop ? [{ name: s.product.name, price: formatPrice(s.best, region), shop, note: s.rrp && s.rrp > s.best ? `RRP ${formatPrice(s.rrp, region)}` : null }] : [];
+    return s.best != null ? [{ name: s.product.name, price: formatPrice(s.best, region), note: s.rrp && s.rrp > s.best ? `RRP ${formatPrice(s.rrp, region)}` : null }] : [];
   });
 }
 
@@ -57,9 +54,8 @@ export function wantedKits(ranked: readonly Summary[], offersOf: (id: string) =>
 export function releaseKits(items: readonly ReleaseItem[], offersOf: (id: string) => readonly Offer[], region: Region): AnswerKit[] {
   return items.slice(0, 10).flatMap((it) => {
     const best = cheapestShop(offersOf(it.product.id));
-    const shop = best?.in ? STORE_BY_KEY.get(best.s)?.name : null;
     const out = longDay(it.preorder?.releaseDate);
-    return best && shop ? [{ name: it.product.name, price: formatPrice(best.p, region), shop, note: out ? `out ${out}` : null }] : [];
+    return best?.in ? [{ name: it.product.name, price: formatPrice(best.p, region), note: out ? `out ${out}` : null }] : [];
   });
 }
 
@@ -67,24 +63,24 @@ export function releaseKits(items: readonly ReleaseItem[], offersOf: (id: string
 export function listAnswer(what: string, updatedAt: string | null | undefined, kits: readonly AnswerKit[]): string | null {
   if (!kits.length) return null;
   const day = longDay(updatedAt);
-  const named = kits.slice(0, 2).map((k) => `${k.name} ${k.price} at ${k.shop}${k.note ? ` (${k.note})` : ""}`);
+  const named = kits.slice(0, 2).map((k) => `${k.name} ${k.price}${k.note ? ` (${k.note})` : ""}`);
   return `${what}, checked by ${SITE_NAME}${day ? ` on ${day}` : ""}: ${named.join(", ")}.`.replace(/\.\.$/, ".");
 }
 
 const STORES_OF: Record<Region, string> = { us: "US", uk: "UK", au: "Australian", ca: "Canadian", nz: "New Zealand" };
 
 /**
- * A home page names one kit, as its first line: "Cheapest Warhammer 40,000: Armageddon in UK stores on 22 December 2026: £166.00 at The
- * Gamers Lodge (RRP £185.00)." In its stores, not in the country: a seller on eBay may ask less.
+ * A home page names one kit, as its first line: "Cheapest Warhammer 40,000: Armageddon in UK stores on 22 December 2026: £166.00
+ * (RRP £185.00)." In its stores, not in the country: a seller on eBay may ask less.
  */
 export function homeAnswer(region: Region, updatedAt: string | null | undefined, kits: readonly AnswerKit[]): string | null {
   const [k] = kits;
   const day = longDay(updatedAt);
-  return k ? `Cheapest ${k.name} in ${STORES_OF[region]} stores${day ? ` on ${day}` : ""}: ${k.price} at ${k.shop}${k.note ? ` (${k.note})` : ""}.`.replace(/\.\.$/, ".") : null;
+  return k ? `Cheapest ${k.name} in ${STORES_OF[region]} stores${day ? ` on ${day}` : ""}: ${k.price}${k.note ? ` (${k.note})` : ""}.`.replace(/\.\.$/, ".") : null;
 }
 
 /**
- * A kit's page: the day, the price and the shop before the kit's name. The heading says the name right above, with the game, the army and
+ * A kit's page: the day, the price before the kit's name. The heading says the name right above, with the game, the army and
  * the box code under it, so said again first a long name put the price past what an index keeps. The page sets `price` in bold.
  */
 export function kitAnswer(
@@ -97,7 +93,7 @@ export function kitAnswer(
     before: day ? `As of ${day}: ` : "",
     price: kit.price,
     after:
-      ` at ${kit.shop} is the cheapest in-stock price in ${STORES_OF[region]} stores for ${kit.name}, ` +
+      ` is the cheapest in-stock price in ${STORES_OF[region]} stores for ${kit.name}, ` +
       `in stock at ${kit.inStock} of ${kit.stores} ${kit.stores === 1 ? "store" : "stores"}${kit.note ? ` (${kit.note})` : ""}.`,
   };
 }

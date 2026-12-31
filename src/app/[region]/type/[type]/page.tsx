@@ -7,6 +7,7 @@ import { hubIndexable } from "@/lib/index-tiers";
 import { regionOr404 } from "@/lib/page";
 import { REGION_LIST } from "@/lib/regions";
 import { ogFor, regionAlternates } from "@/lib/seo";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export function generateMetadata({ params }: { params: { region: string; type: s
     title: { absolute: title },
     description,
     alternates: regionAlternates(r.region, `/type/${t.slug}`, REGION_LIST.map((x) => x.region).filter((x) => hubIndexable(summariesFor(x).filter((y) => y.product.type === t.slug)))),
-    robots: hubIndexable(items) ? undefined : { index: false, follow: true },
+    ...(hubIndexable(items) ? googleRobots(pathInGoogleCore(`/${r.region}/type/${t.slug}`)) : { robots: { index: false, follow: true } }),
     openGraph: ogFor(`/${r.region}/type/${t.slug}`, title, description, `/${r.region}/type/${t.slug}/opengraph-image`),
   };
 }

@@ -14,6 +14,7 @@ import { detailIndexed } from "@/lib/index-tiers";
 import { guidePhotos } from "@/lib/guide-photos";
 import { GuideThumb } from "@/components/GuideThumb";
 import { Releases2027 } from "./Releases2027";
+import { googleRobots, pathInGoogleCore } from "@/lib/google-core";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,7 @@ export function generateMetadata({ params }: { params: { region: string; slug: s
     description,
     // Indexed in INDEXED_DETAIL_REGIONS only (2026-11-08): New Zealand's copy is noindex, its own canonical, no hreflang.
     alternates: detailIndexed(r.region) ? regionAlternates(r.region, `/guides/${g.slug}`, REGION_LIST.map((x) => x.region).filter(detailIndexed)) : { canonical: `${SITE_URL}/${r.region}/guides/${g.slug}` },
-    robots: detailIndexed(r.region) ? undefined : { index: false, follow: true },
+    ...(detailIndexed(r.region) ? googleRobots(pathInGoogleCore(`/${r.region}/guides/${g.slug}`)) : { robots: { index: false, follow: true } }),
     // The link preview is a real box photo (owner, 2026-12-18; lib/guide-photos.ts), never the drawn cover.
     openGraph: ogFor(`/${r.region}/guides/${g.slug}`, title, description, guidePhotos(g.slug, r.region)[0]?.src),
   };
