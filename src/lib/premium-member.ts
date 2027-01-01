@@ -8,7 +8,7 @@
 // checks it against this site's public client id) or an emailed link (/account/verify#c=…). Either way RiftCompare's API answers with
 // the token, kept in this browser. Checkout and billing open Stripe straight from here. Browser-only: no page here reads a cookie,
 // header or the session.
-import type { PlanLevel } from "./plans";
+import { silverPrice, usd, type PlanLevel } from "./plans";
 export const PREMIUM_SERVICE = "https://riftcompare.com";
 /** WargameCompare's Google sign-in client (public by design; Google checks the page's origin). Empty: the Google button is hidden. */
 export const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_WARGAME_GOOGLE_CLIENT_ID || "";
@@ -16,9 +16,9 @@ export const PREMIUM_SIGN_IN = "/account";
 export const PREMIUM_STORE_KEY = "wargame_premium_v1";
 /** How long a cached "is a member" answer is trusted before the browser asks again. */
 export const PREMIUM_RECHECK_MS = 60 * 60 * 1000;
-/** What new members pay from 1 January 2027, 00:00 in Sydney (owner, 8 Dec 2026). */
-const RISEN = Date.now() >= Date.UTC(2026, 11, 31, 13, 0, 0);
-export const PREMIUM_PRICE_LINE = `7 days free, then ${RISEN ? "US$5.99 a month or US$49.99" : "US$4.99 a month or US$39.99"} a year, cancel any time`;
+/** What new members pay today (lib/plans.ts holds the prices and the day of the next rise). */
+const SILVER = silverPrice();
+export const PREMIUM_PRICE_LINE = `7 days free, then US${usd(SILVER.month)} a month or US${usd(SILVER.year)} a year, cancel any time`;
 
 /** What the membership comes from: a one-off pass can still buy a plan, a subscription cannot. */
 export type PremiumSource = "subscription" | "pass" | "lifetime" | null;

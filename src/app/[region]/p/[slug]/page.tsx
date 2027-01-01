@@ -1,3 +1,4 @@
+import { PremiumLine } from "@/components/plans/PremiumLine";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
@@ -209,6 +210,7 @@ export default function ProductPage({ params }: { params: { region: string; slug
               <PriceListNote>
                 {updated && <p>Store prices checked {new Date(updated).toUTCString().slice(5, 22)} UTC.</p>}
               </PriceListNote>
+              <PremiumLine at="item" region={r.region} />
               <div className="pf-tools mt-5 flex flex-wrap items-start gap-2">
                 <ReportPrice product={`${p.name}${p.code ? ` (${p.code})` : ""}`} region={r.short} buttonClassName="btn-ghost" summaryClassName="tool-btn" stores={rows.stores.map((x) => ({ name: x.name, price: x.price ?? "sold out" }))} />
               </div>
