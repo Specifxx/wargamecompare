@@ -1,5 +1,6 @@
 "use client";
 
+import { TrialNote } from "@/components/plans/TrialNote";
 import { DayBar } from "@/components/plans/DayBar";
 import { useEffect, useState } from "react";
 import { GOOGLE_CLIENT_ID, emailSignInLink, readStored, signInWithGoogle, untilLine, writeStored } from "@/lib/premium-member";
@@ -97,6 +98,7 @@ function SignInForm() {
 
   return (
     <div className="card mx-auto max-w-md p-6 sm:p-8">
+      <TrialNote />
       <h1 className="ph-title">Sign in or create a free account</h1>
       <p className="mt-1 text-sm text-muted">No password needed. A free account gets you:</p>
       <ul className="mt-3 grid gap-1.5 text-sm">
