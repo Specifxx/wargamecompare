@@ -44,7 +44,10 @@ export function RegionSuggest() {
           Search
         </button>
       </form>
-      <RegionChips className="hero-markets max-sm:hidden" />
+      {/* The region row, on phones too (owner, 2027-01-01): one line under the search, globals.css `region-strip`. */}
+      <div className="region-strip">
+        <RegionChips className="hero-markets" />
+      </div>
     </div>
   );
 }

@@ -99,7 +99,10 @@ export default function RegionHome({ params }: { params: { region: string } }) {
           <SearchBox region={r.region} size="lg" />
           <SearchTries words={heroTries()} />
         </div>
-        <RegionChips region={r.region} className="hero-markets max-sm:hidden" />
+        {/* The region row, on phones too (owner, 2027-01-01): one line under the search, globals.css `region-strip`. */}
+        <div className="region-strip">
+          <RegionChips region={r.region} className="hero-markets" />
+        </div>
         <p className="hero-meta">
           <span className="h-2 w-2 shrink-0 rounded-full bg-open motion-safe:animate-pulse" aria-hidden="true" />
           <Link href={`/${r.region}/stores`} prefetch={false} className="hover:underline">
