@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wargame",
- "generatedAt": "2027-01-01T01:07:22.265Z",
+ "generatedAt": "2027-01-02T01:12:33.980Z",
  "links": {
   "UK": {
    "deals": "https://wargamecompare.com/uk/deals"
@@ -267,7 +267,7 @@
    "cents": 6200,
    "currency": "NZD",
    "store": "Game Corner",
-   "image": "https://cdn.shopify.com/s/files/1/0740/1619/4849/files/C96A6E0F-F771-4CC1-9C70-23EE50BAC1EC.png?v=1735416423&width=200",
+   "image": "https://cdn.shopify.com/s/files/1/1704/1809/files/2020_08_BSF-49-10-99120110035-NecronImmortalsDeathmarks.jpg?v=1742920567&width=200",
    "refCents": 8600,
    "refLabel": "RRP",
    "savingPct": 28
