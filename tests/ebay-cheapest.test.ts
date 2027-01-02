@@ -1,5 +1,5 @@
 // Owner, 2026-11-18: the eBay row may carry the big BEST PRICE badge (new listing, genuinely under the cheapest store,
-// not more than 25% under). Owner, 2026-12-02 (DexCompare mobile review, BUG-02): that cheapest row leads the list,
+// not more than 25% under). Owner, 2026-12-02 (DexCompare mobile review, BUG-02): that cheapest row has the badge,
 // and the cheaper of eBay and Amazon wins the one badge. Source guard.
 import test from "node:test";
 import assert from "node:assert/strict";

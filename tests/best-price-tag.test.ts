@@ -1,6 +1,6 @@
 // Owner, 2026-11-18: a cheapest row that is a plain store gets the big BEST PRICE badge with the "i" hint, not the green
 // highlight or red button; an affiliate (Awin) cheapest row keeps the highlight, the badge and the button; the hint shows
-// only when the list has an eBay row. Owner, 2026-12-02 (DexCompare mobile review, BUG-02): the cheapest row leads.
+// only when the list has an eBay row. Owner, 2026-12-02 (DexCompare mobile review, BUG-02): the cheapest row has the badge.
 import test from "node:test";
 import assert from "node:assert/strict";
 import React, { createElement } from "react";
@@ -35,7 +35,7 @@ const data = (stores: StoreRow[]): PriceListData => ({
 });
 const html = (stores: StoreRow[]) => renderToStaticMarkup(createElement(PriceList, data(stores)));
 
-test("a plain cheapest store leads the list with the big BEST PRICE badge and no highlight", () => {
+test("a plain cheapest store has the big BEST PRICE badge and no highlight", () => {
   const out = html([store({})]);
   assert.match(out, /data-best-tag/);
   assert.match(out, /★ Best price/);
@@ -43,11 +43,12 @@ test("a plain cheapest store leads the list with the big BEST PRICE badge and no
   assert.match(out, /\$100\.00/);
 });
 
-test("an affiliate cheapest store keeps the highlight, the big BEST PRICE badge and the button", () => {
+test("an affiliate cheapest store keeps the highlight, the big BEST PRICE badge and a grey button", () => {
   const out = html([store({ href: "https://www.awin1.com/cread.php?awinmid=1&ued=x" })]);
   assert.match(out, /or-row or-hl/);
   assert.match(out, /or-best[^>]*>★ Best price</);
-  assert.match(out, /btn-primary/);
+  assert.match(out, /btn-store/);
+  assert.doesNotMatch(out, /btn-primary/);
   assert.doesNotMatch(out, /data-best-tag/);
 });
 

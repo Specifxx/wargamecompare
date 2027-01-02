@@ -1,10 +1,11 @@
 "use client";
 // The quick view's eBay listings, the first thing in its right column (owner, 2026-12-28: "at the very, very top of the quick view"):
-// this kit's own live listing, then other kits of its game, up to eight, and a tagged "Search eBay" link. With no listing it is one
+// this kit's own live listing, then other kits of its game, up to eight, and a tagged "Check on eBay" button. With no listing it is one
 // slim search row and claims no price. The quick view opens only after a visitor clicks a product, so this is never in a crawled
 // page's HTML. Labelled "Ad", rel sponsored, tagged `quickview-ebay-more`; never a price row, never "the cheapest", never Amazon.
 // Tiles come from /api/quick (lib/ebay-tiles.ts), no eBay call.
 import { QUICK_EBAY_ADS_ON } from "@/lib/quick-ebay-ads";
+import { buyButtonClass, checkButtonLabel } from "@/lib/buy-button";
 import { EBAY_DISCLOSURE, REL_PAID } from "@/lib/affiliate";
 import type { Tile } from "@/lib/ebay-tiles";
 import { formatPrice, type Region } from "@/lib/regions";
@@ -23,8 +24,8 @@ export function QuickEbayAds({ data, region, page = false }: { data: QuickEbayAd
   if (!QUICK_EBAY_ADS_ON || (!data.tiles.length && !data.search)) return null;
   const priceRegion: Region = region === "nz" ? "au" : region;
   const search = data.search && (
-    <OutboundLink href={data.search} rel={REL_PAID} retailer={data.label} placement={placement} className="ml-auto inline-flex min-h-10 shrink-0 items-center text-sm font-semibold text-brand hover:underline">
-      Search eBay
+    <OutboundLink href={data.search} rel={REL_PAID} retailer={data.label} placement={placement} className={`${buyButtonClass("ebay")} ml-auto min-h-10 shrink-0 text-sm`}>
+      {checkButtonLabel("ebay")}
     </OutboundLink>
   );
   return (

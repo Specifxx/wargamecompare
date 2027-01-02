@@ -1,5 +1,5 @@
 // DexCompare mobile review (owner, 2026-12-02): the cheapest row leads with a big BEST PRICE badge, paid rows sit
-// at the top of the same list (owner, 2026-12-05; no Sponsored box), a checkout link says "Go to checkout", and stock reads "In stock
+// at the top of the same list (owner, 2026-12-05; no Sponsored box), every open store says "View deal" (2027-01-02), and stock reads "In stock
 // as of X", never a bare "In stock".
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -49,17 +49,17 @@ const data = (over: Partial<PriceListData>): PriceListData => ({
 });
 const html = (d: PriceListData) => renderToStaticMarkup(createElement(PriceList, d));
 
-test("the cheapest store leads with the big BEST PRICE badge; eBay and Wayland follow it at the top; the other stores after; no Sponsored box", () => {
+test("eBay opens the list, the stores follow cheapest first with the badge on the cheapest, Wayland closes it; no Sponsored box", () => {
   const out = html(
     data({
-      stores: [store({ key: "dear", name: "Dear Store", price: "$40.00" }), store({ key: "cheap", name: "Cheap Store", price: "$30.00", cheapest: true })],
+      stores: [store({ key: "cheap", name: "Cheap Store", price: "$30.00", cheapest: true }), store({ key: "dear", name: "Dear Store", price: "$40.00" })],
       wayland: { label: "Wayland Games", href: "https://www.waylandgames.co.uk/search?q=x", placement: "wayland" as never },
     }),
   );
   assert.match(out, /★ Best price/);
   assert.ok(out.indexOf("Cheap Store") < out.indexOf("Dear Store"), "cheapest store first");
   assert.doesNotMatch(out, /aria-label="Sponsored"/);
-  assert.ok(out.indexOf("Cheap Store") < out.indexOf('data-row="wayland"') && out.indexOf('data-row="wayland"') < out.indexOf("Dear Store"), "the paid rows sit between the leading store and the other stores");
+  assert.ok(out.indexOf('data-row="ebay"') < out.indexOf("Cheap Store") && out.indexOf("Dear Store") < out.indexOf('data-row="wayland"'), "eBay first, Wayland last");
 });
 
 test("eBay leads with the big BEST PRICE badge when its delivered price is genuinely cheapest", () => {
@@ -75,13 +75,13 @@ test("eBay leads with the big BEST PRICE badge when its delivered price is genui
   assert.doesNotMatch(out, /aria-label="Sponsored"/);
 });
 
-test("a checkout link says Go to checkout on its button; a product link still says View deal", () => {
+test("every open store's button says View deal, a checkout link too (owner, 2027-01-02)", () => {
   const out = html(
     data({
       stores: [store({ key: "checkout", name: "Shopify Store", href: "https://shop.example.com/cart/44123456789012:1" }), store({ key: "plain", name: "Plain Store", href: "https://plain.example.com/products/x" })],
     }),
   );
-  assert.match(out, /Go to checkout/);
+  assert.doesNotMatch(out, /Go to checkout/);
   assert.match(out, /View deal/);
 });
 
@@ -114,8 +114,8 @@ test("Premium keeps the ads", () => {
   assert.match(readFileSync(new URL("../src/lib/premium-member.ts", import.meta.url), "utf8"), /ADFREE_BOOT_SCRIPT = ``;/);
 });
 
-test("the Amazon row uses the same button as the other rows, never its own amber", () => {
+test("every row takes its button from lib/buy-button.ts, never an amber one", () => {
   const list = readFileSync(new URL("../src/components/PriceList.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(list, /btn-amazon/);
-  assert.match(list, /btn-soft/);
+  assert.match(list, /buyButtonClass\("amazon"\)/);
 });

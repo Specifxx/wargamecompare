@@ -236,7 +236,7 @@ export function Search({
             <span className="ad-pill">Ad</span> <span className="truncate">“{q}” on eBay, new and Buy It Now</span>
           </p>
           <OutboundLink href={ebayBrowse.replace("QUERY", encodeURIComponent(q))} rel="sponsored nofollow noopener" retailer="eBay" placement="browse-ebay" className="btn-ad">
-            Search eBay
+            Check on eBay
           </OutboundLink>
         </div>
       )}
@@ -268,7 +268,7 @@ export function Search({
         <div className="ad-box mt-6 p-5">
           <p className="flex items-center gap-2 font-semibold"><span className="ad-pill">Ad</span> Nothing at the stores we compare. Try eBay:</p>
           <OutboundLink href={ebayBase.replace("QUERY", encodeURIComponent(q))} rel="sponsored nofollow noopener" retailer="eBay" placement="browse-empty" className="btn-ad mt-3">
-            Search eBay for “{q}”
+            Check on eBay for “{q}”
           </OutboundLink>
         </div>
       )}
