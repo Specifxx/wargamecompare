@@ -167,7 +167,7 @@ export function MenuSheet({ region, groups, pathname, onClose: close, soft = fal
       </div>
 
       <OutboundLink href={ebaySearchUrl("Warhammer", region, "menu-ebay")} rel={REL_PAID} retailer={ebayLabel(region)} placement="menu-ebay" className="btn-ad mt-4 w-full">
-        <span className="ad-pill">Ad</span> Search {ebayLabel(region)}
+        <span className="ad-pill">Ad</span> Check on {ebayLabel(region)}
       </OutboundLink>
 
       <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 px-2 text-sm">

@@ -43,16 +43,13 @@ test("the one ad block: below every page's content and above the footer, labelle
   for (const f of ["src/app/[region]/page.tsx", "src/components/HubPage.tsx", "src/app/[region]/p/[slug]/page.tsx", "src/app/[region]/deals/page.tsx", "src/app/[region]/new-releases/page.tsx", "src/app/[region]/guides/[slug]/page.tsx"]) assert.doesNotMatch(read(f), /<EbayStrip|<EbayBox|<InlineAds/, f);
 });
 
-test("the cheapest row leads the list and the paid rows sit at the top of the same list, with no Sponsored box (owner, 2026-12-05)", () => {
+test("eBay and Amazon open the list, the badge stays on the cheapest row, and there is no Sponsored box (owner, 2027-01-02)", () => {
   const page = read("src/app/[region]/p/[slug]/page.tsx");
   // The rows are drawn by PriceList (shared with the quick view) from lib/price-rows.ts.
   assert.match(page, /<PriceList \{\.\.\.priceRows\(p, region, "product"\)\} \/>/);
   const list = read("src/components/PriceList.tsx");
-  // The cheapest row overall leads (a paid winner or the cheapest store); the paid rows that are not the cheapest
-  // render at the top of the same list, right after the leading row, with the big BEST PRICE badge on the cheapest.
-  assert.match(list, /const leadPaid = ebay\.cheapest \? "ebay" : amazon\?\.cheapest \? "amazon" : null;/);
   assert.doesNotMatch(list, /aria-label="Sponsored"/);
-  assert.ok(list.indexOf("paidRows.map") < list.indexOf("tailStores.map"), "paid rows before the other stores");
+  assert.ok(list.indexOf("        {ebayRow}") < list.indexOf("        {visibleStores.map"), "paid rows before the stores");
   assert.match(list, /★ Best price/);
   assert.doesNotMatch(list, />Cheapest</);
   for (const s of [page, list]) assert.doesNotMatch(s, /Shown first/); // owner, 2026-10-30: no wording about the order

@@ -1,4 +1,5 @@
-import { Fragment, type ReactNode } from "react";
+import { type ReactNode } from "react";
+import { buyButtonClass, checkButtonLabel, DEAL_LABEL } from "@/lib/buy-button";
 import { isAwinLink } from "@/lib/awin";
 import { REL_PAID, storeRel } from "@/lib/affiliate";
 import type { PriceListData, StoreRow } from "@/lib/price-rows";
@@ -37,25 +38,18 @@ export const FULL_ROWS = 20;
 const SHOWN = 8;
 
 /**
- * One region's price rows (lib/price-rows.ts), drawn the same on the product page and in the quick view. DexCompare mobile review
- * (owner, 2026-12-02): the cheapest row leads the list with a big BEST PRICE badge, whoever it is; the paid rows that are not the
- * cheapest follow it at the top of the same list, as ordinary rows with their Ad tag (owner, 2026-12-05); the other stores follow cheapest first.
+ * One region's price rows (lib/price-rows.ts), drawn the same on the product page and in the quick view. eBay, then Amazon, are always
+ * the first two rows, with a price or with "Check on …" (owner, 2027-01-02); then the stores, cheapest first. The BEST PRICE badge stays
+ * on the cheapest row, whoever it is, in its own place. Wayland, a search link we hold no price for, closes the list.
  * After eight store rows the rest fold under a "Show more" toggle, in-stock first.
  */
 export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = false }: PriceListData & { compact?: boolean }) {
   const limit = compact ? stores.length : SHOWN;
   // The plain best price's "i" hint names the eBay row, which every list has (lib/best-tag.ts).
   const hint = bestPriceHint([{ brand: "ebay" }]);
-  const bestStore = stores.find((o) => o.cheapest) ?? null;
-  const restStores = stores.filter((o) => o !== bestStore);
-  // The cheapest row overall leads: a paid eBay/Amazon winner first, else the cheapest store.
-  const leadPaid = ebay.cheapest ? "ebay" : amazon?.cheapest ? "amazon" : null;
-  const leadStore = !leadPaid ? bestStore : null;
-  const visibleStores = leadStore ? [bestStore!, ...restStores.slice(0, limit - 1)] : restStores.slice(0, limit);
-  const moreStores = leadStore ? restStores.slice(limit - 1) : restStores.slice(limit);
+  const visibleStores = stores.slice(0, limit);
+  const moreStores = stores.slice(limit);
   const moreOpen = moreStores.filter((o) => o.inStock).length;
-  const topStores = leadStore ? visibleStores.slice(0, 1) : [];
-  const tailStores = leadStore ? visibleStores.slice(1) : visibleStores;
   const ebayRow = (
         <li className={`${ROW_GRID} ${ebay.cheapest ? PIN_OUTLINE.cheapest : PIN_OUTLINE.ebay}`} data-row="ebay">
           <div className="or-top">
@@ -83,8 +77,8 @@ export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = 
           </div>
           <div className={ROW_ACTIONS}>
             {ebay.cart && <CartAddButton href={ebay.href} productUrl={ebay.cart.productUrl} storeName="eBay" title={ebay.cart.title} priceCents={ebay.cart.priceCents} currency={ebay.cart.currency} image={ebay.cart.image} className="text-muted" />}
-            <OutboundLink href={ebay.href} rel={REL_PAID} retailer={ebay.label} placement={ebay.placement} className={`btn-ad ${ROW_LINK}`}>
-              {ebay.found ? "View deal" : "Search"} <span aria-hidden="true">↗</span>
+            <OutboundLink href={ebay.href} rel={REL_PAID} retailer={ebay.label} placement={ebay.placement} className={`${buyButtonClass("ebay")} ${ROW_LINK}`}>
+              {ebay.found ? DEAL_LABEL : checkButtonLabel("ebay")} <span aria-hidden="true">↗</span>
             </OutboundLink>
           </div>
         </li>
@@ -112,8 +106,8 @@ export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = 
             </div>
             <div className={ROW_ACTIONS}>
               {amazon.cart && <CartAddButton href={amazon.href} productUrl={amazon.cart.productUrl} storeName="Amazon" title={amazon.cart.title} priceCents={amazon.cart.priceCents} currency={amazon.cart.currency} image={amazon.cart.image} className="text-muted" />}
-              <OutboundLink href={amazon.href} rel={REL_PAID} retailer={amazon.label} placement={amazon.placement} className={`btn-soft ${ROW_LINK}`}>
-                {amazon.found ? "View deal" : "Check Amazon"} <span aria-hidden="true">↗</span>
+              <OutboundLink href={amazon.href} rel={REL_PAID} retailer={amazon.label} placement={amazon.placement} className={`${buyButtonClass("amazon")} ${ROW_LINK}`}>
+                {amazon.live ? DEAL_LABEL : checkButtonLabel("amazon")} <span aria-hidden="true">↗</span>
               </OutboundLink>
             </div>
           </li>
@@ -131,32 +125,21 @@ export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = 
             <div className="or-pc">
               <span className="block truncate text-sm leading-6 text-muted sm:text-xs">Wayland&rsquo;s own price</span>
             </div>
-            <OutboundLink href={wayland.href} rel={REL_PAID} retailer={wayland.label} placement={wayland.placement} className={`btn-primary ${ROW_BUTTON}`}>
-              Search <span aria-hidden="true">↗</span>
+            <OutboundLink href={wayland.href} rel={REL_PAID} retailer={wayland.label} placement={wayland.placement} className={`${buyButtonClass("wayland")} ${ROW_BUTTON}`}>
+              {checkButtonLabel("Wayland")} <span aria-hidden="true">↗</span>
             </OutboundLink>
           </li>
   ) : null;
-  // The paid rows that are not the cheapest sit at the top of the same list, right after the leading row (owner, 2026-12-05).
-  const paidRows = [
-    { k: "ebay", node: ebayRow, show: leadPaid !== "ebay" },
-    { k: "amazon", node: amazonRow, show: leadPaid !== "amazon" },
-    { k: "wayland", node: waylandRow, show: true },
-  ].filter((r) => r.node && r.show);
   return (
     <div className={`divide-y divide-line overflow-hidden ${compact ? "rounded-xl border border-line bg-surface" : "card"}`}>
       <p className="px-4 pt-3 text-xs text-muted sm:px-5">Stores sorted by item price, cheapest first. Prices exclude shipping; eBay shows its delivered price.</p>
       <ul className="divide-y divide-line">
-        {leadPaid === "ebay" && ebayRow}
-        {leadPaid === "amazon" && amazonRow}
-        {topStores.map((o) => (
-          <Row key={o.key} o={o} lean={false} hint={hint} checkedAt={checkedAt} />
+        {ebayRow}
+        {amazonRow}
+        {visibleStores.map((o, i) => (
+          <Row key={o.key} o={o} lean={i >= FULL_ROWS} hint={hint} checkedAt={checkedAt} />
         ))}
-        {paidRows.map((r) => (
-          <Fragment key={r.k}>{r.node}</Fragment>
-        ))}
-        {tailStores.map((o, i) => (
-          <Row key={o.key} o={o} lean={(leadStore ? 1 : 0) + i >= FULL_ROWS} hint={hint} checkedAt={checkedAt} />
-        ))}
+        {waylandRow}
       </ul>
       {amazon?.live && <p className="px-4 py-2 text-xs leading-4 text-faint sm:px-5">* {AMAZON_PRICE_DISCLAIMER}</p>}
       {moreStores.length > 0 && (
@@ -172,12 +155,12 @@ export function PriceList({ ebay, amazon, stores, wayland, checkedAt, compact = 
 
 function Row({ o, lean = false, hint = null, checkedAt = null }: { o: StoreRow; lean?: boolean; hint?: string | null; checkedAt?: string | null }) {
   if (lean && !o.cheapest) return <LeanRow o={o} checkedAt={checkedAt} />;
-  // The cheapest row is plain when its store pays us nothing (owner, 2026-11-18): the big BEST PRICE badge with the "i" hint, no highlight, no red button.
+  // The cheapest row is plain when its store pays us nothing (owner, 2026-11-18): the big BEST PRICE badge with the "i" hint and no highlight.
   const plain = o.cheapest && isPlainBest({ paid: isAwinLink(o.href) });
   const loud = o.cheapest && !plain;
-  // BUG-01: a link that opens the store's checkout says so on the button, never a bare "View deal".
+  // BUG-01: a link that opens the store's checkout says so in its title; every button reads the same (owner, 2027-01-02).
   const checkout = o.inStock && isCheckoutLink(o.href);
-  const label = o.inStock ? (checkout ? "Go to checkout" : "View deal") : "View";
+  const label = o.inStock ? DEAL_LABEL : "View";
   return (
     <li data-offer-row="" className={loud ? "or-row or-hl" : "or-row"}>
       <div className="or-top">
@@ -213,7 +196,7 @@ function Row({ o, lean = false, hint = null, checkedAt = null }: { o: StoreRow; 
         {o.cart && (
           <CartAddButton href={o.href} productUrl={o.vote} storeName={o.name} title={o.cart.title} priceCents={o.cart.priceCents} currency={o.cart.currency} image={o.cart.image} className="text-muted" />
         )}
-        <OutboundLink href={o.href} rel={storeRel(o.href)} retailer={o.name} placement={o.placement} className={`${loud ? "btn-primary" : o.inStock ? "btn-soft" : "btn-ghost"} or-btn`}>
+        <OutboundLink href={o.href} rel={storeRel(o.href)} retailer={o.name} placement={o.placement} className={`${o.inStock ? buyButtonClass(o.key) : "btn-ghost"} or-btn`}>
           {label} <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
@@ -228,7 +211,7 @@ function Row({ o, lean = false, hint = null, checkedAt = null }: { o: StoreRow; 
  */
 function LeanRow({ o, checkedAt = null }: { o: StoreRow; checkedAt?: string | null }) {
   const checkout = o.inStock && isCheckoutLink(o.href);
-  const label = o.inStock ? (checkout ? "Go to checkout" : "View deal") : "View";
+  const label = o.inStock ? DEAL_LABEL : "View";
   return (
     <li data-offer-row="" data-lean="" data-open={o.inStock ? "" : undefined} className="or-row or-lean">
       <div className="or-top">
@@ -250,7 +233,7 @@ function LeanRow({ o, checkedAt = null }: { o: StoreRow; checkedAt?: string | nu
         {o.price ? <span className={o.inStock ? "or-price" : "or-price text-faint line-through decoration-1"}>{o.price}</span> : <span className="block text-sm leading-6 text-muted sm:text-xs">No price</span>}
       </div>
       <div className="or-act">
-        <OutboundLink href={o.href} rel={storeRel(o.href)} retailer={o.name} placement={o.placement} className={`${o.inStock ? "btn-soft" : "btn-ghost"} or-btn`}>
+        <OutboundLink href={o.href} rel={storeRel(o.href)} retailer={o.name} placement={o.placement} className={`${o.inStock ? buyButtonClass(o.key) : "btn-ghost"} or-btn`}>
           {label} <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
@@ -283,8 +266,8 @@ export function PriceListNote({ children }: { children?: ReactNode }) {
     <details className="mt-3 text-sm text-muted">
       <summary className="cursor-pointer font-semibold text-ink">How these prices work</summary>
       <div className="mt-2 space-y-2 leading-6">
-        <p>Store rows are the stores&rsquo; own listed prices, read from their websites today and sorted by price with in-stock stores first. The cheapest row you can buy from now — a store, eBay or Amazon — leads the list with a BEST PRICE badge. Prices are in the country&rsquo;s own currency and never converted.</p>
-        <p>eBay and Amazon are paid links, labelled Ad, in the same list at the top: they are never counted as a store and never decide the stores&rsquo; order. An eBay row is marked cheapest only when its delivered price is genuinely below every store&rsquo;s. Some store links carry a store&rsquo;s own referral code; what we earn never decides the order.</p>
+        <p>Store rows are the stores&rsquo; own listed prices, read from their websites today and sorted by price with in-stock stores first. The cheapest row you can buy from now — a store, eBay or Amazon — carries a BEST PRICE badge. Prices are in the country&rsquo;s own currency and never converted.</p>
+        <p>eBay and Amazon are paid links, labelled Ad, always the first two rows: they are never counted as a store and never decide the stores&rsquo; order. An eBay row is marked cheapest only when its delivered price is genuinely below every store&rsquo;s. Some store links carry a store&rsquo;s own referral code; what we earn never decides the order.</p>
         <p>WargameCompare is run by two people, Bill and George. <a href="/about" className="font-semibold text-ink underline">Who we are and what the site costs</a>.</p>
         {children}
       </div>

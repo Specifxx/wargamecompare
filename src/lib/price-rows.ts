@@ -5,6 +5,7 @@
 import {
   amazonItemUrl,
   amazonLabel,
+  amazonSearchUrl,
   ebayAffiliateUrl,
   ebayLabel,
   ebaySearchUrl,
@@ -105,8 +106,8 @@ export function priceRows(p: Product, region: Region, surface: "product" | "quic
   const found = amazonLive(p.ean, region);
   const liveHref = found && amazonItemUrl(found.asin, region, at("amazon"));
   const live = surface === "quickview" ? null : found;
-  // Only with a live price (owner, 2026-11-12): an unpriced Amazon search row is not shown.
-  const amazon = live && liveHref ? liveHref : null;
+  // Always a row (owner, 2027-01-02): Amazon's own page for this item where we know it, else a tagged search. Without a live price it claims none.
+  const amazon = liveHref || amazonSearchUrl(p.name, region, at("amazon"));
   // Amazon's live price can be the cheapest too (DexCompare mobile review, 2026-12-02): the same 25% guard, and only when its
   // price is in the region's own currency (NZ shows Amazon Australia's A$ price, never compared). One cheapest badge only:
   // the cheaper of the two paid rows wins it, and the cheapest row leads the list (PriceList.tsx).
@@ -143,7 +144,7 @@ export function priceRows(p: Product, region: Region, surface: "product" | "quic
           found: !!liveHref,
           cheapest: amazonWins,
           live: live && liveHref ? { price: formatPrice(live.p, storeFor(region)), at: live.at, timeZone: clock.timeZone, zoneLabel: clock.label } : null,
-          cart: { title: p.name, image: p.image ?? null, priceCents: live && liveHref ? live.p : 0, currency: REGIONS[storeFor(region)].currency, productUrl: live && liveHref ? liveHref : amazon },
+          cart: { title: p.name, image: p.image ?? null, priceCents: live && liveHref ? live.p : 0, currency: REGIONS[storeFor(region)].currency, productUrl: amazon },
         }
       : null,
     stores: offers.map((o, i) => ({
