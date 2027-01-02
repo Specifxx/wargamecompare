@@ -1,4 +1,5 @@
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
+import { RegionLine } from "./RegionLine";
 
 /**
  * The one page header every inner page shares (2026-11-14, the home page's language carried inward): the trail, the h1, one line
@@ -46,6 +47,7 @@ export function PageHead({
           {lead ? <div className="ph-lead">{lead}</div> : null}
         </>
       )}
+      <RegionLine />
       {children}
     </div>
   );

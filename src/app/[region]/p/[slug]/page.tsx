@@ -37,6 +37,7 @@ import { Flag } from "@/components/Flag";
 import { PriceHistory } from "@/components/PriceHistory";
 import { weekOfHistory } from "@/lib/price-history";
 import { googleRobots, productInGoogleCore } from "@/lib/google-core";
+import { RegionLine } from "@/components/RegionLine";
 
 export const dynamic = "force-dynamic";
 
@@ -206,6 +207,7 @@ export default function ProductPage({ params }: { params: { region: string; slug
           </div>
           <div data-item="rows" className="order-5 min-w-0">
             <Section id="prices" title={offers.length ? `${p.name} prices at ${offers.length} ${offers.length === 1 ? "store" : "stores"} in ${r.inName}` : `Where to look for ${p.name} in ${r.inName}`}>
+              <RegionLine place="prices" className="mb-3" />
               <PriceList {...priceRows(p, region, "product")} />
               <PriceListNote>
                 {updated && <p>Store prices checked {new Date(updated).toUTCString().slice(5, 22)} UTC.</p>}

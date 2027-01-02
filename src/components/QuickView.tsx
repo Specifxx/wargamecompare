@@ -12,9 +12,10 @@ import { PriceList } from "./PriceList";
 import { PriceHistory } from "./PriceHistory";
 import type { WeekOfHistory } from "@/lib/price-history";
 import { QuickEbayAds, type QuickEbayAdsData } from "./QuickEbayAds";
-import { isRegion } from "@/lib/regions";
+import { REGIONS, isRegion, type Region } from "@/lib/regions";
 import { ShareButton } from "./ShareButton";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
+import { RegionSelect } from "./RegionLine";
 
 interface Head {
   key: string;
@@ -107,6 +108,28 @@ export function QuickView() {
   }, []);
   const hide = useCallback(() => setHead(null), []);
 
+  /** The API address the panel waits for: a slow answer for a region since left is dropped. */
+  const wanted = useRef("");
+  /** The region picked inside the panel, where the product may have no prices. */
+  const [moved, setMoved] = useState<Region | null>(null);
+  const show = useCallback((h: Head | null) => {
+    wanted.current = h?.api ?? "";
+    setHead(h);
+    if (!h) return;
+    setData("loading");
+    load(h.api).then((d) => wanted.current === h.api && setData(d));
+  }, []);
+  // Another region's prices for the same product, in place: the list behind and the saved region stay as they are.
+  const move = (to: Region) => {
+    if (!head) return;
+    const id = head.api.split("/").pop()!;
+    const api = `/api/quick/${to}/${id}`;
+    const h: Head = { ...head, key: api, api, href: `/${to}/p/${id}` };
+    show(h);
+    openQuickViewUrl(h.href, h);
+    setMoved(to);
+  };
+
   useEffect(() => {
     // Capture phase on the document: runs before Next's Link, which then sees the click already handled.
     function onClick(e: MouseEvent) {
@@ -114,15 +137,10 @@ export function QuickView() {
       const h = headOf(e);
       if (!h) return;
       e.preventDefault();
+      setMoved(null);
       show(h);
       // The product's own link in the address bar while it is open (owner, 2026-11-03), so it can be copied, shared or bookmarked.
       openQuickViewUrl(h.href, h);
-    }
-    function show(h: Head | null) {
-      setHead(h);
-      if (!h) return;
-      setData("loading");
-      load(h.api).then((d) => setData((cur) => (cur === "loading" ? d : cur)));
     }
     // Back closes the pop-up, Forward reopens it.
     const offHistory = onQuickViewHistory<Head>(show);
@@ -138,7 +156,7 @@ export function QuickView() {
       document.removeEventListener("pointerover", onOver);
       offHistory();
     };
-  }, []);
+  }, [show]);
 
   useEffect(() => {
     if (!head) return;
@@ -192,12 +210,18 @@ export function QuickView() {
               <>
                 {data.ebayAds && isRegion(region) && <QuickEbayAds data={data.ebayAds} region={region} />}
                 {data.history && isRegion(region) && <PriceHistory history={data.history} id={data.id} region={region} compact />}
-                <h3 className="mb-2 text-sm font-bold">Every store&rsquo;s price</h3>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold">Every store&rsquo;s price</h3>
+                  {isRegion(region) && <RegionSelect region={region} place="quickview" onPick={move} />}
+                </div>
                 <PriceList {...data.rows} compact />
                 {data.share && data.path && <ShareButton title={name} path={data.path} text={data.share} className="mt-4" />}
               </>
             ) : (
-              <p className="rounded-xl border border-line p-4 text-sm text-muted lg:mr-12">Prices did not load. The full page has every store&rsquo;s price.</p>
+              <>
+                <p className="rounded-xl border border-line p-4 text-sm text-muted lg:mr-12">{moved ? `No prices in ${REGIONS[moved].inName} for this yet. Pick another region.` : <>Prices did not load. The full page has every store&rsquo;s price.</>}</p>
+                <div className="mt-3">{isRegion(region) && <RegionSelect region={region} place="quickview" onPick={move} />}</div>
+              </>
             )}
           </div>
         </div>
